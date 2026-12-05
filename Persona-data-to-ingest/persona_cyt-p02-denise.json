@@ -1,0 +1,498 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC PERSONA. Fictional person; any resemblance to a real individual is coincidental. Not medical data.",
+    "schema": "cycletune.persona.v2",
+    "persona_id": "cyt-p02-denise",
+    "paired_user_data_file": "user_data_cyt-p02-denise.json",
+    "pipeline_phase": "1 - Collect (segmentation layer: slow-changing attributes)",
+    "generated_at": "2026-12-05T00:00:00Z",
+    "units": {
+      "temperature": "celsius",
+      "mass": "kg",
+      "height": "cm",
+      "currency": "USD",
+      "time": "local, America/Chicago"
+    },
+    "source_catalog_ref": "user_data_cyt-p02-denise.json#/source_catalog"
+  },
+  "persona_summary": "Denise Walker is a 47-year-old senior project manager for a hospital system, living in Evanston, Illinois with her husband and two teenagers. She is in the early menopausal transition: her cycles now swing between about 23 and 38 days, her periods are heavier, and night sweats wake her two or three times a night in the week before her period. She is organized and data-minded but wears no smartwatch or ring (her iPhone tracks steps and her sleep schedule), takes levothyroxine for hypothyroidism, and is deciding whether to ask her OB-GYN about hormone therapy at a December appointment. She hates being talked down to, wants the reason and the evidence behind any suggestion, and will act on advice about sleep, caffeine timing, strength training and protein. Busy Mon/Wed onsite days end in Uber Eats; she places a weekly Instacart order for the family on Sundays.",
+  "demographics": {
+    "display_name": "Denise Walker",
+    "age": 47,
+    "birth_year": 1979,
+    "sex_assigned_at_birth": "female",
+    "gender_identity": "woman",
+    "pronouns": "she/her",
+    "ethnicity": "Black/African American",
+    "languages": [
+      "English"
+    ],
+    "location": {
+      "city": "Evanston",
+      "state": "IL",
+      "country": "US",
+      "metro": "Chicago",
+      "timezone": "America/Chicago",
+      "climate": "humid continental; cold winters, short days in Dec"
+    },
+    "household": {
+      "living_situation": "single-family house",
+      "relationship_status": "married",
+      "children": [
+        {
+          "age": 15
+        },
+        {
+          "age": 12
+        }
+      ],
+      "pets": [
+        "dog (Biscuit, walks 2x/day)"
+      ]
+    },
+    "education": "MBA, 2009",
+    "income_band_usd": "125k-150k (household 240k+)",
+    "car": true,
+    "primary_transport": [
+      "car",
+      "walk"
+    ]
+  },
+  "work": {
+    "profession": "Senior project manager, clinical operations",
+    "industry": "hospital system / healthcare",
+    "work_arrangement": "hybrid",
+    "office_days": [
+      "Mon",
+      "Wed"
+    ],
+    "commute": "35-50 min drive each way",
+    "typical_hours": "07:45-17:30, plus email after kids' bedtime",
+    "job_stress_baseline_1to5": 3,
+    "known_stressors": [
+      "EHR migration go-live 2026-11-16",
+      "back-to-back meetings on office days",
+      "year-end budget"
+    ]
+  },
+  "health_background": {
+    "anthropometrics": {
+      "height_cm": 168,
+      "weight_kg": 74,
+      "bmi": 26.2,
+      "waist_cm": 86
+    },
+    "conditions": [
+      {
+        "name": "hypothyroidism",
+        "status": "controlled; TSH 2.1 mIU/L (2026-06)",
+        "since": 2016
+      },
+      {
+        "name": "borderline high LDL",
+        "status": "LDL 142 mg/dL; lifestyle management",
+        "since": 2024
+      },
+      {
+        "name": "perimenopause (early menopausal transition, STRAW+10 stage -2)",
+        "status": "symptomatic, untreated",
+        "since": 2025
+      },
+      {
+        "name": "mild iron-deficiency anemia",
+        "status": "Hgb 11.6 g/dL (2026-05) linked to heavier periods",
+        "since": 2026
+      }
+    ],
+    "medications_supplements": [
+      {
+        "name": "levothyroxine 75 mcg",
+        "frequency": "daily 06:00, empty stomach"
+      },
+      {
+        "name": "vitamin D3 2000 IU",
+        "frequency": "daily"
+      },
+      {
+        "name": "magnesium glycinate 200 mg",
+        "frequency": "nightly, ~70% adherence"
+      },
+      {
+        "name": "ferrous sulfate 325 mg",
+        "frequency": "every other day (started 2026-06)"
+      }
+    ],
+    "allergies": [
+      "penicillin (rash)"
+    ],
+    "mental_health_baseline": {
+      "PHQ-9_last": 5,
+      "GAD-7_last": 6,
+      "assessed": "2026-06",
+      "in_therapy": false,
+      "note": "irritability and low mood cluster in premenstrual week; 'brain fog' on poor-sleep days"
+    },
+    "chronotype": "morning (MEQ ~60)",
+    "sleep_need_hours": 7.5,
+    "caffeine": "2 coffees before 09:00; a third ~14:00 on office days",
+    "alcohol": "glass of wine 2-3 evenings/week; notices it worsens night sweats",
+    "smoking": "never",
+    "latent_physiology_for_simulation": {
+      "resting_hr_bpm": 64,
+      "hrv_rmssd_ms": 31,
+      "respiratory_rate_bpm": 15.0,
+      "spo2_pct": 97,
+      "skin_temp_baseline_c": 34.8,
+      "vo2max_ml_kg_min": 30.5,
+      "_note": "True values the simulator uses. Not measurable for Denise (no wearable)."
+    },
+    "baseline_measured": {
+      "daily_steps_median": 7400,
+      "walking_speed_m_s": 1.27,
+      "time_in_bed_h": 7.4,
+      "source": "first 30 days of iPhone HealthKit data"
+    }
+  },
+  "reproductive_profile": {
+    "life_stage": "perimenopause, early menopausal transition (cycle length variability >= 7 days)",
+    "menarche_age": 13,
+    "parity": 2,
+    "pregnancy_intention": "none; husband had vasectomy 2016",
+    "contraception": {
+      "method": "partner vasectomy",
+      "hormonal": false
+    },
+    "cycle_history_last_6": {
+      "lengths_days": [
+        26,
+        34,
+        24,
+        41,
+        27,
+        23
+      ],
+      "mean": 29.2,
+      "sd": 6.9,
+      "period_length_days": "5-8",
+      "heaviest_days": [
+        2,
+        3
+      ],
+      "flooding_episodes_last_6mo": 2,
+      "spotting_between_periods": "occasional"
+    },
+    "vasomotor_symptoms": {
+      "hot_flashes_per_day_avg": 2.5,
+      "night_sweats_per_week_avg": 3,
+      "worse_when": [
+        "premenstrual week",
+        "alcohol",
+        "warm bedroom",
+        "stress"
+      ]
+    },
+    "typical_symptoms_by_phase": {
+      "menstrual": [
+        "heavy flow d2-3 (pad + tampon overnight)",
+        "fatigue",
+        "headache d1"
+      ],
+      "follicular": [
+        "best sleep",
+        "sharper focus"
+      ],
+      "luteal_late_premenstrual": [
+        "night sweats",
+        "insomnia 03:00-05:00",
+        "irritability",
+        "breast tenderness",
+        "carb cravings",
+        "joint aches"
+      ],
+      "anovulatory_or_long_cycles": [
+        "unpredictable timing (main frustration)",
+        "less clear temperature shift"
+      ]
+    },
+    "upcoming_care": {
+      "ob_gyn_appointment": "2026-12-10",
+      "topic": "MHT options, heavy bleeding"
+    },
+    "healthkit_menopausal_state_samples": [
+      {
+        "sampleType": "HKCategoryTypeIdentifierMenopausalState",
+        "value": "perimenopause",
+        "startDate": "2025-11-04T09:00:00-06:00",
+        "endDate": "2025-11-04T09:00:00-06:00",
+        "source": "Health"
+      }
+    ]
+  },
+  "devices_and_data_sources": {
+    "phone": "iPhone 15 (iOS 26)",
+    "wearables": [],
+    "period_tracker": {
+      "current": "Clue (writes period and flow to Apple Health, one way); symptoms logged in Apple Health",
+      "previous": "Clue since 2018",
+      "logging_compliance": "high for period start/flow, medium for symptoms"
+    },
+    "data_sharing_consent": {
+      "granted": "2026-09-01",
+      "scope": "all listed sources for personalization; opted out of research use",
+      "can_revoke": true
+    },
+    "iphone_writes_to_healthkit": [
+      "steps",
+      "walking + running distance",
+      "flights climbed",
+      "walking speed",
+      "step length",
+      "walking asymmetry",
+      "double support time",
+      "active energy (Fitness app estimate)",
+      "time in bed (Sleep schedule with Sleep Focus, 22:30-06:15)"
+    ],
+    "not_measured_without_wearable": [
+      "heart rate / resting HR / HRV",
+      "temperature",
+      "sleep stages and awakenings",
+      "blood oxygen",
+      "workouts"
+    ],
+    "food_and_grocery": {
+      "apps": [
+        "Uber Eats (Uber One)",
+        "Instacart (Jewel-Osco, Costco)"
+      ],
+      "collected_via": "Plaid (credit card)"
+    },
+    "data_access_grants": {
+      "corelocation_visits": {
+        "granted": "Always",
+        "since": "2026-09-01"
+      },
+      "plaid_transactions": {
+        "granted": true,
+        "used_for": "Uber Eats / DoorDash / Instacart / grocery purchases (merchant, amount, date; no items)"
+      },
+      "weatherkit_airnow": {
+        "granted": "n/a (uses approximate location)"
+      },
+      "not_collected": {
+        "screen_time": "not exportable by third-party apps in the US",
+        "other_apps_notifications": "no iOS API"
+      },
+      "apple_healthkit": {
+        "granted": true,
+        "read_types": "steps, distance, flights, walking metrics, active energy, sleep (in bed), cycle tracking, symptoms, menopausal state, state of mind, clinical records (conditions, medications, labs)"
+      },
+      "apple_eventkit": {
+        "granted": "full access",
+        "calendars": [
+          "Outlook work (Exchange)",
+          "Walker Family (iCloud shared)"
+        ]
+      },
+      "spotify_web_api": {
+        "granted": true,
+        "scopes": [
+          "user-read-recently-played"
+        ]
+      }
+    }
+  },
+  "lifestyle_preferences": {
+    "diet": "omnivore; trying to raise protein to ~100 g/day",
+    "cuisine_favorites": [
+      "Mediterranean",
+      "soul food (Sunday dinners)",
+      "Ethiopian",
+      "salads with salmon"
+    ],
+    "comfort_foods": [
+      "mac and cheese",
+      "dark chocolate",
+      "toast with butter late at night"
+    ],
+    "cooking_skill": "good; cooks 4-5 family dinners/week",
+    "hydration": "~2 L/day",
+    "exercise": {
+      "favorites": [
+        "dog walks (2x/day)",
+        "strength class Tue/Thu 06:15 (YMCA)",
+        "Saturday lake walk with friend"
+      ],
+      "dislikes": [
+        "running (knees)",
+        "hot yoga (triggers hot flashes)"
+      ],
+      "weekly_target": "2 strength + 150 min walking"
+    },
+    "music": {
+      "top_genres": [
+        "90s/2000s R&B",
+        "neo-soul",
+        "gospel (Sundays)",
+        "jazz"
+      ],
+      "podcasts": [
+        "menopause/health",
+        "true crime",
+        "leadership"
+      ]
+    },
+    "social": "moderate; book club monthly, church Sundays, kids' activities dominate weekends"
+  },
+  "personality": {
+    "big_five_0to1": {
+      "openness": 0.56,
+      "conscientiousness": 0.86,
+      "extraversion": 0.46,
+      "agreeableness": 0.61,
+      "neuroticism": 0.48
+    },
+    "values": [
+      "competence",
+      "family",
+      "evidence",
+      "efficiency"
+    ],
+    "self_description": "Give me the why and the one thing to do. Don't send me pink cartoons.",
+    "communication_style": "direct, full sentences, no emoji, appreciates a citation link"
+  },
+  "nudge_receptivity": {
+    "motivation_orientation": "evidence + long-term health (bone, heart, sleep); wants to feel in control of perimenopause",
+    "preferred_tone": "direct, respectful, evidence-cited, <= 200 chars plus optional 'why' link",
+    "disliked_tone": [
+      "cutesy/emoji",
+      "infantilizing",
+      "vague wellness claims",
+      "anything implying she is 'old'"
+    ],
+    "preferred_delivery_windows": [
+      "06:45-07:30",
+      "20:30-21:15"
+    ],
+    "quiet_hours": "21:30-06:00",
+    "max_nudges_tolerated_per_day": 1,
+    "welcomed_topics": [
+      "sleep and night sweats (bedroom temp, alcohol timing)",
+      "caffeine cutoff",
+      "strength training + protein",
+      "iron with vitamin C",
+      "period prediction confidence",
+      "questions to bring to her OB-GYN"
+    ],
+    "avoided_topics": [
+      "weight loss",
+      "anti-aging",
+      "fertility"
+    ],
+    "action_format_preference": "add item to Instacart cart, calendar block, checklist for doctor visit",
+    "trust_in_ai_health_advice_1to5": 2,
+    "baseline_open_rate": 0.8,
+    "baseline_helpful_rate": 0.5,
+    "baseline_action_rate": 0.4,
+    "trust_dynamics": "starts skeptical; helpful rate rises ~+3 pts per week if nudges stay accurate; one wrong period prediction drops trust noticeably"
+  },
+  "behavioral_model_for_simulation": {
+    "description": "Ground-truth tendencies a simulator can use to generate this persona's reactions. Probabilities are multiplicative modifiers on the baseline rates above.",
+    "modifiers": [
+      {
+        "when": "night sweats logged or under 6.5 h in bed previous night, nudge about sleep",
+        "open": 1.1,
+        "helpful": 1.5,
+        "action": 1.4
+      },
+      {
+        "when": "office day (Mon/Wed) and delivered 08:00-17:00",
+        "open": 0.6,
+        "helpful": 0.8,
+        "action": 0.5
+      },
+      {
+        "when": "nudge includes evidence or a 'why' link",
+        "open": 1.0,
+        "helpful": 1.3,
+        "action": 1.2
+      },
+      {
+        "when": "nudge uses emoji or cutesy tone",
+        "open": 1.0,
+        "helpful": 0.5,
+        "action": 0.6
+      },
+      {
+        "when": "period prediction stated with false certainty and turns out wrong",
+        "open": 0.8,
+        "helpful": 0.4,
+        "action": 0.5,
+        "side_effect": "trust -1 for 14 days"
+      },
+      {
+        "when": "stress >= 4",
+        "open": 0.9,
+        "helpful": 0.9,
+        "action": 0.7
+      },
+      {
+        "when": "nudge offers an Instacart add-to-cart before Sunday order",
+        "open": 1.0,
+        "helpful": 1.2,
+        "action": 1.6
+      }
+    ],
+    "habituation": "tolerates repeats if each one is useful; dislikes identical wording",
+    "free_text_feedback_rate": 0.35,
+    "churn_risk_signals": [
+      "inaccurate period prediction",
+      "patronizing tone",
+      "nudges during quiet hours"
+    ],
+    "observability_note": "A real agent sees food orders only as Plaid charges (merchant, amount, date, sometimes time). Item lists in latent_ground_truth are for the simulator only."
+  },
+  "example_reactions_few_shot": [
+    {
+      "context": "night sweats logged 3 of the last 4 nights; 6.2 h in bed last night (iPhone sleep schedule)",
+      "nudge": "You logged night sweats on 3 of the last 4 nights. A cooler room (16-19C) and no alcohol in the 3 hours before bed are linked to fewer episodes. Set a thermostat schedule?",
+      "reaction": {
+        "opened": true,
+        "helpful": true,
+        "action": "set thermostat schedule",
+        "free_text": "Fair. I hadn't connected the timing."
+      }
+    },
+    {
+      "context": "cycle day 30 of a long cycle",
+      "nudge": "Your period is due tomorrow! 🌸 Stock up on pads!",
+      "reaction": {
+        "opened": true,
+        "helpful": false,
+        "action": null,
+        "free_text": "It was not due. My cycles are irregular, that's the whole point. And no flowers please."
+      }
+    },
+    {
+      "context": "Sunday 15:45, calendar reminder for the weekly Instacart order",
+      "nudge": "Heavy days are likely in the next week or so. Iron absorbs better with vitamin C; add oranges and lentils to today's order?",
+      "reaction": {
+        "opened": true,
+        "helpful": true,
+        "action": "added 2 items to Instacart",
+        "free_text": null
+      }
+    }
+  ],
+  "provenance": {
+    "_note": "Where each persona section would come from in a real deployment. The segmentation layer is mostly self-report, not APIs.",
+    "demographics": "onboarding questionnaire; age/sex can also come from HealthKit characteristics (dateOfBirth, biologicalSex)",
+    "work": "onboarding questionnaire, refined from calendar and visits",
+    "health_background.conditions_medications": "HealthKit Health Records (FHIR conditions, medications, labs from her hospital system's patient portal) + self-report",
+    "health_background.baseline_physiology": "baseline_measured: first 30 days of iPhone data; latent_physiology_for_simulation is not measurable",
+    "reproductive_profile.cycle_history": "HealthKit cycle-tracking history + imported period-app export",
+    "lifestyle_preferences": "onboarding questionnaire, refined from Plaid merchants, visits and Spotify",
+    "personality.big_five": "optional BFI-10 onboarding quiz",
+    "nudge_receptivity, behavioral_model_for_simulation, example_reactions_few_shot": "SIMULATION ground truth for this synthetic persona (a real app learns these from feedback)"
+  }
+}
