@@ -23,7 +23,8 @@
       "At most 1 proactive nudge per day; none between 21:00 and 08:00 local time.",
       "Each nudge = a yes/no question in the pop-up. A yes shows 2 tips from tips.json for that rule for her to choose from (know_06 exception: the clinician line plus optional follow-ups). A no or no answer shows nothing. Answers go to personal memory.",
       "If several rules fire, pick the highest confidence, then the one personal memory ranks higher for her.",
-      "Language must be tentative ('may', 'often', 'some studies'), never diagnostic, never about weight, calories or body shape, never shaming."
+      "Language must be tentative ('may', 'often', 'some studies'), never diagnostic, never about weight, calories or body shape, never shaming.",
+      "Each nudge opens with a short observation of her own data, then the yes/no ask. Code fills the observation from one of observation_variants (rotating, so a repeated nudge is worded differently) using rounded numbers. The observation never mentions a purchase, never uses phase jargon, and never links two signals causally. If no variant can be filled, the plain question is used."
     ],
     "safety": {
       "id": "GR-SAFETY",
@@ -85,6 +86,11 @@
       "nudge": {
         "nudge_field": "cravings or appetite",
         "question": "Craving something sweet or salty today? (Yes / No)",
+        "ask": "Craving something sweet or salty today? (Yes / No)",
+        "observation_variants": [
+          "Your period's due in {period_in}.",
+          "Cravings can pick up before a period, and yours is due in {period_in}."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -185,6 +191,11 @@
       "nudge": {
         "nudge_field": "other (premenstrual symptoms)",
         "question": "Noticing premenstrual symptoms like bloating or irritability this week? (Yes / No)",
+        "ask": "Noticing bloating or irritability this week? (Yes / No)",
+        "observation_variants": [
+          "Your period's about {period_in} away, and you've moved a bit less this week.",
+          "You've averaged about {steps_week} steps a day this week, and your period's due in {period_in}."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -245,6 +256,11 @@
       "nudge": {
         "nudge_field": "pain",
         "question": "Cramps bothering you today? (Yes / No)",
+        "ask": "Cramps bothering you today? (Yes / No)",
+        "observation_variants": [
+          "Day {period_day} of your period.",
+          "You're on day {period_day} of your period."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -344,6 +360,11 @@
       "nudge": {
         "nudge_field": "mood",
         "question": "Your mood has dipped before your last two periods. Has it felt hard to manage? (Yes / No)",
+        "ask": "Has it felt hard to manage? (Yes / No)",
+        "observation_variants": [
+          "Your mood has dipped before your last two periods.",
+          "Your check-ins show a mood dip in the week before each of your last two periods."
+        ],
         "delivery": "Same nudge pop-up as other rules, as a yes/no question instead of a tip.",
         "tips_on_yes": "clinician line + optional follow-ups",
         "on_answer": {
@@ -392,6 +413,11 @@
       "nudge": {
         "nudge_field": "sleep",
         "question": "Sleep's been rougher around your period. Is it bothering you? (Yes / No)",
+        "ask": "Has sleep around your period been bothering you? (Yes / No)",
+        "observation_variants": [
+          "You slept {sleep_less} less than usual last night.",
+          "Last night was a short one, {sleep_less} under your usual."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -500,6 +526,12 @@
       "nudge": {
         "nudge_field": "other (mood or sleep, menopause transition)",
         "question": "Mood or sleep changes are common at this stage. Have they been getting in the way lately? (Yes / No)",
+        "ask": "Have sleep or mood changes been getting in the way lately? (Yes / No)",
+        "observation_variants": [
+          "You've had {short_nights} shorter nights this week.",
+          "You rated your mood {low_mood}/5 recently.",
+          "Your sleep ran short on {short_nights} nights this week."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -561,6 +593,12 @@
       "nudge": {
         "nudge_field": "cravings or appetite",
         "question": "Short night. Feeling hungrier than usual today? (Yes / No)",
+        "ask": "Feeling hungrier than usual today? (Yes / No)",
+        "observation_variants": [
+          "You slept {sleep_less} less than usual last night.",
+          "Looks like a short night, about {sleep_hours} of sleep.",
+          "Last night's sleep was {sleep_less} under your usual."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -639,6 +677,12 @@
       "nudge": {
         "nudge_field": "stress",
         "question": "Has today been a stressful one? (Yes / No)",
+        "ask": "Has today been a stressful one? (Yes / No)",
+        "observation_variants": [
+          "You rated your stress {stress}/5 recently.",
+          "Your last check-in had stress at {stress}/5.",
+          "You said {stress_week} has been a stressful one."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "tip_selection": {
@@ -693,6 +737,12 @@
       "nudge": {
         "nudge_field": "energy or tiredness",
         "question": "Feeling low on energy right now? (Yes / No)",
+        "ask": "Feeling low on energy right now? (Yes / No)",
+        "observation_variants": [
+          "You slept {sleep_less} less than usual last night.",
+          "Yesterday was a quieter day ({steps_yesterday} steps vs your usual {steps_typical}).",
+          "You rated your mood {low_mood}/5 recently."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -766,6 +816,11 @@
       "nudge": {
         "nudge_field": "mood",
         "question": "Feeling a bit low today? (Yes / No)",
+        "ask": "Feeling a bit low today? (Yes / No)",
+        "observation_variants": [
+          "Yesterday was a quieter day ({steps_yesterday} steps vs your usual {steps_typical}).",
+          "You've moved less than usual the last couple of days."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -827,6 +882,11 @@
       "nudge": {
         "nudge_field": "activity",
         "question": "Been a less active week than you'd like? (Yes / No)",
+        "ask": "Been a less active week than you'd like? (Yes / No)",
+        "observation_variants": [
+          "You've averaged about {steps_week} steps a day this week.",
+          "This week's been a quieter one, about {steps_week} steps a day."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -887,6 +947,12 @@
       "nudge": {
         "nudge_field": "mood",
         "question": "Rough night. Feeling a bit low today? (Yes / No)",
+        "ask": "Feeling a bit low today? (Yes / No)",
+        "observation_variants": [
+          "You slept {sleep_less} less than usual last night.",
+          "Looks like you didn't sleep well last night.",
+          "That's {short_nights} shorter nights this week."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -958,6 +1024,12 @@
       "nudge": {
         "nudge_field": "energy or tiredness",
         "question": "Grey day today. Feeling more tired than usual? (Yes / No)",
+        "ask": "Feeling more tired than usual? (Yes / No)",
+        "observation_variants": [
+          "{weather} day, and you slept {sleep_less} less than usual.",
+          "{weather} day, and {quiet_yesterday}.",
+          "{weather} day today."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -1020,6 +1092,11 @@
       "nudge": {
         "nudge_field": "energy or tiredness",
         "question": "Short night. Afternoon slump hitting? (Yes / No)",
+        "ask": "Afternoon slump hitting? (Yes / No)",
+        "observation_variants": [
+          "You slept {sleep_less} less than usual last night.",
+          "Looks like a short night, about {sleep_hours} of sleep."
+        ],
         "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
         "tips_on_yes": 2,
         "on_answer": {
@@ -1217,6 +1294,10 @@
       "nudge": {
         "nudge_field": "stress",
         "question": "Lots of takeout this week. Has it been a stressful one? (Yes / No)",
+        "ask": "Has it been a stressful one? (Yes / No)",
+        "observation_variants": [
+          "Lots of takeout this week."
+        ],
         "tips_on_yes": 0,
         "on_answer": {
           "yes": "Store in personal memory as a user-confirmed stress week (dated). It may make stress-based rules (know_10) eligible that week; never cite the food orders as the reason.",
