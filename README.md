@@ -1,6 +1,6 @@
 # Flowy
 
-**Flowy is a personal health agent for menstrual health and stress coping.** It is not just a period tracker. Flowy learns how *her* cycle and *her* everyday behavior relate to stress, checks in at the right moment, offers a small evidence-based tip, and remembers what actually helps her. Over time its advice becomes hers, not generic.
+**Flowy is a personal health agent for menstrual health and stress coping.** It is neither just a period tracker or a AI chatbot to answer health questions. Flowy learns how period cycle and everyday behavior of the user relate to stress, checks in at the right moment, offers a small evidence-based tip, and remembers what actually helps. Over time Flowly learn from user patterns and provide personalized advice.
 
 > Flowy does not diagnose or treat any condition. When a pattern looks like something a clinician should see, it suggests talking to one.
 
