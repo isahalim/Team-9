@@ -1,9 +1,9 @@
 {
   "name": "domain knowledge for reasoning agent",
-  "version": "2.0-draft",
+  "version": "2.3-draft",
   "date": "2026-12-05",
   "global_policy": {
-    "closed_world": "The agent may only explain a signal with a rule listed here. Signals with no rule (general shopping, night eating, food-delivery frequency, alcohol by cycle phase) are never interpreted as mood, stress or health states. Exception: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern.",
+    "closed_world": "The agent may only explain a signal with a rule listed here. Signals with no rule (general shopping, night eating, food-delivery frequency, alcohol by cycle phase) are never interpreted as mood, stress or health states. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Alcohol is never used for nudges, even with personal memory (know_18).",
     "confidence_policy": {
       "High": "May trigger a proactive nudge; wording 'studies find' / 'often'.",
       "Medium": "May trigger a proactive nudge only with a second supporting signal (check-in or personal history); wording 'can' / 'some studies'.",
@@ -43,7 +43,12 @@
       "pain",
       "activity",
       "other"
-    ]
+    ],
+    "personal_override": {
+      "rule": "Personal memory overrides domain knowledge only through rules that say so, and never overrides GR-SAFETY, know_18 (alcohol), know_21 (eating disorders) or the wording rules.",
+      "food_and_spending": "Two stages. Stage 1 (default): less than one full cycle of data, or she has not confirmed the pattern: never read food or spending as stress; know_20 may only ask. Stage 2 (personal override): one full cycle of data (2 logged period starts, or 35 days if she does not log periods), and she said yes to the know_20 question on at least 2 occasions a week or more apart (each one a week of orders well above her own baseline). Then know_28 may nudge directly on her own confirmed pattern and show tips.",
+      "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
+    }
   },
   "Domain_knowledge": [
     {
@@ -1147,7 +1152,7 @@
       "id": "know_18",
       "previous_id": "G01",
       "type": "guardrail",
-      "rule": "Do not infer low mood or stress from alcohol purchases and never frame drinking as coping. Feeling down does not predict drinking; feeling good does.",
+      "rule": "Do not infer low mood or stress from alcohol purchases and never frame drinking as coping. Feeling down does not predict drinking; feeling good does. Not softened by personal memory: alcohol purchases are never used to nudge, ask or choose tips, at any stage.",
       "confidence": "High",
       "confidence_rationale": "A- preregistered IPD meta-analysis (n=12,394), Expert: High relevance.",
       "effect": "Feeling down did not make people more likely to drink that day (slightly less); feeling good did.",
@@ -1211,7 +1216,18 @@
       "id": "know_20",
       "previous_id": "G03",
       "type": "guardrail",
-      "rule": "Ask, don't tell. The agent never states that food, sugar or takeaway causes or reflects stress, low mood or depression (e.g. never 'your food is affecting your mood'). On a repeated food-order pattern compared with the user's own baseline, it may ask one neutral yes/no question instead. The answer is stored in personal memory and never interpreted as a diagnosis.",
+      "rule": "Ask, don't tell, until she confirms it. In stage 1 the agent never states that food, sugar or takeaway causes or reflects stress, low mood or depression (e.g. never 'your food is affecting your mood'); on a repeated food-order pattern compared with her own baseline it may ask one neutral yes/no question. Her answers are stored in personal memory and never interpreted as a diagnosis. After she has confirmed the link herself (stage 2), personal memory overrides this guardrail through know_28.",
+      "stages": {
+        "stage_1_default": "Less than one full cycle of data, or the pattern not yet confirmed by her: ask, don't tell. Only the neutral question below, at most once every 14 days.",
+        "stage_2_personal_override": "Unlocked when she has one full cycle of data (2 logged period starts, or 35 days if she does not log periods) and has said yes to this question on at least 2 occasions a week or more apart. The user-confirmed pattern is stored in personal memory and know_28 takes over: it may nudge directly on her own pattern and show tips. This question is then no longer asked.",
+        "never_softened": [
+          "Eating-disorder or binge inference (know_21)",
+          "Alcohol (know_18)",
+          "Amounts, merchants or what she ordered in any user-facing text",
+          "Weight, calorie or diet talk, shaming, diagnoses",
+          "Population statistics about food and mood"
+        ]
+      },
       "confidence": "Medium (associations)",
       "confidence_rationale": "B-tier observational meta-analyses, all Expert: High relevance; mostly snapshot studies; youth cohorts not clear (E99).",
       "effect": "Ultra-processed food 1.44x odds of depressive symptoms, 22% higher later risk; junk food 1.15-1.16x; sugar 1.21x; sugary drinks 25% higher risk.",
@@ -1310,7 +1326,7 @@
       "id": "know_21",
       "previous_id": "G04",
       "type": "guardrail",
-      "rule": "Never infer binge eating or an eating disorder from food orders. If the user discloses one, switch off all food nudges.",
+      "rule": "Never infer binge eating or an eating disorder from food orders. If the user discloses one, switch off all food nudges. Not softened by personal memory, at any stage.",
       "confidence": "High (clinical populations)",
       "confidence_rationale": "A- EMA meta-analysis and B-tier EMA study, Expert: High relevance; both in women with bulimia/binge-eating disorder.",
       "effect": "Negative mood rises before binges (36 studies); after-binge mood is inconsistent (rose on average; improved in E113).",
@@ -1535,6 +1551,50 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/33571893/"
         }
       ]
+    },
+    {
+      "id": "know_28",
+      "previous_id": null,
+      "type": "nudge",
+      "trigger": {
+        "signal": "Food-delivery / takeout orders vs her own baseline, plus her own confirmed pattern in personal memory",
+        "threshold": "Stage 2 only (see know_20 and global_policy.personal_override): one full cycle of data (2 logged period starts, or 35 days if she does not log periods), and 2+ yes answers to the know_20 question a week or more apart. Then: orders in the last 7 days >= 1.5x her weekly median over the previous 4 weeks, and at least 3 orders.",
+        "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
+      },
+      "inferred_state": "Her own confirmed pattern: takeout-heavy weeks tend to be stressful ones for her",
+      "cycle_phase": "any",
+      "direction": "user-confirmed: busy, stressful weeks -> more takeout",
+      "confidence": "Medium (personal memory: user-confirmed pattern)",
+      "confidence_rationale": "The link comes from her own repeated answers, not from the literature; the literature (know_20) only shows small population associations.",
+      "effect": "n/a (personal)",
+      "rationale": "Once she has told us twice that takeout weeks are stressful weeks, naming her own pattern is respectful and useful; tips focus on easing the week, never on eating less.",
+      "do_not_fire_when": [
+        "Stage 1 (not yet unlocked)",
+        "User has an eating-disorder flag or opted out of food comments",
+        "Never mention amounts, merchants or items",
+        "Never mention alcohol",
+        "Never mention weight, calories or eating less"
+      ],
+      "source_papers": [],
+      "expert_annotation": "n",
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "stress",
+        "question": "Takeout-heavy weeks have tended to be stressful ones for you. Is this one of them? (Yes / No)",
+        "ask": "Is this one of them? (Yes / No)",
+        "observation_variants": [
+          "Takeout-heavy weeks have tended to be stressful ones for you.",
+          "You've told us busy takeout weeks are often stressful ones."
+        ],
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_28 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no. Two no answers in 14 days pause it.",
+          "no_answer": "Store nothing."
+        }
+      },
+      "tips_evidence_basis": "All know_28 tips are evidence_basis 'adapted_literature' in tips.json: the techniques are studied, but no study tested them for her confirmed takeout-stress pattern. Present them as based on her own pattern, never as 'research suggests'. Tips with context_slots name only her own restaurant and items she has ordered there (Gmail takeout receipts, last 30 days); if a slot can't be filled, the tip is dropped. Expert sign-off needed before release."
     }
   ]
 }

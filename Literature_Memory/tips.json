@@ -1,11 +1,25 @@
 {
   "name": "CycleTune tip library",
-  "version": "1.5-draft",
+  "version": "1.8-draft",
   "date": "2026-12-06",
   "evidence_tiers": {
     "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
     "B": "Meta-analysis in a related population/outcome, or a well-run RCT on the target outcome. May be picked; prefer A when available.",
     "C": "Small experiments or observational habit research only. Pick only if no A/B tip passes the filters, and only after expert sign-off."
+  },
+  "evidence_basis": {
+    "direct_literature": "A cited study tested this kind of tip for the situation this rule describes. The app may say 'research suggests'.",
+    "adapted_literature": "The technique is studied (see evidence and adapted_from), but no study tested it for this exact situation, such as a takeout-heavy week the user herself confirmed as stressful. The app must not say 'research suggests' for this tip; it says it is based on her own pattern. Needs expert sign-off (expert_verified) before it ships."
+  },
+  "context_slots": {
+    "rule": "A tip with context_slots may name a restaurant or menu item only through these slots, and every slot comes from her own Gmail takeout receipts in the last 30 days. If a slot can't be filled, the tip is dropped for today. An item is only ever suggested if she has ordered it at that restaurant before, so it is on that menu. Alcohol items are never used.",
+    "slots": {
+      "restaurant": "the restaurant she ordered from most in the last 30 days",
+      "usual_item": "her most-ordered main there (size word removed)",
+      "lighter_item": "an item she has ordered there before that is a salad, soup, grilled, veggie, fruit or similar side",
+      "sweet_drink": "a soda, shake, lemonade or other sweet drink she has ordered there",
+      "large_item": "a non-drink item she has ordered in a large size there"
+    }
   },
   "wording_rules": [
     "Food: never call food good, bad, earned or cheating; never mention calories, weight or eating less.",
@@ -38,6 +52,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356559"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -73,6 +88,7 @@
           "link": "https://pearl.plymouth.ac.uk/handle/10026.1/3458"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -108,6 +124,7 @@
           "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -143,6 +160,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7465566"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -174,6 +192,7 @@
           "link": "https://www.mcmasteroptimalaging.org/full-article/HE/meta-analytic-review-effect-implementation-intentions-physical-activity-25322"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -207,6 +226,7 @@
           "link": "https://www.who.int/publications/i/item/9789240015128"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -246,6 +266,7 @@
           "link": "https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -281,6 +302,7 @@
           "link": "https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -312,6 +334,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6753056"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -351,6 +374,7 @@
           "link": "https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -381,6 +405,7 @@
           "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -412,6 +437,7 @@
           "link": "https://www.aafp.org/afp/2024/1200/practice-guidelines-premenstrual-disorders"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -447,6 +473,7 @@
           "link": "https://womensmentalhealth.org/posts/internet-based-cbt-for-women-with-pmdd/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -474,6 +501,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -503,6 +531,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -536,6 +565,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -565,6 +595,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6214933"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -596,6 +627,7 @@
           "link": "https://www.nice.org.uk/guidance/ng23"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -631,6 +663,7 @@
           "link": "https://www.nice.org.uk/guidance/ng23"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -658,6 +691,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3871975"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -688,6 +722,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -717,6 +752,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8822469"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -749,6 +785,7 @@
           "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -783,6 +820,7 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/3820066/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -822,6 +860,7 @@
           "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -852,6 +891,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -883,6 +923,7 @@
           "link": "https://knowledge.insead.edu/marketing/which-healthy-eating-nudges-work-best"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "fruit",
@@ -923,6 +964,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -962,6 +1004,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -997,6 +1040,7 @@
           "link": "https://doi.org/10.1080/17439760.2014.994224"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1029,6 +1073,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1061,6 +1106,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1096,6 +1142,7 @@
           "link": "https://doi.org/10.1080/17439760.2014.994224"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1131,6 +1178,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1162,6 +1210,7 @@
           "link": "https://espace.curtin.edu.au/handle/20.500.11937/22164"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1189,6 +1238,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1222,6 +1272,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1257,6 +1308,7 @@
           "link": "https://www.mcmasteroptimalaging.org/full-article/HE/meta-analytic-review-effect-implementation-intentions-physical-activity-25322"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1286,6 +1338,7 @@
           "link": "https://contextualscience.org/publications/ferrari_hunt_harrysunker_abbott_beath_einstein_2019"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1317,6 +1370,7 @@
           "link": "https://www.who.int/publications/i/item/9789240015128"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1352,6 +1406,7 @@
           "link": "https://www.cebm.ox.ac.uk/files/ebm-tools/usingpedometerstoincreasephysicalactivity.pdf"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1381,6 +1436,7 @@
           "link": "https://www.mcmasteroptimalaging.org/full-article/HE/meta-analytic-review-effect-implementation-intentions-physical-activity-25322"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1414,6 +1470,7 @@
           "link": "https://www.who.int/publications/i/item/9789240015128"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1449,6 +1506,7 @@
           "link": "https://contextualscience.org/publications/ferrari_hunt_harrysunker_abbott_beath_einstein_2019"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1476,6 +1534,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1511,6 +1570,7 @@
           "link": "https://doi.org/10.1080/17439760.2014.994224"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1541,6 +1601,7 @@
           "link": "https://doi.org/10.1080/17439760.2014.994224"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1571,6 +1632,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1610,6 +1672,7 @@
           "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1644,6 +1707,7 @@
           "link": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "coffee"
@@ -1675,6 +1739,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8507757"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1706,6 +1771,7 @@
           "link": "https://news.cornell.edu/node/277783"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -1736,6 +1802,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "fruit"
@@ -1776,6 +1843,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "fruit",
@@ -1817,6 +1885,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "fruit"
@@ -1853,6 +1922,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "fruit",
@@ -1890,6 +1960,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "fruit",
@@ -1927,6 +1998,7 @@
           "link": "https://nutritionj.biomedcentral.com/articles/10.1186/1475-2891-13-80"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [
           "eggs",
@@ -1966,6 +2038,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607652"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2000,6 +2073,7 @@
           "link": "https://eprints.whiterose.ac.uk/93283"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2034,6 +2108,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3984246"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2068,6 +2143,7 @@
           "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3984246"
         }
       ],
+      "evidence_basis": "direct_literature",
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2079,6 +2155,375 @@
         },
         "avoid_if": [
           "fluid_restriction"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_63",
+      "rule_id": "know_28",
+      "text": "If this week is a busy one, then pick two easy dinners now and put what you need on your list.",
+      "when_to_use": "Default for know_28; earlier in the day or week.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "O'Connor DB, Armitage CJ, Ferguson E. Randomized test of an implementation intention-based tool to reduce stress-induced eating. Ann Behav Med 2015;49(3):331-343",
+          "link": "https://eprints.whiterose.ac.uk/93283"
+        },
+        {
+          "citation": "Adriaanse MA, Vinkers CDW, De Ridder DTD et al. Do implementation intentions help to eat a healthy diet? Systematic review and meta-analysis. Appetite 2011;56(1):183-193",
+          "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_25",
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 5
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_64",
+      "rule_id": "know_28",
+      "text": "Before you decide on dinner, try two minutes of slow breathing: in for 4, out for 6.",
+      "when_to_use": "Evenings, or when she's about to order.",
+      "tip_set": null,
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Fincham GW, Strauss C, Montero-Marin J, Cavanagh K. Effect of breathwork on stress and mental health: a meta-analysis of RCTs. Sci Rep 2023;13:432",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_26",
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "panic_or_breathing_condition",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_65",
+      "rule_id": "know_28",
+      "text": "Fit in a 10-20 minute walk today; on a full week, even a short one counts.",
+      "when_to_use": "Daytime, no pain, illness or injury logged.",
+      "tip_set": null,
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Ensari I, Greenlee TA, Motl RW, Petruzzello SJ. Meta-analysis of acute exercise effects on state anxiety. Depress Anxiety 2015;32(8):624-634",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/25899389/"
+        },
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_37",
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Or move indoors for 10 minutes."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_66",
+      "rule_id": "know_28",
+      "text": "Take a self-kindness break: busy weeks happen, so say what you'd tell a friend in the same spot.",
+      "when_to_use": "Any time; good when she seems hard on herself.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Ferrari M et al. Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs. Mindfulness 2019;10:1455-1473",
+          "link": "https://contextualscience.org/publications/ferrari_hunt_harrysunker_abbott_beath_einstein_2019"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_39",
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_67",
+      "rule_id": "know_28",
+      "text": "If you order from {restaurant} tonight, the {lighter_item} you've had there before could be a good pick.",
+      "when_to_use": "She has ordered a lighter item at her usual restaurant before.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Cadario R, Chandon P. Which healthy eating nudges work best? A meta-analysis of field experiments. Marketing Sci 2020;39(3):465-486",
+          "link": "https://knowledge.insead.edu/marketing/which-healthy-eating-nudges-work-best"
+        },
+        {
+          "citation": "Adriaanse MA, Vinkers CDW, De Ridder DTD et al. Do implementation intentions help to eat a healthy diet? Systematic review and meta-analysis. Appetite 2011;56(1):183-193",
+          "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_27",
+      "context_slots": [
+        "restaurant",
+        "lighter_item"
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_68",
+      "rule_id": "know_28",
+      "text": "Try adding the {lighter_item} to your {usual_item} order from {restaurant} this time.",
+      "when_to_use": "Adds something rather than taking away; good when she will order anyway.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Cadario R, Chandon P. Which healthy eating nudges work best? A meta-analysis of field experiments. Marketing Sci 2020;39(3):465-486",
+          "link": "https://knowledge.insead.edu/marketing/which-healthy-eating-nudges-work-best"
+        },
+        {
+          "citation": "Conner TS, Brookie KL, Carr AC, Mainvil LA, Vissers MCM. Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: a randomized controlled trial. PLoS One 2017;12(2):e0171206",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_27",
+      "context_slots": [
+        "restaurant",
+        "usual_item",
+        "lighter_item"
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_69",
+      "rule_id": "know_28",
+      "text": "If a {sweet_drink} usually comes with your {restaurant} order, try water or sparkling water this time.",
+      "when_to_use": "Her orders there include a sweet drink.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Pross N et al. Effects of changes in water intake on mood of high and low drinkers. PLoS One 2014;9(4):e94754",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3984246"
+        },
+        {
+          "citation": "Cadario R, Chandon P. Which healthy eating nudges work best? A meta-analysis of field experiments. Marketing Sci 2020;39(3):465-486",
+          "link": "https://knowledge.insead.edu/marketing/which-healthy-eating-nudges-work-best"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_61",
+      "context_slots": [
+        "restaurant",
+        "sweet_drink"
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_70",
+      "rule_id": "know_28",
+      "text": "If you get {large_item} again, a regular size may hit the spot just as well.",
+      "when_to_use": "Her orders include a large size of a non-drink item.",
+      "tip_set": null,
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Hollands GJ et al. Portion, package or tableware size for changing selection and consumption of food, alcohol and tobacco. Cochrane Database Syst Rev 2015;(9):CD011045",
+          "link": "https://www.cochrane.org/CD011045/PUBHLTH_size-portions-packages-and-tableware-used-eating-affects-how-much-people-eat-and-drink"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_54",
+      "context_slots": [
+        "large_item"
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_71",
+      "rule_id": "know_28",
+      "text": "If dinner tonight is likely {restaurant}, pick your order at lunchtime, before you're hungry and tired.",
+      "when_to_use": "Earlier in the day, before her usual order time.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Adriaanse MA, Vinkers CDW, De Ridder DTD et al. Do implementation intentions help to eat a healthy diet? Systematic review and meta-analysis. Appetite 2011;56(1):183-193",
+          "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
+        },
+        {
+          "citation": "O'Connor DB, Armitage CJ, Ferguson E. Randomized test of an implementation intention-based tool to reduce stress-induced eating. Ann Behav Med 2015;49(3):331-343",
+          "link": "https://eprints.whiterose.ac.uk/93283"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_23",
+      "context_slots": [
+        "restaurant"
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_72",
+      "rule_id": "know_28",
+      "text": "When your {usual_item} arrives, eat it at the table without a screen and enjoy it.",
+      "when_to_use": "Evenings, when the order is coming. Not about eating less.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Robinson E et al. Eating attentively: a systematic review and meta-analysis of the effect of food intake memory and awareness on eating. Am J Clin Nutr 2013;97(4):728-742",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607652"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_59",
+      "context_slots": [
+        "usual_item"
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
         ],
         "alternative": null
       },
