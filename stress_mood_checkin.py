@@ -11,8 +11,8 @@ Schedule
 
 Phase confidence
 ----------------
-Follows global_policy.phase_definitions in knowledge_for_reasoning.json:
-predicted phases are only trusted with at least 2 logged cycles, every cycle
+Self-contained: the phase rules are constants in this file (no JSON read).
+Predicted phases are only trusted with at least 2 logged cycles, every cycle
 21-35 days, at most 7 days variation, and no hormonal contraception. If that
 fails, the whole daily window is off and we fall back to twice a week.
 
@@ -93,7 +93,7 @@ class CycleData:
         return [(b - a).days for a, b in zip(s, s[1:])]
 
     def phase_reliable(self) -> bool:
-        """phase_confidence_required from knowledge_for_reasoning.json."""
+        """True if predicted phases can be trusted (rules in the constants above)."""
         lengths = self.cycle_lengths()
         if self.hormonal_contraception or len(lengths) < MIN_LOGGED_CYCLES:
             return False
