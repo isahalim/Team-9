@@ -34,7 +34,7 @@
 ```
 Team-9/
 ├── README.md
-├── reasoning_agent/          # the personal health agent: adapters, rule matching, daily Claude call (placeholder)
+├── reasoning_agent/          # the personal health agent: API clients, rule matching, daily Claude call, output check
 ├── Literature_Memory/        # domain knowledge memory: what the literature says
 │   ├── reasoning_knowledge.json   # nudge rules, background rules, guardrails, safety (know_01 to know_28; know_18 and know_21 moved to GR)
 │   └── tips.json                  # tip library with evidence tiers and safety tags
@@ -73,7 +73,7 @@ The split follows a standard agent layout. **Memory** holds what the agent knows
 | `Personal_Memory/personal_context.template.json` | Blank personal context (PC) for one user, JSON form of the YAML in `PERSONAL_CONTEXT.md`. |
 | `Personal_Memory/PERSONAL_CONTEXT.md` | PC rules: what each section holds, when it changes, and how overrides, tip retirement and the reflection work. |
 | `tools/personal_context.py` | Writes PC only through its rules: cycle state, check-in scores, answers and overrides (pending, confirmed, deleted), the know_20 to know_28 food stage, tip ranking and retirement, and the end-of-cycle reflection. `python3 -m tools.personal_context` runs a rule self-check and replays Maya's 60 days. |
-| `reasoning_agent/` | Placeholder for the reasoning agent. Its README lists what will live there and the agreed behavior (prompt order, nudge cap, safety handling). |
+| `reasoning_agent/` | The reasoning agent: API clients (HealthKit via the backend, Plaid, WeatherKit, Google Calendar), signals, rule matching, the daily Claude call and the check on its output. It runs the daily flow below through `tools/guardrail_check.py` and `tools/personal_context.py`, and keeps no rules of its own. Real users' PC files go in `Personal_Memory/users/`, which git ignores. See `reasoning_agent/README.md`. |
 | `Persona-data-to-ingest/` | Simulated users. Two synthetic personas (`cyt-p01-maya`, `cyt-p02-denise`), each with a persona profile and 60 days of simulated user data, plus the iOS data collection tables (PDF). All data is fictional. The data files still use the product's earlier working name, CycleTune, in schema names and field keys such as `cycletune_checkin`; these are data identifiers, so the code reads them as they are. |
 
 ## Getting started
@@ -86,7 +86,15 @@ python3 -m tools.guardrail_check       # shows where answers go and screens two 
 python3 -m tools.personal_context      # rule self-check, then Maya's 60 days through the daily flow (--save rewrites the example PC)
 ```
 
-TODO: full setup and run instructions for the reasoning agent and the app.
+Run the reasoning agent's tests (offline, no API key needed):
+
+```bash
+python3 -m unittest discover -s reasoning_agent/tests -t .
+```
+
+To run it for a user, see `reasoning_agent/README.md` (needs the API credentials in `reasoning_agent/.env`).
+
+TODO: setup and run instructions for the app.
 
 ## Frontend
 

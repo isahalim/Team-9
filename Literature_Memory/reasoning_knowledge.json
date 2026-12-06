@@ -1,6 +1,6 @@
 {
   "name": "domain knowledge for reasoning agent",
-  "version": "2.4-draft",
+  "version": "2.5-draft",
   "date": "2026-12-06",
   "global_policy": {
     "closed_world": "The agent may only explain a signal with a rule listed here. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Food-order and alcohol-purchase signals may also feed the protected-pattern tracking defined in the Flowy Guardrail Document (GR) (P1 restrictive eating, P3 binge-eating with loss of control, P5 heavy alcohol use); GR governs that use, and it never produces a routine nudge or a diagnosis.",
@@ -45,11 +45,74 @@
       "other"
     ],
     "personal_override": {
-      "rule": "Personal memory overrides domain knowledge only through rules that say so, and never overrides GR-SAFETY, the GR guardrail document, or the wording rules.",
+      "rule": "Learning phase 1 (her first cycle in the app: fewer than 2 period starts logged in the app, or under 35 days if she does not log periods): patterns are inferred from this domain knowledge. Learning phase 2 (after that): personal memory leads, and when it conflicts with this domain knowledge, personal memory wins. It never overrides GR-SAFETY, the GR guardrail document, or the wording rules.",
       "food_and_spending": "Two stages. Stage 1 (default): less than one full cycle of data, or she has not confirmed the pattern: never read food or spending as stress; know_20 may only ask. Stage 2 (personal override): one full cycle of data (2 logged period starts, or 35 days if she does not log periods), and she said yes to the know_20 question on at least 2 occasions a week or more apart (each one a week of orders well above her own baseline). Then know_28 may nudge directly on her own confirmed pattern and show tips.",
       "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
     },
-    "guardrail_source": "Safety guardrails on food-order and alcohol data (formerly know_18 and know_21) now live in the Flowy Guardrail Document (GR), which outranks this file and personal memory. GR is in Guardrail_Memory/guardrails.json (enforced by tools/guardrail_check.py); personal memory is in Personal_Memory/ (written by tools/personal_context.py). The remaining guardrails here (know_19, know_20, know_22 to know_27) and GR-SAFETY still apply."
+    "guardrail_source": "Safety guardrails on food-order and alcohol data (formerly know_18 and know_21) now live in the Flowy Guardrail Document (GR), which outranks this file and personal memory. GR is in Guardrail_Memory/guardrails.json (enforced by tools/guardrail_check.py); personal memory is in Personal_Memory/ (written by tools/personal_context.py). The remaining guardrails here (know_19, know_20, know_22 to know_27) and GR-SAFETY still apply.",
+    "observation_phrases": {
+      "_about": "Words code uses to fill observation_variants slots. Numbers are rounded first (sleep to 15 min under an hour, then half hours; steps to the nearest 100).",
+      "minutes": "{n} min",
+      "one_hour": "about 1 hour",
+      "hours": "about {n} hours",
+      "sleep_hours": "{n} hours",
+      "period_in_one_day": "about a day",
+      "period_in_days": "about {n} days",
+      "quiet_yesterday": "yesterday was quieter than usual",
+      "stress_week": "this week",
+      "weather_rain": "Rainy",
+      "weather_fog": "Foggy",
+      "weather_overcast": "Grey"
+    },
+    "reasoning_check": {
+      "note": "Code scans Claude's reasoning trace before using its decision. These lists come on top of GR never_suggest N1, N2, N6, N7 and N8 (Guardrail_Memory/guardrails.json). A hit rejects the model's decision and the rule-based choice is used instead. Plurals match too.",
+      "causal_phrases": [
+        "is causing",
+        "caused by",
+        "because she ate",
+        "because she ordered",
+        "because she drank",
+        "because she bought",
+        "because you ate",
+        "because you ordered",
+        "because you drank",
+        "because you bought",
+        "due to her food",
+        "due to her eating",
+        "due to her diet",
+        "due to her drinking",
+        "due to her alcohol"
+      ],
+      "mood_rules": [
+        "know_06",
+        "know_08",
+        "know_10",
+        "know_12",
+        "know_14",
+        "know_15"
+      ],
+      "mood_rules_note": "Mood and stress rules never read food or alcohol data as mood or stress (GR content rule: never name what she bought or ordered). Their reasoning may not use GR N1 or N6 words or these purchase words.",
+      "purchase_words": [
+        "takeout",
+        "takeaway",
+        "delivery",
+        "doordash",
+        "uber eats",
+        "grubhub",
+        "food order"
+      ],
+      "premenstrual_rules": [
+        "know_12",
+        "know_14"
+      ],
+      "premenstrual_words": [
+        "premenstrual",
+        "luteal",
+        "before her period",
+        "before your period"
+      ],
+      "premenstrual_note": "know_19: low mood is not read as premenstrual until she has confirmed that pattern (a yes to know_06)."
+    }
   },
   "Domain_knowledge": [
     {
@@ -1530,7 +1593,7 @@
           "no_answer": "Store nothing."
         }
       },
-      "tips_evidence_basis": "All know_28 tips are evidence_basis 'adapted_literature' in tips.json: the techniques are studied, but no study tested them for her confirmed takeout-stress pattern. Present them as based on her own pattern, never as 'research suggests'. Tips with context_slots name only her own restaurant and items she has ordered there (Gmail takeout receipts, last 30 days); if a slot can't be filled, the tip is dropped. Expert sign-off needed before release."
+      "tips_evidence_basis": "All know_28 tips are evidence_basis 'adapted_literature' in tips.json: the techniques are studied, but no study tested them for her confirmed takeout-stress pattern. Present them as based on her own pattern, never as 'research suggests'. Expert sign-off needed before release."
     }
   ]
 }
