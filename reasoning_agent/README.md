@@ -64,3 +64,13 @@ Cost: the model is called only on days with a matched rule and a free slot, abou
 - **Never softened:** alcohol purchases (know_18) are never used for nudges, questions or tip choice, and the eating-disorder block (know_21) and GR-SAFETY always win.
 - **Tip evidence basis:** each tip in `tips.json` has `evidence_basis`. `direct_literature` means a cited study tested this kind of tip for the rule's situation. `adapted_literature` (all know_28 tips, each with `adapted_from`) means the technique is studied but not for her exact pattern, so the app presents it as based on her own pattern, never as "research suggests", and it needs expert sign-off before release.
 - **Food tips use only her own orders.** Tips with `context_slots` (tip_67 to tip_72) fill in her most-ordered restaurant and items she has actually ordered there, from Gmail takeout receipts in the last 30 days. Naming only items she has bought there keeps the tip true to her and to that menu, with no menu lookup. If a slot can't be filled, the tip is dropped. Alcohol items are never kept. Preview: `python -m reasoning_agent.demo --persona maya --food-tips`.
+
+## Receipt and menu pipeline (production plan)
+
+There is still one reasoning agent and one Claude call per user per day. The receipt work runs as background jobs that prepare data before that call, the same way the other data streams do.
+
+1. **Receipt parsing, one small call per new order email.** When a takeout email arrives, it becomes `{restaurant, items, time, total}` plus item tags (lighter, sweet drink, large size). Most takeout email comes from a few senders (DoorDash, Uber Eats, Grubhub, restaurant ordering systems), so a template parser per sender handles most of it. A small model such as Haiku, with a fixed output schema, handles the rest and does the item tagging. Alcohol items are dropped here.
+2. **Menu lookup, later and only if needed.** One call with web search (or a menu API) per new restaurant, cached and shared by every user who orders there. It tags menu items the same way as step 1. This is needed only to suggest items she has never ordered.
+3. **Tip matching stays in code.** Food tips have `{restaurant}`, `{usual_item}`, `{lighter_item}`, `{sweet_drink}` and `{large_item}` slots. Code fills them from her parsed receipts (and the cached menu, once it exists). A tip whose slots can't be filled is dropped for the day. The model never writes the food suggestion itself.
+
+**Demo:** the mock receipts in `mock_data/gmail_receipts.json` are already structured, so step 1 is skipped. Step 2 is replaced by her own order history: a tip only names an item she has already ordered at that restaurant, so it is on that menu.
