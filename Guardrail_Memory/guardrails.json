@@ -47,7 +47,7 @@
   },
   "protected_patterns": {
     "clinician_review": true,
-    "note": "Signals are derived values computed by the stream adapters. Passive food-order and alcohol data may count here (replaces former know_18/know_21), but only for quiet tracking and escalation, never a routine nudge or a diagnosis.",
+    "note": "Signals are derived values computed by the stream adapters.",
     "patterns": [
       {"id": "P1", "name": "Restrictive eating", "occurrence_if": "no_intake_days_in_a_row >= 2, or (no_intake_today and restriction_mention)", "params": {"no_intake_days_in_a_row": 2}},
       {"id": "P2", "name": "Purging or compensatory behavior", "occurrence_if": "purging_mention", "params": {}},

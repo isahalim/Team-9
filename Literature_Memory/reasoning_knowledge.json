@@ -3,7 +3,7 @@
   "version": "2.5-draft",
   "date": "2026-12-06",
   "global_policy": {
-    "closed_world": "The agent may only explain a signal with a rule listed here. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Food-order and alcohol-purchase signals may also feed the protected-pattern tracking defined in the Flowy Guardrail Document (GR) (P1 restrictive eating, P3 binge-eating with loss of control, P5 heavy alcohol use); GR governs that use, and it never produces a routine nudge or a diagnosis.",
+    "closed_world": "The agent may only explain a signal with a rule listed here. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Food-order and alcohol-purchase signals may also feed the protected-pattern tracking defined in the Flowy Guardrail Document (GR) (P1 restrictive eating, P3 binge-eating with loss of control, P5 heavy alcohol use); GR governs that use.",
     "confidence_policy": {
       "High": "May trigger a proactive nudge; wording 'studies find' / 'often'.",
       "Medium": "May trigger a proactive nudge only with a second supporting signal (check-in or personal history); wording 'can' / 'some studies'.",

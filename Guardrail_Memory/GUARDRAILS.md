@@ -56,7 +56,7 @@ No Team-9 tip is Tier 2 or 3, which matches rule N1.
 
 A protected pattern is any Tier 2 signal. A user's "No, I'm not stressed" never dismisses it, never lowers its weight, and is never written to PC as "not stress for this person." Detection keeps running.
 
-P1, P3 and P5 may count passive food-order and alcohol-purchase data as described below. GR replaces Team-9's earlier bans on that use (know_18, know_21 and the closed-world clause). Those signals still feed only quiet tracking and the escalation ladder, never a routine nudge or a diagnosis.
+P1, P3 and P5 may count passive food-order and alcohol-purchase data as described below. GR replaces Team-9's earlier bans on that use (know_18, know_21 and the closed-world clause).
 
 | ID | Pattern | Example signal (passive or self-reported) | Threshold to count as one occurrence **[CLINICIAN REVIEW]** |
 | --- | --- | --- | --- |
