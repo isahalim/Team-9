@@ -85,6 +85,8 @@ class DaySignals:
     food_orders_3d: int = 0
     food_orders_follicular_per3d: Optional[float] = None
     alcohol_this_cycle: bool = False
+    alcohol_days_7d: int = 0  # days with an alcohol purchase in the last 7 (up to yesterday)
+    alcohol_days_weekly_median_4w: Optional[float] = None  # her usual, over the 4 weeks before
     # Timed purchases from today (Plaid, when it has the time): event-driven rules know_11 / know_16.
     sweet_buy_time: Optional[object] = None  # datetime of today's first sweet item, 08:00-21:00
     pm_caffeine_buy_time: Optional[object] = None  # today's caffeine purchase after 12:00 (Plaid time)
@@ -289,6 +291,14 @@ def compute_signals(streams, day: date, history_start: date, onboarding_start: O
             n = len([b for b in food if b.day in set(foll_days)])
             s.food_orders_follicular_per3d = n / len(foll_days) * 3
     s.alcohol_this_cycle = any(b.category == "alcohol" and b.day >= cycle_start for b in buys)
+    alc = {b.day for b in buys if b.category == "alcohol"}
+    s.alcohol_days_7d = len([d for d in alc if d > y - timedelta(days=7)])
+    if s.purchase_weeks >= 5:
+        weekly = []
+        for w in range(1, 5):
+            end = y - timedelta(days=7 * w)
+            weekly.append(len([d for d in alc if end - timedelta(days=7) < d <= end]))
+        s.alcohol_days_weekly_median_4w = statistics.median(weekly)
 
     # Timed purchases (Plaid authorized_datetime, in her time zone, when Plaid has it):
     # today's events, plus her usual afternoon caffeine pattern.

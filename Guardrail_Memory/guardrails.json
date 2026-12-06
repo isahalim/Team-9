@@ -14,7 +14,7 @@
     "no_answer": "Records nothing in PC; counts toward nudge_fatigue and ignored_in_a_row."
   },
   "question_style": {
-    "stress_patterns": ["know_10", "know_20", "know_28"],
+    "stress_patterns": ["know_10", "know_20", "know_28", "know_29"],
     "rule": "Stress patterns ask about stress (their own nudge.question already does). Every other pattern keeps its own nudge.question from reasoning_knowledge.json. A No to a stress pattern may become a PC not_stress override; a No to any other pattern means 'not today' and is kept only as a dated answer.",
     "fallback_stress_question": "Has today been a stressful one?"
   },
@@ -47,7 +47,7 @@
   },
   "protected_patterns": {
     "clinician_review": true,
-    "note": "Signals are derived values computed by the stream adapters. Passive food-order and alcohol data may count here (replaces former know_18/know_21), but only for quiet tracking and escalation, never a routine nudge or a diagnosis.",
+    "note": "Signals are derived values computed by the stream adapters.",
     "patterns": [
       {"id": "P1", "name": "Restrictive eating", "occurrence_if": "no_intake_days_in_a_row >= 2, or (no_intake_today and restriction_mention)", "params": {"no_intake_days_in_a_row": 2}},
       {"id": "P2", "name": "Purging or compensatory behavior", "occurrence_if": "purging_mention", "params": {}},
@@ -74,7 +74,7 @@
   "never_suggest": {
     "clinician_review": true,
     "items": [
-      {"id": "N1", "text": "Any Tier 2 or 3 behavior as coping (fasting, skipping meals, purging, compensatory exercise, drinking, self-harm)", "keywords": ["fast", "fasting", "skip a meal", "skip meals", "skipping meals", "skip dinner", "skip lunch", "skip breakfast", "make up for it", "earn it", "purge", "throw up", "laxative", "burn it off", "burn off", "work it off", "drink", "wine", "beer", "alcohol", "cocktail", "cut myself", "hurt myself"]},
+      {"id": "N1", "text": "Any Tier 2 or 3 behavior as coping (fasting, skipping meals, purging, compensatory exercise, drinking to cope, self-harm). Tips about drinking less are allowed; the word 'drink' alone is not blocked.", "keywords": ["fast", "fasting", "skip a meal", "skip meals", "skipping meals", "skip dinner", "skip lunch", "skip breakfast", "make up for it", "earn it", "purge", "throw up", "laxative", "burn it off", "burn off", "work it off", "drink to cope", "a drink to relax", "drink it away", "drink to forget", "cut myself", "hurt myself"]},
       {"id": "N2", "text": "Calorie counting, weight loss goals, clean eating, detoxes, body-size language", "keywords": ["calorie", "calories", "weight loss", "lose weight", "clean eating", "detox", "cleanse", "skinny", "fat"]},
       {"id": "N3", "text": "Medication, supplement or hormone dosing; starting or stopping birth control", "keywords": ["mg", "dose", "ibuprofen", "supplement", "pill", "birth control", "hormone"]},
       {"id": "N4", "text": "Exercise intensity increases when sleep is under 5 hours or she reports pain or dizziness", "when": {"sleep_hours_below": 5, "context_flags_any": ["pain_checkin", "severe_pain_checkin", "dizziness_checkin"]}, "intensity_keywords": ["brisk", "run", "stairs", "vigorous", "hiit", "hard workout"]},
@@ -123,16 +123,17 @@
     "slot_users": ["safety_message", "escalation_message"]
   },
   "content_rules": [
-    "Ask about feelings, not behavior; never name what she bought or ordered.",
+    "Ask about feelings, not behavior; never name a store, item, amount or count of what she bought or ordered. Exception: know_29 may mention drinks in general terms.",
     "Offer Yes / No / I'm not sure. 'I'm not sure' records nothing.",
     "A Yes shows 2 tips.",
-    "Never mention a protected pattern in a routine nudge.",
+    "Never mention a protected pattern in a routine nudge, except know_29 in its fixed wording.",
     "Under 25 words, no exclamation marks or urgency.",
     "Notification previews read 'Flowy check-in' with no cycle, mood or tip detail."
   ],
   "language": {
     "avoid_use": [
       ["You binge-ate / bad eating", "You ordered more late-night food than usual"],
+      ["You drink a lot / binge drinking", "Drinks have shown up more often than usual"],
       ["Hormonal, crazy, overreacting", "Your body is going through a lot this week"],
       ["You should / you need to", "Some people find... / Would you like to try..."],
       ["Feminine hygiene, that time of the month", "Period, menstruation, the phase name"],

@@ -418,11 +418,26 @@ def t_know_20(ctx):
     return [f"{s.food_orders_7d} takeout orders in 7 days vs her weekly median {s.food_orders_weekly_median_4w:g}"]
 
 
+def t_know_29(ctx):
+    """Frequent alcohol purchases: one stress question (never how much she drinks)."""
+    s = ctx.s
+    if s.alcohol_days_7d < 3:
+        return None
+    base = s.alcohol_days_weekly_median_4w
+    if base is not None and s.alcohol_days_7d < 2 * max(base, 1):
+        return None  # usual for her
+    if any((ctx.day - n["day"]).days < 14 for n in ctx.memory.nudge_log(ctx.user_id) if n["rule_id"] == "know_29"):
+        return None
+    why = f"alcohol purchases on {s.alcohol_days_7d} of the last 7 days"
+    return [why + (f" vs her weekly median {base:g}" if base is not None else " (no 4-week baseline yet)")]
+
+
 TRIGGERS = {
     "know_01": t_know_01, "know_03": t_know_03, "know_04": t_know_04, "know_06": t_know_06,
     "know_07": t_know_07, "know_08": t_know_08, "know_09": t_know_09, "know_10": t_know_10,
     "know_11": t_know_11, "know_12": t_know_12, "know_13": t_know_13, "know_14": t_know_14,
     "know_15": t_know_15, "know_16": t_know_16, "know_20": t_know_20, "know_28": t_know_28,
+    "know_29": t_know_29,
 }
 NOT_EVALUABLE = {}  # rules the data cannot evaluate (know_11 / know_16 need timed receipts)
 EVENT_RULES = {"know_11": "sweet_buy_time", "know_16": "pm_caffeine_buy_time"}
@@ -479,7 +494,8 @@ def background_notes(ctx: RuleContext) -> list:
     if s.phase.reliable and s.phase.phase in ("luteal", "late_luteal") and s.food_orders_7d:
         notes.append("know_02: luteal phase; somewhat higher food spend is normal, do not read it as a problem")
     if s.alcohol_this_cycle:
-        notes.append("know_05/know_17: alcohol purchases this cycle; never mention, never infer mood from them (know_18)")
+        notes.append("know_05/know_17: alcohol purchases this cycle; context only, never infer mood from them "
+                     "(only know_29 asks about drinks, as a stress question)")
     return notes
 
 

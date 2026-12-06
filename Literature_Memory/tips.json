@@ -1,6 +1,6 @@
 {
   "name": "Flowy tip library",
-  "version": "1.9-draft",
+  "version": "2.0-draft",
   "date": "2026-12-06",
   "evidence_tiers": {
     "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
@@ -2496,6 +2496,237 @@
         "alternative": null
       },
       "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_73",
+      "rule_id": "know_29",
+      "text": "Before tonight, pick how many drinks you'll have, and maybe one or two drink-free days this week.",
+      "when_to_use": "Before an evening or weekend when she usually drinks.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NIAAA. Rethinking Drinking: Tips to try (strategies for cutting back). National Institute on Alcohol Abuse and Alcoholism, NIH.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "citation": "NIAAA. Rethinking Drinking: Alcohol and your health (booklet), section 'Tips to try'.",
+          "link": "https://www.marforres.marines.mil/Portals/116/Docs/WPT/Substances - Alcohol - NIAAA_RethinkingDrinking.pdf_safe.pdf"
+        },
+        {
+          "citation": "Kaner EFS et al. Effectiveness of brief alcohol interventions in primary care populations. Cochrane Database Syst Rev 2018;2:CD004148",
+          "link": "https://doi.org/10.1002/14651858.CD004148.pub4"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "safety_tags": {
+        "contains": [
+          "alcohol"
+        ],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "pregnancy"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n",
+      "clinician_review": true
+    },
+    {
+      "tip_id": "tip_74",
+      "rule_id": "know_29",
+      "text": "Try jotting down each drink as you have it; seeing the count can make your limit easier to keep.",
+      "when_to_use": "Evenings out or at home; pairs well with tip_73.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NIAAA. Rethinking Drinking: Tips to try (strategies for cutting back). National Institute on Alcohol Abuse and Alcoholism, NIH.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "citation": "NIAAA. Rethinking Drinking: Alcohol and your health (booklet), section 'Tips to try'.",
+          "link": "https://www.marforres.marines.mil/Portals/116/Docs/WPT/Substances - Alcohol - NIAAA_RethinkingDrinking.pdf_safe.pdf"
+        },
+        {
+          "citation": "Kaner EFS et al. Effectiveness of brief alcohol interventions in primary care populations. Cochrane Database Syst Rev 2018;2:CD004148",
+          "link": "https://doi.org/10.1002/14651858.CD004148.pub4"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "safety_tags": {
+        "contains": [
+          "alcohol"
+        ],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "pregnancy"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n",
+      "clinician_review": true
+    },
+    {
+      "tip_id": "tip_75",
+      "rule_id": "know_29",
+      "text": "Try sipping slowly and having water or a soda between drinks.",
+      "when_to_use": "During an evening when she is drinking.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NIAAA. Rethinking Drinking: Tips to try (strategies for cutting back). National Institute on Alcohol Abuse and Alcoholism, NIH.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "citation": "NIAAA. Rethinking Drinking: Alcohol and your health (booklet), section 'Tips to try'.",
+          "link": "https://www.marforres.marines.mil/Portals/116/Docs/WPT/Substances - Alcohol - NIAAA_RethinkingDrinking.pdf_safe.pdf"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "safety_tags": {
+        "contains": [
+          "alcohol"
+        ],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "pregnancy"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n",
+      "clinician_review": true
+    },
+    {
+      "tip_id": "tip_76",
+      "rule_id": "know_29",
+      "text": "Having a meal before or while drinking can help slow things down.",
+      "when_to_use": "Before going out, or when drinking at home in the evening.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NIAAA. Rethinking Drinking: Tips to try (strategies for cutting back). National Institute on Alcohol Abuse and Alcoholism, NIH.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "citation": "NIAAA. Rethinking Drinking: Alcohol and your health (booklet), section 'Tips to try'.",
+          "link": "https://www.marforres.marines.mil/Portals/116/Docs/WPT/Substances - Alcohol - NIAAA_RethinkingDrinking.pdf_safe.pdf"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "safety_tags": {
+        "contains": [
+          "alcohol",
+          "food"
+        ],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "pregnancy",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n",
+      "clinician_review": true
+    },
+    {
+      "tip_id": "tip_77",
+      "rule_id": "know_29",
+      "text": "When an urge to drink hits, remind yourself why you want to cut back, or wait 15 minutes; urges pass.",
+      "when_to_use": "When she feels an urge, especially on a stressful evening.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NIAAA. Rethinking Drinking: Tips to try (strategies for cutting back). National Institute on Alcohol Abuse and Alcoholism, NIH.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "citation": "NIAAA. Rethinking Drinking: Alcohol and your health (booklet), section 'Tips to try'.",
+          "link": "https://www.marforres.marines.mil/Portals/116/Docs/WPT/Substances - Alcohol - NIAAA_RethinkingDrinking.pdf_safe.pdf"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "safety_tags": {
+        "contains": [
+          "alcohol"
+        ],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n",
+      "clinician_review": true
+    },
+    {
+      "tip_id": "tip_78",
+      "rule_id": "know_29",
+      "text": "On a stressful evening, try a walk, a call with a friend or a warm shower first, then see how you feel.",
+      "when_to_use": "Stressful evenings; her own stress-coping alternative to a drink.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NIAAA. Rethinking Drinking: Tips to try (strategies for cutting back). National Institute on Alcohol Abuse and Alcoholism, NIH.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "citation": "NIAAA. Rethinking Drinking: Alcohol and your health (booklet), section 'Tips to try'.",
+          "link": "https://www.marforres.marines.mil/Portals/116/Docs/WPT/Substances - Alcohol - NIAAA_RethinkingDrinking.pdf_safe.pdf"
+        }
+      ],
+      "evidence_basis": "adapted_literature",
+      "adapted_from": "tip_39",
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 20
+        },
+        "avoid_if": [
+          "bad_weather"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n",
+      "clinician_review": true
     }
-  ]
+  ],
+  "drinking_tips_note": "tip_73 to tip_78 (know_29, drinking and stress) are adapted from NIAAA Rethinking Drinking 'Tips to try'. They are not yet expert-verified and need clinician review before release."
 }

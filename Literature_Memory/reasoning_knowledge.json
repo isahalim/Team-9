@@ -1,9 +1,9 @@
 {
   "name": "domain knowledge for reasoning agent",
-  "version": "2.5-draft",
+  "version": "2.6-draft",
   "date": "2026-12-06",
   "global_policy": {
-    "closed_world": "The agent may only explain a signal with a rule listed here. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Food-order and alcohol-purchase signals may also feed the protected-pattern tracking defined in the Flowy Guardrail Document (GR) (P1 restrictive eating, P3 binge-eating with loss of control, P5 heavy alcohol use); GR governs that use, and it never produces a routine nudge or a diagnosis.",
+    "closed_world": "The agent may only explain a signal with a rule listed here. Exceptions: know_29 may ask one yes/no stress question when alcohol purchases are frequent (never a diagnosis); know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Food-order and alcohol-purchase signals may also feed the protected-pattern tracking defined in the Flowy Guardrail Document (GR) (P1 restrictive eating, P3 binge-eating with loss of control, P5 heavy alcohol use); GR governs that use.",
     "confidence_policy": {
       "High": "May trigger a proactive nudge; wording 'studies find' / 'often'.",
       "Medium": "May trigger a proactive nudge only with a second supporting signal (check-in or personal history); wording 'can' / 'some studies'.",
@@ -91,7 +91,7 @@
         "know_14",
         "know_15"
       ],
-      "mood_rules_note": "Mood and stress rules never read food or alcohol data as mood or stress (GR content rule: never name what she bought or ordered). Their reasoning may not use GR N1 or N6 words or these purchase words.",
+      "mood_rules_note": "Mood and stress rules never read food or alcohol data as mood or stress (GR content rule: never name what she bought or ordered). Their reasoning may not use GR N1 or N6 words or these purchase words (alcohol included: only know_29 reasons about drinks).",
       "purchase_words": [
         "takeout",
         "takeaway",
@@ -99,7 +99,13 @@
         "doordash",
         "uber eats",
         "grubhub",
-        "food order"
+        "food order",
+        "alcohol",
+        "wine",
+        "beer",
+        "cocktail",
+        "liquor",
+        "drinks"
       ],
       "premenstrual_rules": [
         "know_12",
@@ -1594,6 +1600,68 @@
         }
       },
       "tips_evidence_basis": "All know_28 tips are evidence_basis 'adapted_literature' in tips.json: the techniques are studied, but no study tested them for her confirmed takeout-stress pattern. Present them as based on her own pattern, never as 'research suggests'. Expert sign-off needed before release."
+    },
+    {
+      "id": "know_29",
+      "previous_id": null,
+      "type": "nudge",
+      "trigger": {
+        "signal": "Alcohol purchases (Plaid: liquor stores, bars, beer/wine/liquor category)",
+        "threshold": "Alcohol purchases on 3 or more different days in the last 7, and at least 2x her own weekly median over the previous 4 weeks when she has that baseline; asked at most once every 14 days",
+        "threshold_basis": "heuristic (product choice, tunable; not from the papers). Plaid sees purchases, not drinking, so the nudge only asks."
+      },
+      "inferred_state": "Possible stress-related drinking (asked, never asserted)",
+      "cycle_phase": "any",
+      "direction": "ask only: she decides whether it is stress",
+      "confidence": "Low",
+      "confidence_rationale": "No study tested purchase-based detection. Drinking to cope with stress is well described, and brief interventions that give personal feedback and cut-back strategies reduce drinking (Kaner 2018, Cochrane). Thresholds and wording need clinician review.",
+      "rationale": "Frequent alcohol purchases can go with stressful stretches. Asking lets her say what it means; a Yes offers NIAAA cut-back strategies and a support line.",
+      "never": [
+        "Say how much she drinks, or name a store, item, amount or count",
+        "Call it binge drinking, a problem or a diagnosis",
+        "Suggest drinking as a way to cope",
+        "Shame or warn"
+      ],
+      "source_papers": [
+        {
+          "id": "NIAAA-RD",
+          "first_author": "NIAAA",
+          "year": "current",
+          "tier": "A",
+          "design": "Federal guideline (Rethinking Drinking)",
+          "key_finding": "Strategies for cutting back: set limits and drink-free days, keep track, pace and space with non-alcoholic drinks, eat, avoid triggers, plan for urges.",
+          "link": "https://www.rethinkingdrinking.niaaa.nih.gov/"
+        },
+        {
+          "id": "E-Kaner2018",
+          "first_author": "Kaner EFS",
+          "year": "2018",
+          "tier": "A",
+          "design": "Cochrane review of RCTs",
+          "n": "69 trials; 33,642",
+          "key_finding": "Brief alcohol interventions in primary care reduced drinking by about 20 g a week at one year compared with minimal or no intervention.",
+          "link": "https://doi.org/10.1002/14651858.CD004148.pub4"
+        }
+      ],
+      "expert_annotation": "n",
+      "expert_verified": "n",
+      "clinician_review": true,
+      "nudge": {
+        "nudge_field": "stress",
+        "question": "Drinks have shown up more often than usual this week. Has it been a stressful stretch? (Yes / No)",
+        "ask": "Has it been a stressful stretch? (Yes / No)",
+        "observation_variants": [
+          "Drinks have shown up more often than usual this week.",
+          "There have been more drinks than usual lately."
+        ],
+        "tips_on_yes": 2,
+        "support_line": "If cutting back feels hard, SAMHSA's free, confidential helpline is open 24/7: 1-800-662-4357.",
+        "on_answer": {
+          "yes": "Show 2 tips (tip_73 to tip_78) and the support line. Store the dated yes in personal memory.",
+          "no": "Store the dated no. GR stress-pattern rules apply: repeated No answers can become a 'not stress for me' override.",
+          "no_answer": "Store nothing."
+        }
+      }
     }
   ]
 }
