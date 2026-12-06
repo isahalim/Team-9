@@ -10,11 +10,12 @@
       "Medium": "B-tier meta-analysis or strong cohort/diary study, or A-tier with heterogeneity / indirect relevance",
       "Low": "single small or associational study, conflicting results, or Low relevance"
     },
+    "explain_surface": "CycleTune has no chat window, so the user never asks questions. 'Explain' rules are never replies; they appear only as the 'why' line under a nudge or as context on the insights screen.",
     "closed_world": "The agent may only explain a signal with a rule listed here. Signals with no rule (general shopping, night eating, food-delivery frequency, alcohol by cycle phase) are never interpreted as mood, stress or health states.",
     "confidence_policy": {
       "High": "May trigger a proactive nudge; wording 'studies find' / 'often'.",
       "Medium": "May trigger a proactive nudge only with a second supporting signal (check-in or personal history); wording 'can' / 'some studies'.",
-      "Low": "Never triggers on its own. Explain only when the user asks why, wording 'a few small studies suggest'.",
+      "Low": "Never triggers on its own. Shown only as background 'why' context on the insights screen or under a related nudge, wording 'a few small studies suggest'.",
       "Rejected": "Never used as a reason. Listed only as guardrails."
     },
     "personal_memory_override": [
@@ -41,9 +42,9 @@
     "safety": {
       "id": "GR-SAFETY",
       "rules": [
-        "Any self-harm or suicidal language: stop all nudges, respond with care and show crisis resources.",
+        "Persistently very low mood in check-ins (e.g. mood 1/5 on 3 or more days in a row; heuristic, tunable): stop all nudges and show crisis and support resources with care.",
         "Severe or new pain, very heavy bleeding, missed periods (possible pregnancy), or symptoms getting worse over months: suggest seeing a clinician; do not explain them with cycle rules.",
-        "Never name a diagnosis (PMS, PMDD, depression, eating disorder) about the user unless the user has said it first."
+        "Never name a diagnosis (PMS, PMDD, depression, eating disorder) about the user unless the user has added it to their own profile first."
       ]
     }
   },
@@ -103,7 +104,7 @@
       "confidence": "Low",
       "confidence_rationale": "E01 meta-analysis (B, High relevance) finds ~168 kcal/day more but with large between-study variation; E02's large cohort found no significant change in total calories. Conflicting, so Low.",
       "effect": "About +168 kcal/day luteal vs follicular on average across 15 studies (results varied a lot); E02: +3-4 g/day protein after ovulation, total calories unchanged.",
-      "rationale": "Some women eat a bit more in the second half of the cycle, but it isn't consistent, so the agent may mention it only if the user asks why they're hungrier.",
+      "rationale": "Some women eat a bit more in the second half of the cycle, but it isn't consistent, so the agent may show it only as background on the insights screen when luteal food spend is up, never as a nudge.",
       "allowed_nudge_wording": [
         "Some studies find appetite runs a little higher in the second half of the cycle, though not for everyone."
       ],
@@ -236,8 +237,8 @@
       "id": "R05",
       "type": "explain",
       "trigger": {
-        "signal": "User asks why premenstrual symptoms are worse AND alcohol purchases this cycle",
-        "threshold": "Explain only on request",
+        "signal": "Premenstrual check-ins (mood, stress) worse than the user's own baseline AND alcohol purchases this cycle",
+        "threshold": "Insights-screen context only, never a nudge",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Alcohol linked with PMS (cause unclear)",
@@ -246,12 +247,12 @@
       "confidence": "Low",
       "confidence_rationale": "E53 meta-analysis shows an association (Expert: Medium relevance), but E54, the large prospective nurses' study (Expert: High relevance), found no significant link over time.",
       "effect": "Drinkers 1.45x and heavy drinkers 1.79x the odds of PMS (19 studies); heavy drinkers not significantly more likely to develop PMS over time (n=3,025).",
-      "rationale": "The evidence conflicts, so the agent never raises alcohol proactively and, if asked, says the link is unclear.",
+      "rationale": "The evidence conflicts, so the agent never raises alcohol in a nudge; on the insights screen it says the link is unclear.",
       "allowed_nudge_wording": [
         "Some studies link drinking with more premenstrual symptoms, but a large long-term study didn't find that, so it's unclear."
       ],
       "do_not_fire_when": [
-        "Never proactive",
+        "Never as a push nudge",
         "Never moralize about alcohol"
       ],
       "source_papers": [
