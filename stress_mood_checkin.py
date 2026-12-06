@@ -11,10 +11,9 @@ Schedule
 
 Phase confidence
 ----------------
-Self-contained: the phase rules are constants in this file (no JSON read).
-Predicted phases are only trusted with at least 2 logged cycles, every cycle
-21-35 days, at most 7 days variation, and no hormonal contraception. If that
-fails, the whole daily window is off and we fall back to twice a week.
+Phases and reliability come from ``cycle_phase.get_phase`` (one source of
+truth). If the prediction is unreliable, the whole daily window is off and we
+fall back to twice a week.
 
 Personal memory
 ---------------
@@ -35,11 +34,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Iterable, Optional, Sequence
 
-# Phase-confidence thresholds (phase_definitions.phase_confidence_required).
-MIN_LOGGED_CYCLES = 2
-MIN_CYCLE_LEN = 21
-MAX_CYCLE_LEN = 35
-MAX_CYCLE_VARIATION = 7
+from cycle_phase import Period, get_phase, is_reliable, predict_next_start
 
 # Twice-weekly days: Monday (0) and Thursday (3), 3-4 days apart.
 DEFAULT_WEEKLY_DAYS = (0, 3)
@@ -70,52 +65,25 @@ DEFAULT_WINDOW = DailyWindow()
 class CycleData:
     """What the scheduler needs to know about her cycle.
 
-    period_starts: logged first-bleeding days, any order.
-    predicted_next_start: next predicted period; if None it is computed as
-        last logged start + mean logged cycle length.
+    period_starts: logged periods, as start dates or (start, end) tuples.
+    predicted_next_start: next predicted period; if None it is computed by
+        cycle_phase (last logged start + mean logged cycle length).
     hormonal_contraception: True turns off predicted phases.
     window: daily window; personal memory can replace it.
     weekly_days: weekdays (Mon=0) for the twice-weekly check-in.
     """
 
-    period_starts: Sequence[date] = field(default_factory=list)
+    period_starts: Sequence[Period] = field(default_factory=list)
     predicted_next_start: Optional[date] = None
     hormonal_contraception: bool = False
     window: DailyWindow = DEFAULT_WINDOW
     weekly_days: Sequence[int] = DEFAULT_WEEKLY_DAYS
 
-    @property
-    def starts(self) -> list:
-        return sorted(set(self.period_starts))
-
-    def cycle_lengths(self) -> list:
-        s = self.starts
-        return [(b - a).days for a, b in zip(s, s[1:])]
-
     def phase_reliable(self) -> bool:
-        """True if predicted phases can be trusted (rules in the constants above)."""
-        lengths = self.cycle_lengths()
-        if self.hormonal_contraception or len(lengths) < MIN_LOGGED_CYCLES:
-            return False
-        if any(not MIN_CYCLE_LEN <= n <= MAX_CYCLE_LEN for n in lengths):
-            return False
-        return max(lengths) - min(lengths) <= MAX_CYCLE_VARIATION
+        return is_reliable(self.period_starts, self.hormonal_contraception)
 
     def next_start(self, after: date) -> Optional[date]:
-        """Predicted start of the period following the last start <= after."""
-        last = self.last_start(after)
-        if last is None:
-            return None
-        if self.predicted_next_start and self.predicted_next_start > last:
-            return self.predicted_next_start
-        lengths = self.cycle_lengths()
-        if not lengths:
-            return None
-        return last + timedelta(days=round(sum(lengths) / len(lengths)))
-
-    def last_start(self, on_or_before: date) -> Optional[date]:
-        past = [d for d in self.starts if d <= on_or_before]
-        return past[-1] if past else None
+        return predict_next_start(after, self.period_starts, self.predicted_next_start)
 
 
 @dataclass(frozen=True)
@@ -132,21 +100,20 @@ def should_show_checkin(
     if nudge_asked_today:
         return CheckinDecision(today, False, "nudge_today")
 
+    p = get_phase(
+        today, cycle.period_starts, cycle.hormonal_contraception, cycle.predicted_next_start
+    )
     window = cycle.window
-    reliable = cycle.phase_reliable()
 
-    if reliable:
+    if p.reliable:
         # First period days: from her log ...
-        last = cycle.last_start(today)
-        if last is not None and (today - last).days in window.period():
+        if p.cycle_day is not None and p.cycle_day in window.period():
             return CheckinDecision(today, True, "period_day")
-        nxt = cycle.next_start(today)
-        if nxt is not None:
-            days_to = (nxt - today).days
-            if days_to in window.before():
+        if p.days_to_next is not None:
+            if p.days_to_next in window.before():
                 return CheckinDecision(today, True, "late_luteal")
             # ... or predicted, if the period is due but not logged yet.
-            if -days_to in window.period():
+            if -p.days_to_next in window.period():
                 return CheckinDecision(today, True, "period_day")
 
     if today.weekday() in cycle.weekly_days:
