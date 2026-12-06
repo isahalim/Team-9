@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+@import 'konsta/react/theme.css';
+
+@theme {
+  /* iOS system blue for the stand-in apps and the Director; the sea for Tend itself; Calendar's own red. */
+  --color-brand-primary: #007aff;
+  --color-brand-tend: #087f9f;
+  --color-brand-pink: #ff5c93;
+  --color-brand-cal: #ff3b30;
+  /* One accent per mood (src/mood.ts). Each is dark enough for white text on a filled button. */
+  --color-brand-sun: #9a6c00;
+  --color-brand-slate: #5f6f86;
+  --color-brand-violet: #7c5fd0;
+  --color-brand-orange: #cc4e12;
+  --color-brand-red: #d63b36;
+  --color-brand-blue: #2f6fe0;
+  --color-brand-indigo: #4f55c8;
+  --color-brand-amber: #ab5f1c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #e5e5ea;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The phone's own scroll areas never show scrollbars, as on iOS. */
+.phone-screen *::-webkit-scrollbar {
+  display: none;
+}
+.phone-screen * {
+  scrollbar-width: none;
+}
+
+/*
+ * The sea: Tend's own background. Three stops, top to bottom, that change with the mood she picked.
+ * Registered as colours so the whole screen can fade from one mood to the next.
+ */
+@property --sea-a {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c8f4ff;
+}
+@property --sea-b {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #7ddcf6;
+}
+@property --sea-c {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #34a6e6;
+}
+
+.tend-sea {
+  --sea-a: #c8f4ff;
+  --sea-b: #7ddcf6;
+  --sea-c: #34a6e6;
+  background:
+    radial-gradient(110% 46% at 88% -4%, rgb(255 255 255 / 0.85) 0%, transparent 62%),
+    radial-gradient(90% 40% at -10% 104%, rgb(255 255 255 / 0.4) 0%, transparent 70%),
+    linear-gradient(180deg, var(--sea-a) 0%, var(--sea-b) 44%, var(--sea-c) 100%);
+  transition:
+    --sea-a 0.9s ease,
+    --sea-b 0.9s ease,
+    --sea-c 0.9s ease;
+
+  /* Inside the sea the library's page surface is clear, and its cards, lists and sheets are frosted glass. */
+  --color-ios-light-surface: transparent;
+  --color-ios-light-surface-1: rgb(255 255 255 / 0.58);
+  --color-ios-light-surface-2: rgb(255 255 255 / 0.5);
+  --color-ios-light-surface-3: rgb(255 255 255 / 0.7);
+  --color-ios-light-surface-variant: rgb(255 255 255 / 0.5);
+}
+.tend-sea[data-mood='fine'] {
+  --sea-a: #fff6c2;
+  --sea-b: #ffe066;
+  --sea-c: #ffb938;
+}
+.tend-sea[data-mood='lowEnergy'] {
+  --sea-a: #e6ebf1;
+  --sea-b: #bcc8d6;
+  --sea-c: #8194ab;
+}
+.tend-sea[data-mood='foggy'] {
+  --sea-a: #ebe3ff;
+  --sea-b: #bfaef5;
+  --sea-c: #8f78e6;
+}
+.tend-sea[data-mood='tense'] {
+  --sea-a: #ffe6cf;
+  --sea-b: #ffb877;
+  --sea-c: #ff8a3d;
+}
+.tend-sea[data-mood='achy'] {
+  --sea-a: #ffdeda;
+  --sea-b: #ffa296;
+  --sea-c: #f0685c;
+}
+.tend-sea[data-mood='down'] {
+  --sea-a: #d3e2ff;
+  --sea-b: #8fb3ff;
+  --sea-c: #3f79ea;
+}
+.tend-sea[data-mood='restless'] {
+  --sea-a: #dfe1ff;
+  --sea-b: #a6aaf5;
+  --sea-c: #6a70e0;
+}
+.tend-sea[data-mood='warm'] {
+  --sea-a: #ffecc2;
+  --sea-b: #ffcf6e;
+  --sea-c: #f2a033;
+}
+
+/* Two slow swells along the bottom, behind everything, so the sea is never quite still. */
+.tend-sea::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 300px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size:
+    786px 300px,
+    524px 240px;
+  background-position:
+    0 100%,
+    0 100%;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 786 300' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-opacity='.2' d='M0 60C98 20 295 20 393 60S688 100 786 60V300H0Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 524 240' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-opacity='.16' d='M0 50C65 80 197 80 262 50S459 20 524 50V240H0Z'/%3E%3C/svg%3E");
+  animation: tend-tide 22s linear infinite;
+}
+@keyframes tend-tide {
+  to {
+    background-position:
+      -786px 100%,
+      524px 100%;
+  }
+}
+
+/* Frost: the library's own glass recipe (blur, bright rim) on its cards, strong lists and sheets. */
+.tend-sea .k-card,
+.tend-sea .k-list.bg-ios-light-surface-1,
+.tend-sea .k-block.bg-ios-light-surface-1 {
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    inset 0 1px 0 0 rgb(255 255 255 / 0.9),
+    0 10px 30px -12px rgb(20 60 110 / 0.28);
+}
+.tend-sea .k-sheet,
+.tend-sea .k-popup {
+  --color-ios-light-surface: rgb(255 255 255 / 0.2);
+  --color-ios-light-surface-1: rgb(255 255 255 / 0.86);
+  -webkit-backdrop-filter: blur(30px) saturate(1.8);
+  backdrop-filter: blur(30px) saturate(1.8);
+}
+
+/* Small motions the plant and the cards share. Each one stops for anyone who has asked for less motion. */
+@keyframes tend-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+@keyframes tend-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scaleX(0.82);
+    opacity: 0.16;
+  }
+}
+.tend-bob {
+  animation: tend-bob 4.5s ease-in-out infinite;
+}
+.tend-bob-shadow {
+  animation: tend-shadow 4.5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tend-bob,
+  .tend-bob-shadow,
+  .tend-sea::before {
+    animation: none;
+  }
+  .tend-sea {
+    transition: none;
+  }
+}

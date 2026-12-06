@@ -1,0 +1,79 @@
+/*
+ * How the pictures in TipArt.tsx move on their own. Nothing here depends on the timer, so a tick never restarts a motion.
+ * All of it sits inside one question: has she asked for less motion? If she has, the pictures hold still and only show progress.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Wave: slides one wavelength sideways, which lands it on itself, so the loop has no seam. */
+  .tipart-drift {
+    animation: tipart-drift var(--tipart-pace) linear infinite;
+  }
+  /* Wave: the breath. Four seconds swelling, six settling, about the still-water line. */
+  .tipart-breathe {
+    animation: tipart-breathe 10s ease-in-out infinite;
+  }
+
+  /* Footprints: the next one to land waits, lightly. */
+  .tipart-next {
+    animation: tipart-next 1.8s ease-in-out infinite;
+  }
+  /* Footprints: one lands. It comes down a little large and presses in. */
+  .tipart-land {
+    animation: tipart-land 0.5s ease-out;
+  }
+
+  /* Sunflower: sways from its stem, the rays behind it turn, and a petal eases out between ticks of the timer. */
+  .tipart-sway {
+    animation: tipart-sway 6.5s ease-in-out infinite alternate;
+  }
+  .tipart-turn {
+    animation: tipart-turn 90s linear infinite;
+  }
+  .tipart-open {
+    transition: transform 0.3s linear;
+  }
+}
+
+@keyframes tipart-drift {
+  to {
+    transform: translateX(var(--tipart-shift));
+  }
+}
+@keyframes tipart-breathe {
+  0%,
+  100% {
+    transform: translateY(var(--tipart-sink, 0px)) scaleY(0.5);
+  }
+  40% {
+    transform: translateY(0px) scaleY(1);
+  }
+}
+@keyframes tipart-next {
+  50% {
+    opacity: 0.5;
+    transform: scale(0.94);
+  }
+}
+@keyframes tipart-land {
+  from {
+    opacity: 0.2;
+    transform: scale(1.35);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.93);
+  }
+}
+@keyframes tipart-sway {
+  from {
+    transform: rotate(calc(-1 * var(--tipart-lean, 1.8deg)));
+  }
+  to {
+    transform: rotate(var(--tipart-lean, 1.8deg));
+  }
+}
+@keyframes tipart-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
