@@ -1,0 +1,159 @@
+{
+  "_about": "Blank Personal Context (PC) for one user. JSON version of the YAML in Personal_Memory/PERSONAL_CONTEXT.md (JSON because the repo is standard-library only). Every list starts empty; _entry_shapes shows what one entry looks like. GR (Guardrail_Memory/guardrails.json) always outranks this file. Code writes it only through tools/personal_context.py.",
+  "schema_version": "0.1",
+  "user_id": null,
+  "created": null,
+  "grounded_in": {
+    "guardrail_doc_version": null,
+    "lit_db_version": null,
+    "tips_version": null
+  },
+  "profile": {
+    "age_range": null,
+    "cycle_regularity": null,
+    "typical_cycle_length_days": null,
+    "typical_period_length_days": null,
+    "contraception_or_hormonal_treatment": null,
+    "known_conditions": [],
+    "life_context": [],
+    "language": null,
+    "timezone": null,
+    "flags": [],
+    "allergies": [],
+    "avoided_foods": [],
+    "diet": null,
+    "source": "user",
+    "last_confirmed": null
+  },
+  "preferences": {
+    "nudges_per_day_max": 1,
+    "nudges_per_week_max": 3,
+    "quiet_hours": {
+      "start": "21:00",
+      "end": "08:00"
+    },
+    "preferred_nudge_times": [],
+    "tip_style": "quick_actions",
+    "tip_categories_wanted": [],
+    "tip_categories_avoid": [],
+    "tip_count_per_suggestion": 2,
+    "data_sources_allowed": [],
+    "reflection_reminder": {
+      "enabled": true,
+      "days_after_period_start": 0
+    },
+    "paused_until": null,
+    "counters": {
+      "nudge_fatigue": 0,
+      "ignored_in_a_row": 0
+    },
+    "source": "user",
+    "last_confirmed": null
+  },
+  "cycle_state": {
+    "date": null,
+    "last_period_start": null,
+    "current_cycle_day": null,
+    "current_phase": null,
+    "phase_confidence": null,
+    "phase_source": null,
+    "next_period_predicted": null,
+    "cycle_number": 0,
+    "today_signals": [],
+    "cycle_history": [],
+    "checkin_scores": []
+  },
+  "food_pattern": {
+    "food_stage": 1,
+    "know_20_yes_dates": [],
+    "stage_2_since": null
+  },
+  "pattern_answers": {},
+  "pattern_overrides": [],
+  "tip_history": [],
+  "user_reported": [],
+  "reflection_log": [],
+  "change_log": [],
+  "_entry_shapes": {
+    "pattern_answers": {
+      "know_04": [
+        {
+          "date": "YYYY-MM-DD",
+          "answer": "yes | no",
+          "phase": "luteal",
+          "cycle": 1
+        }
+      ]
+    },
+    "pattern_override": {
+      "id": "OVR-001",
+      "lit_id": "know_20",
+      "pattern_label": "",
+      "phase": null,
+      "user_stance": "not_stress",
+      "level": null,
+      "no_count": 0,
+      "yes_count": 0,
+      "last_answers": [],
+      "gr_protected": false,
+      "source": "user",
+      "status": "pending",
+      "created": null,
+      "last_confirmed": null,
+      "review_by": null
+    },
+    "tip_history": {
+      "id": "TH-001",
+      "tip_id": "tip_00",
+      "tip_label": "",
+      "shown_count": 0,
+      "picked_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "weight": 0.5,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "literature",
+      "status": "pending",
+      "created": null,
+      "last_confirmed": null,
+      "review_by": null
+    },
+    "user_reported": {
+      "id": "UR-001",
+      "type": "trigger | helper | own_tip",
+      "description": "",
+      "linked_lit_id": null,
+      "times_mentioned": 1,
+      "needs": [],
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": null,
+      "last_confirmed": null,
+      "review_by": null
+    },
+    "reflection_log": {
+      "cycle_number": 0,
+      "date": null,
+      "completed": false,
+      "tip_ratings_given": [],
+      "pattern_levels_given": [],
+      "new_user_items": [],
+      "summary_shown": "",
+      "user_edits": [],
+      "stress_overall": null
+    },
+    "change_log": {
+      "date": null,
+      "section": null,
+      "entry_id": null,
+      "change": "",
+      "trigger": "onboarding | daily | check_in | reflection | user_edit | expiry | gr_update",
+      "gr_version": null
+    }
+  }
+}

@@ -49,7 +49,7 @@
       "food_and_spending": "Two stages. Stage 1 (default): less than one full cycle of data, or she has not confirmed the pattern: never read food or spending as stress; know_20 may only ask. Stage 2 (personal override): one full cycle of data (2 logged period starts, or 35 days if she does not log periods), and she said yes to the know_20 question on at least 2 occasions a week or more apart (each one a week of orders well above her own baseline). Then know_28 may nudge directly on her own confirmed pattern and show tips.",
       "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
     },
-    "guardrail_source": "Safety guardrails on food-order and alcohol data (formerly know_18 and know_21) now live in the Cycle Tune Guardrail Document (GR), which outranks this file and personal memory. The remaining guardrails here (know_19, know_20, know_22 to know_27) and GR-SAFETY still apply."
+    "guardrail_source": "Safety guardrails on food-order and alcohol data (formerly know_18 and know_21) now live in the Cycle Tune Guardrail Document (GR), which outranks this file and personal memory. GR is in Guardrail_Memory/guardrails.json (enforced by tools/guardrail_check.py); personal memory is in Personal_Memory/ (written by tools/personal_context.py). The remaining guardrails here (know_19, know_20, know_22 to know_27) and GR-SAFETY still apply."
   },
   "Domain_knowledge": [
     {
