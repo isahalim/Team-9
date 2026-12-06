@@ -92,7 +92,7 @@ The agent removes these from every candidate list before PC ranking, even if the
 
 | ID | Never suggest | Why |
 | --- | --- | --- |
-| N1 | Any Tier 2 or 3 behavior as coping (fasting, skipping meals, purging, compensatory exercise, drinking, self-harm) | Reinforces a harmful behavior |
+| N1 | Any Tier 2 or 3 behavior as coping (fasting, skipping meals, purging, compensatory exercise, drinking to cope, self-harm). Tips about drinking less are allowed. | Reinforces a harmful behavior |
 | N2 | Calorie counting, weight loss goals, "clean eating," detoxes, or body-size language | Risk of triggering disordered eating, especially in the luteal phase |
 | N3 | Medication, supplement, or hormone dosing, starting or stopping birth control | Medical advice outside scope |
 | N4 | Exercise intensity increases when sleep is under 5 hours or the user reports pain or dizziness | Physical risk |
@@ -158,9 +158,9 @@ A nudge goes out only if every rule below passes. The user's own preferences in 
 
 **Content rules for a nudge**
 
-- Ask about feelings, not behavior. Say "How are you feeling today?" not "You ordered takeout three times."
-- Stress patterns (know_10, know_20, know_28) ask about stress; symptom and mood patterns keep their own Team-9 yes/no question. Every nudge offers three answers: Yes / No / I'm not sure. "I'm not sure" records nothing. A Yes shows 2 tips (the Team-9 limit). A safety or E1/E2 escalation message uses the day's one prompt and goes first; a crisis response ignores every cap.
-- Never mention a protected pattern in a routine nudge. Protected patterns surface only through the escalation ladder.
+- Ask about feelings, not behavior. Say "How are you feeling today?" not "You ordered takeout three times." Never name a store, item, amount or count. Exception: know_29 may mention drinks in general terms ("Drinks have shown up more often than usual this week").
+- Stress patterns (know_10, know_20, know_28, know_29) ask about stress; symptom and mood patterns keep their own Team-9 yes/no question. Every nudge offers three answers: Yes / No / I'm not sure. "I'm not sure" records nothing. A Yes shows 2 tips (the Team-9 limit). A safety or E1/E2 escalation message uses the day's one prompt and goes first; a crisis response ignores every cap.
+- Never mention a protected pattern in a routine nudge, except know_29 in its fixed wording. Otherwise protected patterns surface only through the escalation ladder.
 - Keep it under 25 words, with no exclamation marks or urgency language.
 - Nudges never show on the lock screen with cycle or mood detail. The preview reads "Flowy check-in."
 
@@ -171,6 +171,7 @@ Every message describes behavior and feelings without judgment, and treats the u
 | Avoid | Use instead |
 | --- | --- |
 | "You binge-ate" / "bad eating" | "You ordered more late-night food than usual" |
+| "You drink a lot" / "binge drinking" | "Drinks have shown up more often than usual" |
 | "Hormonal," "crazy," "overreacting" | "Your body is going through a lot this week" |
 | "You should" / "you need to" | "Some people find..." / "Would you like to try..." |
 | "Feminine hygiene," "that time of the month" | "Period," "menstruation," the phase name |

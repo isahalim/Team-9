@@ -393,7 +393,10 @@ class ReasoningAgent:
                     log[-1]["clinician_line_shown"] = True
             elif rid != "know_20":  # know_20 only records a stress week (PC food_pattern); no tips
                 shown = [self._tip_text(t) for t in plan.tips]
-            if shown and rid != "know_06":
+                support = self.knowledge.rules[rid]["nudge"].get("support_line")
+                if support:  # know_29: a support resource with the tips
+                    shown.append(support)
+            if plan.tips and rid != "know_06":
                 self.memory.record_tips(uid, day, rid, plan.tips, chosen_tip if chosen_tip in plan.tip_ids else None)
         self.memory.save(uid)
         return AnswerResult(shown, {"rule_id": rid, "answer": ans, "chosen_tip": chosen_tip, "route": route,

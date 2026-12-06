@@ -14,6 +14,7 @@ https://plaid.com/docs/api/products/transactions/#transactionssync
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -27,6 +28,7 @@ class PlaidPurchases(StreamAdapter):
     name = "purchases"
     CAFFEINE = ("STARBUCKS", "COFFEE", "CAFE", "DUNKIN", "PEET", "BLUE BOTTLE", "ESPRESSO")
     ALCOHOL = ("LIQUOR", "WINE", "SPIRITS", "BREWERY", "TAPROOM", "SPEC'S", "TOTAL WINE", "BINNY")
+    BAR = re.compile(r"\b(PUB|TAVERN|SALOON|BREWPUB|BEER GARDEN|WINE BAR|COCKTAIL BAR|COCKTAIL LOUNGE)\b")
     SWEET = ("INSOMNIA", "BOBA", "DONUT", "CANDY", "BAKERY", "ICE CREAM", "CRUMBL", "GELATO", "SWEETS")
 
     def __init__(self, client_id, secret, access_token, env="sandbox", http=None, timezone="UTC"):
@@ -41,7 +43,7 @@ class PlaidPurchases(StreamAdapter):
         detailed = ((p.get("personal_finance_category") or {}).get("detailed") or "")
         if "MEMBERSHIP" in name or "DASHPASS" in name or detailed.startswith("GENERAL_SERVICES"):
             return "subscription"
-        if any(k in name for k in self.ALCOHOL) or "BEER_WINE_AND_LIQUOR" in detailed:
+        if any(k in name for k in self.ALCOHOL) or "BEER_WINE_AND_LIQUOR" in detailed or self.BAR.search(name):
             return "alcohol"
         if any(k in name for k in self.CAFFEINE) or detailed == "FOOD_AND_DRINK_COFFEE":
             return "caffeine"

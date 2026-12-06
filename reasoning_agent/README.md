@@ -79,6 +79,7 @@ no API. So:
 - **know_11 and know_16 fire less often.** They need the purchase time, and Plaid's
   `authorized_datetime` is often null. When Plaid has it, it is converted from UTC to her time zone
   and the nudge goes out 10 minutes after the purchase.
+- **Frequent alcohol purchases (know_29).** Alcohol purchases on 3 or more days in a week (and at least twice her usual, once she has 4 weeks of data) bring one stress question, at most every 14 days: "Drinks have shown up more often than usual this week. Has it been a stressful stretch?" It never says how much, where or what. A Yes shows 2 cut-back tips adapted from NIAAA Rethinking Drinking (tip_73 to tip_78) and the SAMHSA helpline. The threshold, wording and tips need clinician review.
 - **Google Calendar is not used by any knowledge rule.** It only moves the nudge: if her preferred
   time falls inside a busy event, the nudge moves to the end of that event, unless that would be in
   quiet hours. Only start and end times are kept, never titles, attendees or locations.
@@ -203,6 +204,8 @@ The word lists are GR `never_suggest` plus `global_policy.reasoning_check` in `r
 - **Crisis screening of free text** (`crisis_check`) runs where she types, in the app. The agent only reads the resulting pause from the safety log.
 
 ## Open questions
+
+- **know_29 (drinking):** threshold, wording and tips are drafts that need clinician review. GR's guardrails were changed to allow it (content rules 1 and 4, N1); Jenn should review that change.
 
 - **tip_70** ("a regular size may hit the spot just as well as a large") may conflict with know_28's "never eating less".
 - **GR `privacy.food_tip_exception`** (tip_67 to tip_72) is no longer needed: the food tips are generic now.

@@ -2728,5 +2728,5 @@
       "clinician_review": true
     }
   ],
-  "drinking_tips_note": "tip_73 to tip_78 (know_29, drinking and stress) are adapted from NIAAA Rethinking Drinking 'Tips to try'. They are not yet expert-verified and need clinician review. know_29 itself is not built yet, and GR never-suggest N1 currently screens out tips containing 'drink' or 'alcohol'."
+  "drinking_tips_note": "tip_73 to tip_78 (know_29, drinking and stress) are adapted from NIAAA Rethinking Drinking 'Tips to try'. They are not yet expert-verified and need clinician review before release."
 }
