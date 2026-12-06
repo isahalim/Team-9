@@ -236,6 +236,7 @@ class ReasoningAgent:
                 "do_not_fire_when": r.get("do_not_fire_when") or r.get("never") or [],
                 "her_yes_rate": c.yes_rate, "boosted_by_personal_memory": c.boosted,
                 "tips": [{"tip_id": t["tip_id"], "evidence_tier": t["evidence_tier"],
+                          "evidence_basis": t.get("evidence_basis", "literature"),
                           "text": t["safety_tags"]["alternative"] if t.get("use_alternative") else t["text"],
                           "when_to_use": t["when_to_use"]} for t in filtered[c.rule_id]],
             })
@@ -275,6 +276,13 @@ class ReasoningAgent:
                 self.memory.add_pattern(uid, Pattern("know_10", "confirmed_stress_week", day,
                                                      date.fromordinal(day.toordinal() + 6),
                                                      "she said this week was stressful (know_20)"))
+                yes = [a for a in self.memory.answers(uid, "know_20") if a.answer == "yes"]
+                if len(yes) >= 2 and not any(p.kind == "confirmed_food_stress_pattern"
+                                             for p in self.memory.confirmed_patterns(uid, day)):
+                    self.memory.add_pattern(uid, Pattern("know_28", "confirmed_food_stress_pattern", day, None,
+                                                         "she confirmed twice that takeout weeks are stressful "
+                                                         "(know_20); stage 2 unlocks once one full "
+                                                         "cycle of data is in"))
             else:
                 shown = [self._tip_text(t) for t in plan.tips]
             self.memory.record_tips(uid, day, rid, plan.tip_ids, chosen_tip if chosen_tip in plan.tip_ids else None)

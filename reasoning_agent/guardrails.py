@@ -50,6 +50,11 @@ def scan_text(text, rule_id, self_reported=(), phase_pattern_known=False):
     for pat in CAUSAL_PATTERNS:
         if re.search(pat, t):
             out.append(f"causal claim ('{pat}') - closed world")
+    if rule_id == "know_28":  # stage 2 food/stress: her own pattern, but alcohol and amounts stay off
+        if re.search(r"\balcohol|\bdrinking\b|\bwine\b|\bbeer\b", t):
+            out.append("mentions alcohol - know_18 is never softened")
+        if re.search(r"\$\s?\d", t):
+            out.append("mentions an amount - know_20 never_softened")
     if rule_id in MOOD_STRESS_RULES:
         for pat in FOOD_ALCOHOL:
             if re.search(pat, t):

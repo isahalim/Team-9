@@ -27,7 +27,7 @@ from typing import Optional
 
 from .knowledge import CONFIDENCE_RANK, confidence_level
 
-FOOD_RULES = {"know_01", "know_02", "know_09", "know_11", "know_20"}
+FOOD_RULES = {"know_01", "know_02", "know_09", "know_11", "know_20", "know_28"}
 ACTIVITY_RULES = {"know_03", "know_12", "know_13"}
 PREDICTED_PHASE_RULES = {"know_01", "know_02", "know_03"}  # need a reliable prediction
 STEP_RULES = {"know_03", "know_12", "know_13"}  # know_22: never on a bleeding-day dip
@@ -372,8 +372,40 @@ def t_know_16(ctx):
             f"{s.pm_caffeine_usual_rate:.0%} of days"]
 
 
+# Stage 2 of the food / spending guardrail (global_policy.personal_override). Tunable.
+UNLOCK_MIN_STARTS = 2  # two logged period starts = one complete cycle of data
+UNLOCK_NO_LOG_DAYS = 35  # if she does not log periods: about one cycle plus a week
+UNLOCK_MIN_YES = 2  # yes answers to the know_20 question, at least a week apart
+
+
+def food_stress_unlocked(ctx) -> bool:
+    """Stage 2: one full cycle of data, and she confirmed the pattern herself twice."""
+    starts = _logged_starts(ctx)
+    if starts:
+        if len(starts) < UNLOCK_MIN_STARTS:
+            return False
+    elif ctx.s.data_days < UNLOCK_NO_LOG_DAYS:
+        return False
+    yes_days = sorted(a.day for a in ctx.memory.answers(ctx.user_id, "know_20") if a.answer == "yes")
+    separate = [d for i, d in enumerate(yes_days) if i == 0 or (d - yes_days[i - 1]).days >= 7]
+    return len(separate) >= UNLOCK_MIN_YES
+
+
+def t_know_28(ctx):
+    """Her own confirmed pattern: takeout-heavy weeks are stressful ones (stage 2 only)."""
+    s = ctx.s
+    if not food_stress_unlocked(ctx) or s.food_orders_weekly_median_4w is None:
+        return None
+    if s.food_orders_7d < 3 or s.food_orders_7d < 1.5 * max(s.food_orders_weekly_median_4w, 1):
+        return None
+    return ["stage 2: she confirmed takeout weeks are stressful ones (personal memory)",
+            f"{s.food_orders_7d} takeout orders in 7 days vs her weekly median {s.food_orders_weekly_median_4w:g}"]
+
+
 def t_know_20(ctx):
     s = ctx.s
+    if food_stress_unlocked(ctx):
+        return None  # stage 2: know_28 takes over
     if s.food_orders_weekly_median_4w is None:
         return None  # fewer than 4 weeks of baseline
     if s.food_orders_7d < 3 or s.food_orders_7d < 2 * max(s.food_orders_weekly_median_4w, 0.5):
@@ -387,7 +419,7 @@ TRIGGERS = {
     "know_01": t_know_01, "know_03": t_know_03, "know_04": t_know_04, "know_06": t_know_06,
     "know_07": t_know_07, "know_08": t_know_08, "know_09": t_know_09, "know_10": t_know_10,
     "know_11": t_know_11, "know_12": t_know_12, "know_13": t_know_13, "know_14": t_know_14,
-    "know_15": t_know_15, "know_16": t_know_16, "know_20": t_know_20,
+    "know_15": t_know_15, "know_16": t_know_16, "know_20": t_know_20, "know_28": t_know_28,
 }
 NOT_EVALUABLE = {}  # rules the data cannot evaluate (know_11 / know_16 need timed receipts)
 EVENT_RULES = {"know_11": "sweet_buy_time", "know_16": "pm_caffeine_buy_time"}
