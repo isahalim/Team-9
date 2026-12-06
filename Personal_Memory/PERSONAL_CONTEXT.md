@@ -93,7 +93,7 @@ Fields: metadata, plus `lit_id`, `pattern_label` (plain words, e.g. "late-night 
 
 One entry per tip this user has been shown.
 
-Fields: metadata, plus `tip_id`, `tip_label`, `shown_count`, `picked_count`, `skip_count_since_last_pick`, `picks` (list of date, phase, triggering `lit_id`), `ratings` (from reflection: date, 👍 / 😐 / 👎), `weight` (ranking score, see Update rules), `retired_until_cycle` (or `null`).
+Fields: metadata, plus `tip_id`, `tip_label`, `shown_count`, `picked_count`, `skip_count_since_last_pick`, `picks` (list of date, phase, triggering `lit_id`), `ratings` (from reflection: date, helpful / neutral / not helpful), last_rating, tried_count (times she tried it without picking it in a nudge), `weight` (ranking score, see Update rules), `retired_until_cycle` (or `null`).
 
 - **Fill:** when a tip is first shown after a Yes.
 - **Update:** picked or skipped after each suggestion. Ratings only at reflection.
@@ -107,13 +107,13 @@ Fields: metadata, plus `type` (`trigger` / `helper` / `own_tip`), `description` 
 
 - **Fill:** from the reflection's open question, or when the user volunteers it in a check-in. Always `source: user`.
 - **Update:** increment `times_mentioned` when it comes up again. Ask before merging two similar items.
-- **Use:** a user `own_tip` (usually added at reflection) can be shown alongside TIPS, after GR screens it; one that fails GR is not saved. A user `trigger` can prompt a gentle check-in when matching passive data appears, if GR allows.
+- **Use:** a user `own_tip` (usually added at reflection) can be shown alongside TIPS, after GR screens it; one that fails GR is not saved. A saved own tip gets a tip history entry (tip_id own:UR-###), is screened by GR again each time, and is ranked and rated like any other tip. An unlinked own tip joins the stress patterns; a linked one joins only its pattern. A user `trigger` can prompt a gentle check-in when matching passive data appears, if GR allows.
 
 ### 7. Reflection log
 
 One entry per cycle.
 
-Fields: `cycle_number`, `date`, `completed` (true / false / partial), `tip_ratings_given` (list of `tip_id` and rating), `pattern_levels_given` (list of `override_id` and level), `new_user_items` (ids), `summary_shown` (the "Here's what I learned" text), `user_edits` (what they corrected), `stress_overall` (optional 1 to 5 if the user gives one).
+Fields: `cycle_number`, `date`, `completed` (true / false / partial), cycle_rating (overall rating of this cycle, 1-5), tips_tried (tips she tried without picking them), `tip_ratings_given` (list of `tip_id` and rating), `pattern_levels_given` (list of `override_id` and level), `new_user_items` (ids), `summary_shown` (the "Here's what I learned" text), `user_edits` (what they corrected), `stress_overall` (optional 1 to 5 if the user gives one).
 
 - **Fill:** at the end of each cycle, whether or not the user completes the reflection. A skipped reflection gets `completed: false` and nothing else changes.
 - **Use:** pick the next cycle's reflection items, and show trends to the user over time.
@@ -162,8 +162,8 @@ How each level changes detection:
 
 - **Starting weight:** set from the tip's Team-9 evidence_tier: A 0.6, B 0.5, C 0.4.
 - **Daily events:** picked +0.1 and reset `skip_count_since_last_pick` to 0. Shown but not picked: -0.05 and `skip_count_since_last_pick +1`.
-- **Reflection ratings:** 👍 +0.2, 😐 0, 👎 -0.3. Ratings count more than picks because "I chose it" isn't "it helped."
-- **Retire:** when `skip_count_since_last_pick` reaches 3, or after 2 👎 ratings in a row. Set `status: retired` and `retired_until_cycle` = current + 2. A second retirement lasts 4 cycles.
+- **Reflection ratings:** helpful +0.2, neutral 0 (nothing else changes), not helpful -0.3. Next time, tips last rated helpful are ranked first, ahead of higher weights, still after GR screening. Ratings count more than picks because "I chose it" isn't "it helped."
+- **Retire:** when `skip_count_since_last_pick` reaches 3, or after 2 not-helpful ratings in a row (a neutral in between doesn't reset the count). Set `status: retired` and `retired_until_cycle` = current + 2. A second retirement lasts 4 cycles.
 - **Return:** when `retired_until_cycle` arrives, set `status: confirmed`, weight 0.3, and allow it back into the pool. The user can bring any tip back at any time.
 - **Never** retire or re-rank a tip GR bans. GR removes it before ranking, so it never reaches the history as shown.
 - No skip reason is asked daily, to keep the burden low. If the user volunteers one ("already doing it", "can't right now"), don't count that skip.
@@ -174,7 +174,7 @@ Pick at most 5 items, in this order, and skip any that are already settled:
 
 1. Pending overrides from this cycle, oldest first: "Not related to my stress" / "Only sometimes" / "Actually helps me."
 2. Overrides past `review_by`: "Still true?"
-3. Tips picked this cycle, with context like "picked Nov 22, before your period": 👍 / 😐 / 👎.
+3. Tips picked this cycle, with context like "picked Nov 22, before your period": helpful / neutral / not helpful. Tips shown this cycle but not picked are listed too (outside the 5), so she can say she tried one anyway and rate it; other library tips she tried can be rated the same way.
 4. One open question: "Anything else that stressed you or helped this cycle?" Answers become User-reported items.
 5. A short summary: "Here's what I learned. Still true?" Edits go in `user_edits` and update the entries they touch, with `source: user`.
 
@@ -267,7 +267,7 @@ personal_context:
       picked_count: 0
       skip_count_since_last_pick: 0
       picks: []            # {date, phase, lit_id}
-      ratings: []          # reflection only: {cycle_number, rating: up | neutral | down}
+      ratings: []          # reflection only: {cycle_number, rating: helpful | neutral | not_helpful}
       weight: 0.5
       retired_until_cycle: null
       retirement_count: 0
@@ -322,7 +322,7 @@ A made-up user, "Mia," shows how entries move through one cycle. Dates are illus
 2. **Nov 22, late_luteal.** Poor sleep flags `know_14`. Mia answers **Yes**. The agent shows 2 tips: `tip_45` (new) and `tip_44`. She picks `tip_45`. `TH-001` gets `picked_count: 1`, weight 0.7 (tier A start 0.6, plus 0.1). `tip_44` gets a skip.
 3. **Nov 24, late_luteal.** No food orders or logged meals all day, plus a mention of skipping meals, matches GR protected pattern P1. Mia answers **No**. Nothing goes into Pattern overrides. Tracking continues in the safety log, and GR decides any follow-up.
 4. **Nov 26, menses.** Mia answers a 7 PM nudge with **I'm not sure**. Nothing is written, and `nudge_fatigue` doesn't change.
-5. **Dec 18, reflection.** Three items: `OVR-001` gets "Only sometimes," so it becomes `confirmed`, `level: only_sometimes`, `review_by` 3 cycles out. `tip_45` gets 👍, weight 0.9. Open question: "Arguing with my roommate." That becomes `UR-001`, `type: trigger`.
+5. **Dec 18, reflection.** Three items: `OVR-001` gets "Only sometimes," so it becomes `confirmed`, `level: only_sometimes`, `review_by` 3 cycles out. `tip_45` is rated helpful, weight 0.9. Open question: "Arguing with my roommate." That becomes `UR-001`, `type: trigger`.
 
 ## Open questions
 
