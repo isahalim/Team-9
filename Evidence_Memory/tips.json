@@ -1,0 +1,1639 @@
+{
+  "name": "CycleTune tip library",
+  "version": "1.1-draft",
+  "date": "2026-12-06",
+  "rules_source": "reasoning_rules.json v2.0-draft (Domain_knowledge R01-R16; guardrails G01-G09 have no tips)",
+  "how_to_verify": "Set expert_verified = y once the expert approves the tip. The full evidence trail (study design, effect, certainty, how each citation was checked, equipment, expert_annotation) is in tips-review.xlsx.",
+  "evidence_tiers": {
+    "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
+    "B": "Meta-analysis in a related population/outcome, or a well-run RCT on the target outcome. May be picked; prefer A when available.",
+    "C": "Small experiments or observational habit research only. Pick only if no A/B tip passes the filters, and only after expert sign-off."
+  },
+  "wording_rules": [
+    "Food: never call food good, bad, earned or cheating; never mention calories, weight or eating less.",
+    "Never promise relief or results ('may help', 'some people find').",
+    "Pain: never suggest pushing through pain; severe, new or worsening pain goes to GR-SAFETY.",
+    "Never name a diagnosis (PMS, PMDD, depression, insomnia, eating disorder); self-harm language stops all tips and goes to GR-SAFETY.",
+    "Never recommend medication, supplements, hormone therapy, light therapy or other treatments by name.",
+    "Activity tips are for everyday mood and energy, never presented as treatment for depression (G09).",
+    "Breathing tips: no breath-holding; 'stop if you feel dizzy' may be added.",
+    "Heat tips: keep 'covered' and 'remove before sleeping' wording when present.",
+    "If-then tips keep the 'If ..., then ...' structure when reworded; plain one-step tips stay one step.",
+    "Respect each rule's own bans in reasoning_rules.json (e.g. R15 no sleep advice, R08 no treatments, R14 never mention depression risk)."
+  ],
+  "filter_policy": [
+    "Code filters tips before the agent sees them; the agent can only pick from what is left.",
+    "Drop a tip if any safety_tags.avoid_if flag is true for the user.",
+    "Drop a tip if any safety_tags.contains item is in the user's allergies or avoided foods, or if the user's diet is not in dietary_fit (['all'] means no food involved).",
+    "If safety_tags.requires.outdoors is true and it is dark, unsafe or bad weather, use safety_tags.alternative if present, otherwise drop the tip.",
+    "Drop a tip if safety_tags.requires.time_minutes is more than the user's available time, when known.",
+    "Drop tips with expert_verified = n in production; allow them in demo mode.",
+    "Pick tier A over B over C; within a tier, prefer tips the user rated helpful, and never repeat a tip within 7 days.",
+    "safety_tags.alternative is a backup the agent may add as a second line ('If ..., then ...'), or use instead when the main action is filtered out.",
+    "Light rewording only, following wording_rules: keep the action, numbers, if-then structure and safety wording; never add a new action, food, product, supplement or medication.",
+    "If no tip survives filtering, send the rule's explanation without a tip."
+  ],
+  "avoid_if_flags": [
+    "activity_opt_out",
+    "bad_weather",
+    "diabetes_neuropathy",
+    "eating_disorder_flag",
+    "fall_risk",
+    "food_opt_out",
+    "heart_or_lung_condition",
+    "illness_checkin",
+    "injury",
+    "low_mobility",
+    "new_parent_night_feeds",
+    "pain_checkin",
+    "panic_or_breathing_condition",
+    "pregnancy",
+    "reduced_skin_sensation",
+    "screen_time_limit_goal",
+    "severe_pain_checkin",
+    "shift_worker",
+    "skin_damage_at_site",
+    "tracking_opt_out",
+    "unsafe_or_dark_outside"
+  ],
+  "rule_status": {
+    "R01": {
+      "status": "thin_evidence",
+      "note": "Only small crossover experiments test anything for cravings, none in premenstrual women. Kept 2 tips (tier C). Rule says 'nothing to fix', so tips are optional and must never sound like restriction. Expert may prefer no tip."
+    },
+    "R02": {
+      "status": "no_tips_flagged",
+      "note": "No intervention evidence for luteal appetite change, and the rule forbids suggesting eating less. Explain-only, no tip."
+    },
+    "R03": {
+      "status": "ok",
+      "note": "Good evidence: meta-analysis of RCTs for exercise and PMS."
+    },
+    "R04": {
+      "status": "ok_with_gap",
+      "note": "Good evidence for exercise, heat and self-acupressure. NSAIDs are the guideline first-line option (ACOG Committee Opinion 760) but are left out because the app gives no medication advice; expert to confirm."
+    },
+    "R05": {
+      "status": "no_tips_flagged",
+      "note": "Alcohol-PMS link is unclear (prospective study null) and the rule says never moralize. No tip."
+    },
+    "R06": {
+      "status": "ok",
+      "note": "Escalation tips follow guideline practice (track 2 cycles, see a clinician, CBT option)."
+    },
+    "R07": {
+      "status": "indirect_evidence",
+      "note": "Tips come from the AASM chronic-insomnia guideline, not PMS studies. AASM advises against sleep hygiene alone, so no caffeine/screen tips."
+    },
+    "R08": {
+      "status": "conflict_flagged",
+      "note": "NICE suggests CBT, but rule R08 forbids suggesting any treatment, so tips only point to a doctor. MsFLASH exercise did not improve sleep, so no exercise tip; yoga had a small benefit. NICE wording needs expert check."
+    },
+    "R09": {
+      "status": "ok",
+      "note": "One RCT on sleep extension + meta-analysis of planning; no calorie talk."
+    },
+    "R10": {
+      "status": "ok",
+      "note": "One RCT directly on stress eating + supporting meta-analyses."
+    },
+    "R11": {
+      "status": "ok",
+      "note": "Large meta-analysis for activity and mood. 'Drink some water' from the rule's wording was left out: no good evidence."
+    },
+    "R12": {
+      "status": "ok",
+      "note": "Meta-analyses for activity, nature and planning enjoyable activities."
+    },
+    "R13": {
+      "status": "ok",
+      "note": "Meta-analyses for breathwork, activity, self-compassion."
+    },
+    "R14": {
+      "status": "ok",
+      "note": "Meta-analysis on step goals + WHO guideline."
+    },
+    "R15": {
+      "status": "ok",
+      "note": "Non-sleep tips only, because the rule bans sleep advice."
+    },
+    "R16": {
+      "status": "thin_evidence",
+      "note": "Explain-only, Low confidence. Tips are generic mood/energy tips; the weather link itself is weak."
+    }
+  },
+  "tips": [
+    {
+      "tip_id": "tip_01",
+      "rule_id": "R01",
+      "text": "If a craving hits hard, then take a 15-minute brisk walk first, then decide.",
+      "when_to_use": "Late-luteal craving purchase or check-in, daytime, user can move.",
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Taylor AH, Oliver AJ. Acute effects of brisk walking on urges to eat chocolate. Appetite 2009;52(1):155-160",
+          "link": "https://researchportal.plymouth.ac.uk/en/publications/acute-effects-of-brisk-walking-on-urges-to-eat-chocolate-affect-a/"
+        },
+        {
+          "citation": "Ledochowski L, Ruedl G, Taylor AH, Kopp M. Acute effects of brisk walking on sugary snack cravings in overweight people. PLoS One 2015;10(3):e0119278",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356559"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "If you can't go out, then walk briskly around your home or office."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_02",
+      "rule_id": "R01",
+      "text": "If a craving hits and you can't walk, then play a puzzle game like Tetris for 3 minutes.",
+      "when_to_use": "Craving check-in when a walk isn't possible.",
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Skorka-Brown J, Andrade J, Whalley B, May J. Playing Tetris decreases drug and other cravings in real world settings. Addict Behav 2015;51:165-170",
+          "link": "https://pearl.plymouth.ac.uk/handle/10026.1/3458"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 3
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out",
+          "screen_time_limit_goal"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_03",
+      "rule_id": "R03",
+      "text": "Pick three days this week for 30 minutes of walking, cycling or dancing.",
+      "when_to_use": "Luteal PMS check-ins with steps below baseline; frame as trying over a few weeks.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Pearce E et al. Exercise for premenstrual syndrome: systematic review and meta-analysis of RCTs. BJGP Open 2020;4(3):bjgpopen20X101032",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7465566"
+        },
+        {
+          "citation": "AAFP. Premenstrual syndrome and premenstrual dysphoric disorder: common questions and answers. Am Fam Physician 2025 (draws on ACOG Clinical Practice Guideline No. 7, 2023)",
+          "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 30
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Or start with 10-15 minutes and build up."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_04",
+      "rule_id": "R03",
+      "text": "Try a 20-30 minute beginner yoga video a few times this week.",
+      "when_to_use": "PMS check-ins, user prefers indoor or gentle activity.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Pearce E et al. Exercise for premenstrual syndrome: systematic review and meta-analysis of RCTs. BJGP Open 2020;4(3):bjgpopen20X101032",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7465566"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 25
+        },
+        "avoid_if": [
+          "injury",
+          "illness_checkin",
+          "activity_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_05",
+      "rule_id": "R03",
+      "text": "Write one if-then plan: 'If it's after lunch Monday, then I walk 20 minutes.'",
+      "when_to_use": "User agrees to an activity goal but hasn't scheduled it.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Bélanger-Gravel A, Godin G, Amireault S. A meta-analytic review of the effect of implementation intentions on physical activity. Health Psychol Rev 2013;7(1):23-54",
+          "link": "https://www.mcmasteroptimalaging.org/full-article/HE/meta-analytic-review-effect-implementation-intentions-physical-activity-25322"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "activity_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_06",
+      "rule_id": "R03",
+      "text": "Attach a 10-minute walk to something you already do daily, like after lunch.",
+      "when_to_use": "User wants a low-effort way to keep moving across the cycle.",
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Lally P et al. How are habits formed: modelling habit formation in the real world. Eur J Soc Psychol 2010;40:998-1009; Gardner B, Lally P, Wardle J. Making health habitual. Br J Gen Pract 2012;62:664-666",
+          "link": "https://bjgp.org/content/62/605/664"
+        },
+        {
+          "citation": "WHO guidelines on physical activity and sedentary behaviour. Geneva: WHO, 2020",
+          "link": "https://www.who.int/publications/i/item/9789240015128"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Any daily anchor works: after brushing teeth, a call, or the school run."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_07",
+      "rule_id": "R04",
+      "text": "Put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes.",
+      "when_to_use": "Cramp check-in, any time.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Jo J, Lee SH. Heat therapy for primary dysmenorrhea: systematic review and meta-analysis. Sci Rep 2018;8:16252",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6214933"
+        },
+        {
+          "citation": "AAFP. Dysmenorrhea: rapid evidence review. Am Fam Physician 2021;104(2):164-170",
+          "link": "https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 20
+        },
+        "avoid_if": [
+          "reduced_skin_sensation",
+          "diabetes_neuropathy",
+          "skin_damage_at_site"
+        ],
+        "alternative": "Or a warm (not hot) bath or shower."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_08",
+      "rule_id": "R04",
+      "text": "Try 10 minutes of gentle stretching today, stopping if anything hurts more.",
+      "when_to_use": "Cramp check-in on a day the user feels able to move.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Armour M et al. Exercise for dysmenorrhoea. Cochrane Database Syst Rev 2019;(9):CD004142",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6753056"
+        },
+        {
+          "citation": "AAFP. Dysmenorrhea: rapid evidence review. Am Fam Physician 2021;104(2):164-170",
+          "link": "https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "illness_checkin",
+          "severe_pain_checkin"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_09",
+      "rule_id": "R04",
+      "text": "Between periods, plan three 45-minute exercise sessions a week to help future cramps.",
+      "when_to_use": "Pain logged across past cycles; send in follicular phase, not on a bad pain day.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Armour M et al. Exercise for dysmenorrhoea. Cochrane Database Syst Rev 2019;(9):CD004142",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6753056"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 45
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Or start with 20-minute sessions and build up."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_10",
+      "rule_id": "R04",
+      "text": "Press firmly on the point four finger-widths above your inner ankle for 1 minute each side.",
+      "when_to_use": "Cramp check-in; user open to self-care techniques.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Blödt S et al. App-based self-acupressure for menstrual pain vs usual care. Am J Obstet Gynecol 2018;218:227.e1-9",
+          "link": "https://core.ac.uk/download/199412478.pdf"
+        },
+        {
+          "citation": "AAFP. Dysmenorrhea: rapid evidence review. Am Fam Physician 2021;104(2):164-170",
+          "link": "https://www.aafp.org/pubs/afp/issues/2021/0800/p164.html"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 3
+        },
+        "avoid_if": [
+          "pregnancy",
+          "skin_damage_at_site"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_11",
+      "rule_id": "R06",
+      "text": "Rate your mood each day for the next two cycles, so the pattern is easy to show a doctor.",
+      "when_to_use": "Mood dips seen in 2 cycles before periods; pair with the R06 escalation message.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "AAFP. Premenstrual syndrome and premenstrual dysphoric disorder: common questions and answers. Am Fam Physician 2025 (draws on ACOG Clinical Practice Guideline No. 7, 2023)",
+          "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_12",
+      "rule_id": "R06",
+      "text": "Book a visit with your GP or gynecologist and bring your mood notes.",
+      "when_to_use": "Pattern persists or user says it gets in the way of life.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "AAFP. Premenstrual syndrome and premenstrual dysphoric disorder: common questions and answers. Am Fam Physician 2025 (draws on ACOG Clinical Practice Guideline No. 7, 2023)",
+          "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
+        },
+        {
+          "citation": "ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders. Obstet Gynecol 2023 (summarised in AAFP 2024)",
+          "link": "https://www.aafp.org/afp/2024/1200/practice-guidelines-premenstrual-disorders"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 5
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_13",
+      "rule_id": "R06",
+      "text": "Ask your doctor whether talking therapy, like CBT, could help with the harder days.",
+      "when_to_use": "User asks what options exist.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders. Obstet Gynecol 2023 (summarised in AAFP 2024)",
+          "link": "https://www.aafp.org/afp/2024/1200/practice-guidelines-premenstrual-disorders"
+        },
+        {
+          "citation": "AAFP. Premenstrual syndrome and premenstrual dysphoric disorder: common questions and answers. Am Fam Physician 2025 (draws on ACOG Clinical Practice Guideline No. 7, 2023)",
+          "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_14",
+      "rule_id": "R07",
+      "text": "Keep the same wake-up time every day this week, even after a rough night.",
+      "when_to_use": "Only after the user asks why their sleep is worse, or opts in to sleep tips.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Edinger JD et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: AASM clinical practice guideline. J Clin Sleep Med 2021;17(2):255-262",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "shift_worker"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_15",
+      "rule_id": "R07",
+      "text": "If you can't sleep after about 20 minutes, get up and do something calm until sleepy.",
+      "when_to_use": "User reports lying awake.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Edinger JD et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: AASM clinical practice guideline. J Clin Sleep Med 2021;17(2):255-262",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 20
+        },
+        "avoid_if": [
+          "fall_risk"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_16",
+      "rule_id": "R07",
+      "text": "Before bed, try 10 minutes of slow breathing or tensing and relaxing each muscle group.",
+      "when_to_use": "User reports trouble winding down.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Edinger JD et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: AASM clinical practice guideline. J Clin Sleep Med 2021;17(2):255-262",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
+        },
+        {
+          "citation": "Fincham GW, Strauss C, Montero-Marin J, Cavanagh K. Effect of breathwork on stress and mental health: a meta-analysis of RCTs. Sci Rep 2023;13:432",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "panic_or_breathing_condition"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_17",
+      "rule_id": "R07",
+      "text": "On cramp nights, use a warm water bottle before bed, then remove it before sleeping.",
+      "when_to_use": "Sleep complaint during menses with cramps.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Jo J, Lee SH. Heat therapy for primary dysmenorrhea: systematic review and meta-analysis. Sci Rep 2018;8:16252",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6214933"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 20
+        },
+        "avoid_if": [
+          "reduced_skin_sensation",
+          "diabetes_neuropathy",
+          "skin_damage_at_site"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_18",
+      "rule_id": "R08",
+      "text": "Note your sleep and mood for two weeks to bring to a doctor visit.",
+      "when_to_use": "Perimenopause flag plus mood or sleep check-ins.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "NICE guideline NG23. Menopause: identification and management (updated Nov 2024)",
+          "link": "https://www.nice.org.uk/guidance/ng23"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_19",
+      "rule_id": "R08",
+      "text": "If mood or sleep changes get in the way, ask a doctor about your options.",
+      "when_to_use": "Symptoms affect daily life.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "NICE guideline NG23. Menopause: identification and management (updated Nov 2024)",
+          "link": "https://www.nice.org.uk/guidance/ng23"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 5
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_20",
+      "rule_id": "R08",
+      "text": "Try a beginner yoga class or video once a week, with a few minutes at home most days.",
+      "when_to_use": "Perimenopause flag plus trouble sleeping.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Newton KM et al. Efficacy of yoga for vasomotor symptoms: a randomized controlled trial (MsFLASH). Menopause 2014;21(4):339-346",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3871975"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "injury",
+          "activity_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_21",
+      "rule_id": "R08",
+      "text": "Keep the same wake-up time every day, even after a poor night.",
+      "when_to_use": "Perimenopause flag plus trouble sleeping.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Edinger JD et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: AASM clinical practice guideline. J Clin Sleep Med 2021;17(2):255-262",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7853203"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "shift_worker"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_22",
+      "rule_id": "R09",
+      "text": "Tonight, aim to get into bed 30-60 minutes earlier than last night.",
+      "when_to_use": "Short sleep last night vs personal baseline.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Tasali E et al. Effect of sleep extension on objectively assessed energy intake among adults with overweight in real-life settings. JAMA Intern Med 2022;182(4):365-374",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8822469"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out",
+          "shift_worker",
+          "new_parent_night_feeds"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_23",
+      "rule_id": "R09",
+      "text": "Decide now when and what you'll have for lunch, so it's sorted when hunger hits.",
+      "when_to_use": "Morning after short sleep.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Adriaanse MA, Vinkers CDW, De Ridder DTD et al. Do implementation intentions help to eat a healthy diet? Systematic review and meta-analysis. Appetite 2011;56(1):183-193",
+          "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_24",
+      "rule_id": "R09",
+      "text": "Take a brisk 10-minute walk this morning for an energy lift.",
+      "when_to_use": "Tired morning after short sleep.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        },
+        {
+          "citation": "Thayer RE. Energy, tiredness, and tension effects of a sugar snack versus moderate exercise. J Pers Soc Psychol 1987;52(1):119-125",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/3820066/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Or a few minutes of stretching indoors."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_25",
+      "rule_id": "R10",
+      "text": "If stress has you reaching for a snack, then pick [one you enjoy that feels good later].",
+      "when_to_use": "High-stress check-in, morning or before a known stressful event.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "O'Connor DB, Armitage CJ, Ferguson E. Randomized test of an implementation intention-based tool to reduce stress-induced eating. Ann Behav Med 2015;49(3):331-343",
+          "link": "https://eprints.whiterose.ac.uk/93283"
+        },
+        {
+          "citation": "Adriaanse MA, Vinkers CDW, De Ridder DTD et al. Do implementation intentions help to eat a healthy diet? Systematic review and meta-analysis. Appetite 2011;56(1):183-193",
+          "link": "https://www.aprifel.com/fr/resume-scientifique/do-implementation-intentions-help-to-eat-a-healthy-diet-a-systematic/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_26",
+      "rule_id": "R10",
+      "text": "If stress has you reaching for a snack, then first breathe slowly for a minute: in 4, out 6.",
+      "when_to_use": "High-stress check-in.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Fincham GW, Strauss C, Montero-Marin J, Cavanagh K. Effect of breathwork on stress and mental health: a meta-analysis of RCTs. Sci Rep 2023;13:432",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "panic_or_breathing_condition",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_27",
+      "rule_id": "R10",
+      "text": "Put a quick option you'd feel good about where you'll see it first, like fruit or yogurt.",
+      "when_to_use": "High-stress check-in at home.",
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Cadario R, Chandon P. Which healthy eating nudges work best? A meta-analysis of field experiments. Marketing Sci 2020;39(3):465-486",
+          "link": "https://knowledge.insead.edu/marketing/which-healthy-eating-nudges-work-best"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "fruit",
+          "dairy"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or any ready-to-eat option you like and would feel good about (dairy-free or vegan yogurt works too)."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_28",
+      "rule_id": "R10",
+      "text": "If stress has you heading for the kitchen, then take a 10-minute walk first.",
+      "when_to_use": "High-stress check-in, user can move.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Ensari I, Greenlee TA, Motl RW, Petruzzello SJ. Meta-analysis of acute exercise effects on state anxiety. Depress Anxiety 2015;32(8):624-634",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/25899389/"
+        },
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "If you can't go out, then move around indoors for 10 minutes."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_29",
+      "rule_id": "R11",
+      "text": "Enjoy it, and add a brisk 10-minute walk; it lifts energy more than sugar does.",
+      "when_to_use": "Low-mood/low-energy check-in plus sweet purchase.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Thayer RE. Energy, tiredness, and tension effects of a sugar snack versus moderate exercise. J Pers Soc Psychol 1987;52(1):119-125",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/3820066/"
+        },
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or walk around indoors."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_30",
+      "rule_id": "R11",
+      "text": "Step outside for 5-10 minutes of fresh air and daylight.",
+      "when_to_use": "Low energy, daytime, decent weather.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "McMahan EA, Estes D. The effect of contact with natural environments on positive and negative affect: a meta-analysis. J Posit Psychol 2015;10(6):507-519",
+          "link": "https://doi.org/10.1080/17439760.2014.994224"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": true,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "unsafe_or_dark_outside",
+          "bad_weather",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or sit by an open window."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_31",
+      "rule_id": "R11",
+      "text": "Do two minutes of light movement where you are, like stretching or marching on the spot.",
+      "when_to_use": "Low energy, can't go out.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_32",
+      "rule_id": "R12",
+      "text": "Take a 10-minute walk now; an easy pace counts.",
+      "when_to_use": "Low-mood check-in plus steps below usual.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "unsafe_or_dark_outside",
+          "bad_weather"
+        ],
+        "alternative": "Or walk indoors, e.g. up and down stairs."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_33",
+      "rule_id": "R12",
+      "text": "If you can, walk somewhere green, like a park or tree-lined street.",
+      "when_to_use": "Daylight, safe, decent weather.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "McMahan EA, Estes D. The effect of contact with natural environments on positive and negative affect: a meta-analysis. J Posit Psychol 2015;10(6):507-519",
+          "link": "https://doi.org/10.1080/17439760.2014.994224"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": true,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "unsafe_or_dark_outside",
+          "bad_weather"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_34",
+      "rule_id": "R12",
+      "text": "Can't go out? Put on one song and dance or move around indoors.",
+      "when_to_use": "Bad weather, dark, or user prefers indoors.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 4
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_35",
+      "rule_id": "R12",
+      "text": "Plan one small thing you usually enjoy for later today and put it in your calendar.",
+      "when_to_use": "Low-mood check-in, any activity level.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Mazzucchelli TG, Kane RT, Rees CS. Behavioral activation interventions for well-being: a meta-analysis. J Posit Psychol 2010;5(2):105-121",
+          "link": "https://espace.curtin.edu.au/handle/20.500.11937/22164"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_36",
+      "rule_id": "R13",
+      "text": "Try two minutes of slow breathing, making each breath out longer than the breath in.",
+      "when_to_use": "High-stress check-in.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Fincham GW, Strauss C, Montero-Marin J, Cavanagh K. Effect of breathwork on stress and mental health: a meta-analysis of RCTs. Sci Rep 2023;13:432",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9828383/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [
+          "panic_or_breathing_condition"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_37",
+      "rule_id": "R13",
+      "text": "Fit in a 10-20 minute walk today; even a short one counts.",
+      "when_to_use": "High-stress check-in, not already active above baseline.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Ensari I, Greenlee TA, Motl RW, Petruzzello SJ. Meta-analysis of acute exercise effects on state anxiety. Depress Anxiety 2015;32(8):624-634",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/25899389/"
+        },
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Or move indoors for 10 minutes."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_38",
+      "rule_id": "R13",
+      "text": "Make an if-then plan: 'When my next task ends, I'll walk for 10 minutes.'",
+      "when_to_use": "Busy, stressful day where activity tends to drop.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Bélanger-Gravel A, Godin G, Amireault S. A meta-analytic review of the effect of implementation intentions on physical activity. Health Psychol Rev 2013;7(1):23-54",
+          "link": "https://www.mcmasteroptimalaging.org/full-article/HE/meta-analytic-review-effect-implementation-intentions-physical-activity-25322"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "activity_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_39",
+      "rule_id": "R13",
+      "text": "Take a self-kindness break: say to yourself what you'd tell a stressed friend.",
+      "when_to_use": "High-stress check-in with self-critical tone.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Ferrari M et al. Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs. Mindfulness 2019;10:1455-1473",
+          "link": "https://contextualscience.org/publications/ferrari_hunt_harrysunker_abbott_beath_einstein_2019"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 2
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_40",
+      "rule_id": "R14",
+      "text": "Set a daily goal of about 1,000 steps more than this week's average.",
+      "when_to_use": "7-day steps below personal baseline (exclude bleeding days, G05).",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Bravata DM et al. Using pedometers to increase physical activity and improve health: a systematic review. JAMA 2007;298(19):2296-2304",
+          "link": "https://www.cebm.ox.ac.uk/files/ebm-tools/usingpedometerstoincreasephysicalactivity.pdf"
+        },
+        {
+          "citation": "WHO guidelines on physical activity and sedentary behaviour. Geneva: WHO, 2020",
+          "link": "https://www.who.int/publications/i/item/9789240015128"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_41",
+      "rule_id": "R14",
+      "text": "Check your step count each evening and jot it down.",
+      "when_to_use": "User has accepted a step goal.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Bravata DM et al. Using pedometers to increase physical activity and improve health: a systematic review. JAMA 2007;298(19):2296-2304",
+          "link": "https://www.cebm.ox.ac.uk/files/ebm-tools/usingpedometerstoincreasephysicalactivity.pdf"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "tracking_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_42",
+      "rule_id": "R14",
+      "text": "Make an if-then plan: 'If it's lunchtime, then I walk 10 minutes first.'",
+      "when_to_use": "Steps low and user wants a plan.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Bélanger-Gravel A, Godin G, Amireault S. A meta-analytic review of the effect of implementation intentions on physical activity. Health Psychol Rev 2013;7(1):23-54",
+          "link": "https://www.mcmasteroptimalaging.org/full-article/HE/meta-analytic-review-effect-implementation-intentions-physical-activity-25322"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [
+          "activity_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_43",
+      "rule_id": "R14",
+      "text": "Add a short walk to something you do every day, like a phone call or after dinner.",
+      "when_to_use": "Steps low; user prefers routines over goals.",
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Lally P et al. How are habits formed: modelling habit formation in the real world. Eur J Soc Psychol 2010;40:998-1009; Gardner B, Lally P, Wardle J. Making health habitual. Br J Gen Pract 2012;62:664-666",
+          "link": "https://bjgp.org/content/62/605/664"
+        },
+        {
+          "citation": "WHO guidelines on physical activity and sedentary behaviour. Geneva: WHO, 2020",
+          "link": "https://www.who.int/publications/i/item/9789240015128"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_44",
+      "rule_id": "R15",
+      "text": "Go easy on yourself: say what you'd tell a friend who slept badly.",
+      "when_to_use": "Poor sleep plus low-mood check-in.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Ferrari M et al. Self-compassion interventions and psychosocial outcomes: a meta-analysis of RCTs. Mindfulness 2019;10:1455-1473",
+          "link": "https://contextualscience.org/publications/ferrari_hunt_harrysunker_abbott_beath_einstein_2019"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 1
+        },
+        "avoid_if": [],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_45",
+      "rule_id": "R15",
+      "text": "If you feel up to it, a 10-minute easy walk may lift your mood for a while.",
+      "when_to_use": "Poor sleep plus low mood, daytime.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": "Or a few minutes of stretching."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_46",
+      "rule_id": "R15",
+      "text": "Spend a few minutes outside in daylight this morning if you can.",
+      "when_to_use": "Morning, safe, decent weather.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "McMahan EA, Estes D. The effect of contact with natural environments on positive and negative affect: a meta-analysis. J Posit Psychol 2015;10(6):507-519",
+          "link": "https://doi.org/10.1080/17439760.2014.994224"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": true,
+          "time_minutes": 5
+        },
+        "avoid_if": [
+          "unsafe_or_dark_outside",
+          "bad_weather"
+        ],
+        "alternative": "Or sit by a bright window."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_47",
+      "rule_id": "R16",
+      "text": "If you can, spend 10-20 minutes outside in daylight today, even if it's grey.",
+      "when_to_use": "Grey day plus tiredness or low mood.",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "McMahan EA, Estes D. The effect of contact with natural environments on positive and negative affect: a meta-analysis. J Posit Psychol 2015;10(6):507-519",
+          "link": "https://doi.org/10.1080/17439760.2014.994224"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": true,
+          "time_minutes": 15
+        },
+        "avoid_if": [
+          "unsafe_or_dark_outside",
+          "bad_weather"
+        ],
+        "alternative": "Or a short indoor movement break."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_48",
+      "rule_id": "R16",
+      "text": "Do a 10-minute indoor movement break, like a short workout video.",
+      "when_to_use": "Grey or bad weather day plus tiredness.",
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility",
+          "severe_pain_checkin"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    }
+  ]
+}
