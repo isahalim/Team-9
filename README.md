@@ -19,6 +19,26 @@ CycleTune helps women become more aware of their own menstrual health and take c
 
 **Cost by design:** about one Claude call per user per day. Everything else (phase calculation, scheduling, filtering tips) runs in plain code.
 
+## Repository structure
+
+```
+Team-9/
+├── README.md
+├── reasoning_agent/          # the reasoning agent: adapters, rule matching, daily Claude call, guardrails (placeholder)
+├── Literature_Memory/        # domain knowledge memory: what the literature says
+│   ├── reasoning_knowledge.json   # nudge rules, background rules, guardrails, safety (know_01 to know_27)
+│   └── tips.json                  # tip library with evidence tiers and safety tags
+├── (personal memory)         # TODO: a teammate's module; her own patterns and answers, which override domain knowledge
+├── tools/                    # deterministic code the pipeline calls (no Claude call)
+│   ├── cycle_phase.py             # which cycle phase a day is in, and whether it's reliable
+│   ├── cycle_log.py               # period start dates from onboarding, taps and HealthKit
+│   ├── stress_mood_checkin.py     # when to show the 1 to 5 mood and stress check-in
+│   └── tip_filter.py              # narrows a rule's tips to safe, suitable candidates
+└── Persona-data-to-ingest/   # simulated users: Maya and Denise, 60 days of data each (fictional)
+```
+
+The split follows a standard agent layout. **Memory** holds what the agent knows: domain knowledge from the literature, and personal memory about her. **Tools** are deterministic functions the pipeline calls. **Data** feeds the agent's input streams. The **agent** does the reasoning and makes the one model call.
+
 ## Repository contents
 
 | Path | Purpose |
@@ -29,6 +49,7 @@ CycleTune helps women become more aware of their own menstrual health and take c
 | `tools/cycle_log.py` | Collects and stores period start dates. Each entry has a `source` tag (`onboarding`, `user_tap`, `healthkit` or another wearable name) so HealthKit or wearable imports plug in, with de-duplication across sources. |
 | `tools/cycle_phase.py` | Single source of truth for which cycle phase a day is in, plus whether the prediction is reliable enough to use. |
 | `tools/stress_mood_checkin.py` | Decides whether to show the 1 to 5 mood and stress check-in today. |
+| `reasoning_agent/` | Placeholder for the reasoning agent. Its README lists what will live there and the agreed behavior (prompt order, nudge cap, safety handling). |
 | `Persona-data-to-ingest/` | Simulated users. Two synthetic personas (`cyt-p01-maya`, `cyt-p02-denise`), each with a persona profile and 60 days of simulated user data, plus the iOS data collection tables (PDF). All data is fictional. |
 
 ## Getting started
