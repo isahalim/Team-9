@@ -83,6 +83,37 @@ no API. So:
   time falls inside a busy event, the nudge moves to the end of that event, unless that would be in
   quiet hours. Only start and end times are kept, never titles, attendees or locations.
 
+## Folder layout
+
+```
+reasoning_agent/
+├── README.md
+├── requirements.txt          # anthropic, pyjwt[crypto]
+├── .env.example              # every setting, with placeholders (copy to .env)
+├── __main__.py               # command line: run / answer
+├── service.py                # entry point: builds her data streams, runs the agent, stores the plan
+├── config.py                 # settings from the environment
+├── agent.py                  # run_day() and answer(): the daily flow below
+├── signals.py                # her data vs her own baseline
+├── rules.py                  # literature rules in code: medical safety, gates, triggers, ranking
+├── reasoner.py               # the one Claude call, plus the rule-based fallback
+├── guardrails.py             # Guardrail_Memory through tools/guardrail_check.py, and the output check
+├── memory.py                 # Personal_Memory/users/ through tools/personal_context.py
+├── knowledge.py              # loads Literature_Memory
+├── observations.py           # fills the observation that opens each nudge
+├── streams.py                # record types and the adapter interface
+├── http_client.py            # JSON over HTTPS with retries
+├── clients/
+│   ├── health_api.py         # Flowy backend: HealthKit samples, check-ins, profile
+│   ├── plaid.py              # card transactions
+│   ├── weatherkit.py         # daily weather
+│   └── google_calendar.py    # busy times only
+└── tests/                    # no network or key needed
+    ├── fake_api.py           # answers like the real APIs
+    ├── fixtures/user_maya.json
+    └── test_*.py
+```
+
 ## Files
 
 | File | What it does |
@@ -102,6 +133,23 @@ no API. So:
 | `tests/` | Unit and integration tests. `tests/fake_api.py` answers like the real APIs from `tests/fixtures/user_maya.json`, so the tests need no network or key. |
 
 ## How a day flows
+
+```
+ data streams ──► signals ──► her PC updated (cycle state, check-ins)
+                                   │
+                    GR safety gate ┤ stop: support message, or nothing
+            GR protected patterns  ┤ E1/E2: escalation message
+         literature rules (code)   ┤ medical safety message
+                 period question   ┤
+                                   ▼
+        PC filter ──► GR nudge rules ──► tips: tip_filter ► GR screen ► PC weights
+                                   │
+                                   ▼
+                 one Claude call (rule-based fallback)
+                                   │
+                                   ▼
+                 output check ──► today's one prompt ──► her answer ──► PC / safety log
+```
 
 GR's check order is crisis, safety gate, protected patterns, nudge rules, tip screen, language.
 At most one prompt a day (GR R1).
@@ -153,3 +201,11 @@ The word lists are GR `never_suggest` plus `global_policy.reasoning_check` in `r
 - **Personal memory:** JSON files in `Personal_Memory/users/` until the real database exists.
 - **Google Calendar token refresh:** the client takes a current OAuth access token; refreshing it belongs to the auth service.
 - **Crisis screening of free text** (`crisis_check`) runs where she types, in the app. The agent only reads the resulting pause from the safety log.
+
+## Open questions
+
+- **tip_70** ("a regular size may hit the spot just as well as a large") may conflict with know_28's "never eating less".
+- **GR `privacy.food_tip_exception`** (tip_67 to tip_72) is no longer needed: the food tips are generic now.
+- **GR R10** blocks know_04 cramp-tip nudges on period days 1 and 2 when severe pain is logged. Comfort tips are on request only.
+- **Food stage without period logs:** the knowledge file allows stage 2 after 35 days for people who don't log periods; `tools/personal_context.py` needs 2 logged period starts.
+- **Setting names** still start with `CYCLETUNE_` from the product's earlier name.
