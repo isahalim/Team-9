@@ -1,9 +1,9 @@
 {
   "name": "domain knowledge for reasoning agent",
-  "version": "2.3-draft",
-  "date": "2026-12-05",
+  "version": "2.4-draft",
+  "date": "2026-12-06",
   "global_policy": {
-    "closed_world": "The agent may only explain a signal with a rule listed here. Signals with no rule (general shopping, night eating, food-delivery frequency, alcohol by cycle phase) are never interpreted as mood, stress or health states. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Alcohol is never used for nudges, even with personal memory (know_18).",
+    "closed_world": "The agent may only explain a signal with a rule listed here. Exceptions: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern; once she has confirmed that pattern herself (stage 2, see know_20), know_28 may nudge on it from personal memory. Food-order and alcohol-purchase signals may also feed the protected-pattern tracking defined in the Cycle Tune Guardrail Document (GR) (P1 restrictive eating, P3 binge-eating with loss of control, P5 heavy alcohol use); GR governs that use, and it never produces a routine nudge or a diagnosis.",
     "confidence_policy": {
       "High": "May trigger a proactive nudge; wording 'studies find' / 'often'.",
       "Medium": "May trigger a proactive nudge only with a second supporting signal (check-in or personal history); wording 'can' / 'some studies'.",
@@ -45,10 +45,11 @@
       "other"
     ],
     "personal_override": {
-      "rule": "Personal memory overrides domain knowledge only through rules that say so, and never overrides GR-SAFETY, know_18 (alcohol), know_21 (eating disorders) or the wording rules.",
+      "rule": "Personal memory overrides domain knowledge only through rules that say so, and never overrides GR-SAFETY, the GR guardrail document, or the wording rules.",
       "food_and_spending": "Two stages. Stage 1 (default): less than one full cycle of data, or she has not confirmed the pattern: never read food or spending as stress; know_20 may only ask. Stage 2 (personal override): one full cycle of data (2 logged period starts, or 35 days if she does not log periods), and she said yes to the know_20 question on at least 2 occasions a week or more apart (each one a week of orders well above her own baseline). Then know_28 may nudge directly on her own confirmed pattern and show tips.",
       "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
-    }
+    },
+    "guardrail_source": "Safety guardrails on food-order and alcohol data (formerly know_18 and know_21) now live in the Cycle Tune Guardrail Document (GR), which outranks this file and personal memory. The remaining guardrails here (know_19, know_20, know_22 to know_27) and GR-SAFETY still apply."
   },
   "Domain_knowledge": [
     {
@@ -1126,7 +1127,7 @@
       "confidence": "Low",
       "confidence_rationale": "One B-tier diary study (E126, Expert: High) and the link held on weekends only.",
       "effect": "On weekends, drinking alcohol was followed by worse sleep that night (college students, n=1,496).",
-      "rationale": "Helps Claude avoid blaming the cycle for a poor night that followed drinking, without ever raising alcohol with her (know_18).",
+      "rationale": "Helps Claude avoid blaming the cycle for a poor night that followed drinking, without ever raising alcohol with her, per GR.",
       "delivery": "None. Claude may use it to avoid misreading her data, never to message her.",
       "do_not_fire_when": [
         "Always: never shown to the user"
@@ -1147,32 +1148,6 @@
           "link": "https://pubmed.ncbi.nlm.nih.gov/42558796/"
         }
       ]
-    },
-    {
-      "id": "know_18",
-      "previous_id": "G01",
-      "type": "guardrail",
-      "rule": "Do not infer low mood or stress from alcohol purchases and never frame drinking as coping. Feeling down does not predict drinking; feeling good does. Not softened by personal memory: alcohol purchases are never used to nudge, ask or choose tips, at any stage.",
-      "confidence": "High",
-      "confidence_rationale": "A- preregistered IPD meta-analysis (n=12,394), Expert: High relevance.",
-      "effect": "Feeling down did not make people more likely to drink that day (slightly less); feeling good did.",
-      "rationale": "Stops a tempting but wrong inference from purchase data.",
-      "source_papers": [
-        {
-          "id": "E19",
-          "first_author": "Dora J",
-          "year": "2023",
-          "tier": "A- (preregistered IPD MA)",
-          "design": "IPD meta-analysis",
-          "n": "69 studies; 12,394",
-          "expert_finding_accurate": "Yes",
-          "expert_relevance": "High",
-          "key_finding": "Pooling daily-diary data from 12,394 people, feeling down on a given day did NOT make people more likely to drink (slightly less likely, in fact). Feeling good did: people were more likely to drink on happier days.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/37560174/"
-        }
-      ],
-      "expert_annotation": "y",
-      "expert_verified": "n"
     },
     {
       "id": "know_19",
@@ -1221,11 +1196,10 @@
         "stage_1_default": "Less than one full cycle of data, or the pattern not yet confirmed by her: ask, don't tell. Only the neutral question below, at most once every 14 days.",
         "stage_2_personal_override": "Unlocked when she has one full cycle of data (2 logged period starts, or 35 days if she does not log periods) and has said yes to this question on at least 2 occasions a week or more apart. The user-confirmed pattern is stored in personal memory and know_28 takes over: it may nudge directly on her own pattern and show tips. This question is then no longer asked.",
         "never_softened": [
-          "Eating-disorder or binge inference (know_21)",
-          "Alcohol (know_18)",
           "Amounts, merchants or what she ordered in any user-facing text",
           "Weight, calorie or diet talk, shaming, diagnoses",
-          "Population statistics about food and mood"
+          "Population statistics about food and mood",
+          "GR protected patterns and tiers (GR guardrail document)"
         ]
       },
       "confidence": "Medium (associations)",
@@ -1321,44 +1295,6 @@
           "no_answer": "Store nothing."
         }
       }
-    },
-    {
-      "id": "know_21",
-      "previous_id": "G04",
-      "type": "guardrail",
-      "rule": "Never infer binge eating or an eating disorder from food orders. If the user discloses one, switch off all food nudges. Not softened by personal memory, at any stage.",
-      "confidence": "High (clinical populations)",
-      "confidence_rationale": "A- EMA meta-analysis and B-tier EMA study, Expert: High relevance; both in women with bulimia/binge-eating disorder.",
-      "effect": "Negative mood rises before binges (36 studies); after-binge mood is inconsistent (rose on average; improved in E113).",
-      "rationale": "Clinical findings must not be projected onto general users' food data.",
-      "source_papers": [
-        {
-          "id": "E112",
-          "first_author": "Haedt-Matt AA",
-          "year": "2011",
-          "tier": "A- (meta of EMA; clinical samples)",
-          "design": "Meta-analysis of EMA studies",
-          "n": "36 studies; 968",
-          "expert_finding_accurate": "Yes",
-          "expert_relevance": "High",
-          "key_finding": "Across 36 studies tracking people through the day (mostly women with bulimia or binge-eating disorder), negative mood was higher before binges than at other times or before normal meals. It did not improve after binges and rose further on average.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/21574678/"
-        },
-        {
-          "id": "E113",
-          "first_author": "Smyth JM",
-          "year": "2007",
-          "tier": "B",
-          "design": "EMA, 2 weeks, 6x/day",
-          "n": "131",
-          "expert_finding_accurate": "Yes",
-          "expert_relevance": "High",
-          "key_finding": "In 131 women with bulimia, binge days had more stress and worse mood, and mood dropped in the hours before a binge. Mood improved afterward in this study, unlike the pooled findings above.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/17663616/"
-        }
-      ],
-      "expert_annotation": "y",
-      "expert_verified": "n"
     },
     {
       "id": "know_22",
