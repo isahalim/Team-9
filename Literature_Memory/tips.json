@@ -1,6 +1,6 @@
 {
   "name": "Flowy tip library",
-  "version": "1.8-draft",
+  "version": "1.9-draft",
   "date": "2026-12-06",
   "evidence_tiers": {
     "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
@@ -10,16 +10,6 @@
   "evidence_basis": {
     "direct_literature": "A cited study tested this kind of tip for the situation this rule describes. The app may say 'research suggests'.",
     "adapted_literature": "The technique is studied (see evidence and adapted_from), but no study tested it for this exact situation, such as a takeout-heavy week the user herself confirmed as stressful. The app must not say 'research suggests' for this tip; it says it is based on her own pattern. Needs expert sign-off (expert_verified) before it ships."
-  },
-  "context_slots": {
-    "rule": "A tip with context_slots may name a restaurant or menu item only through these slots, and every slot comes from her own Gmail takeout receipts in the last 30 days. If a slot can't be filled, the tip is dropped for today. An item is only ever suggested if she has ordered it at that restaurant before, so it is on that menu. Alcohol items are never used.",
-    "slots": {
-      "restaurant": "the restaurant she ordered from most in the last 30 days",
-      "usual_item": "her most-ordered main there (size word removed)",
-      "lighter_item": "an item she has ordered there before that is a salad, soup, grilled, veggie, fruit or similar side",
-      "sweet_drink": "a soda, shake, lemonade or other sweet drink she has ordered there",
-      "large_item": "a non-drink item she has ordered in a large size there"
-    }
   },
   "wording_rules": [
     "Food: never call food good, bad, earned or cheating; never mention calories, weight or eating less.",
@@ -2302,8 +2292,8 @@
     {
       "tip_id": "tip_67",
       "rule_id": "know_28",
-      "text": "If you order from {restaurant} tonight, the {lighter_item} you've had there before could be a good pick.",
-      "when_to_use": "She has ordered a lighter item at her usual restaurant before.",
+      "text": "If you order takeout tonight, look for a salad, soup or veggie option on the menu.",
+      "when_to_use": "Evenings, before she orders.",
       "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
@@ -2318,10 +2308,6 @@
       ],
       "evidence_basis": "adapted_literature",
       "adapted_from": "tip_27",
-      "context_slots": [
-        "restaurant",
-        "lighter_item"
-      ],
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2342,8 +2328,8 @@
     {
       "tip_id": "tip_68",
       "rule_id": "know_28",
-      "text": "Try adding the {lighter_item} to your {usual_item} order from {restaurant} this time.",
-      "when_to_use": "Adds something rather than taking away; good when she will order anyway.",
+      "text": "Try adding a vegetable side to tonight's order.",
+      "when_to_use": "Evenings, when she will order anyway; adds something rather than taking away.",
       "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
@@ -2358,11 +2344,6 @@
       ],
       "evidence_basis": "adapted_literature",
       "adapted_from": "tip_27",
-      "context_slots": [
-        "restaurant",
-        "usual_item",
-        "lighter_item"
-      ],
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2383,8 +2364,8 @@
     {
       "tip_id": "tip_69",
       "rule_id": "know_28",
-      "text": "If a {sweet_drink} usually comes with your {restaurant} order, try water or sparkling water this time.",
-      "when_to_use": "Her orders there include a sweet drink.",
+      "text": "With tonight's order, try water or sparkling water instead of a sweet drink.",
+      "when_to_use": "Evenings, before she orders.",
       "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
@@ -2399,10 +2380,6 @@
       ],
       "evidence_basis": "adapted_literature",
       "adapted_from": "tip_61",
-      "context_slots": [
-        "restaurant",
-        "sweet_drink"
-      ],
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2423,8 +2400,8 @@
     {
       "tip_id": "tip_70",
       "rule_id": "know_28",
-      "text": "If you get {large_item} again, a regular size may hit the spot just as well.",
-      "when_to_use": "Her orders include a large size of a non-drink item.",
+      "text": "If you order tonight, a regular size may hit the spot just as well as a large.",
+      "when_to_use": "Evenings, before she orders.",
       "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
@@ -2435,9 +2412,6 @@
       ],
       "evidence_basis": "adapted_literature",
       "adapted_from": "tip_54",
-      "context_slots": [
-        "large_item"
-      ],
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2458,8 +2432,8 @@
     {
       "tip_id": "tip_71",
       "rule_id": "know_28",
-      "text": "If dinner tonight is likely {restaurant}, pick your order at lunchtime, before you're hungry and tired.",
-      "when_to_use": "Earlier in the day, before her usual order time.",
+      "text": "If dinner tonight is likely takeout, pick your order at lunchtime, before you're hungry and tired.",
+      "when_to_use": "Earlier in the day.",
       "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
@@ -2474,9 +2448,6 @@
       ],
       "evidence_basis": "adapted_literature",
       "adapted_from": "tip_23",
-      "context_slots": [
-        "restaurant"
-      ],
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
@@ -2497,7 +2468,7 @@
     {
       "tip_id": "tip_72",
       "rule_id": "know_28",
-      "text": "When your {usual_item} arrives, eat it at the table without a screen and enjoy it.",
+      "text": "When your food arrives, eat it at the table without a screen and enjoy it.",
       "when_to_use": "Evenings, when the order is coming. Not about eating less.",
       "tip_set": null,
       "evidence_tier": "B",
@@ -2509,9 +2480,6 @@
       ],
       "evidence_basis": "adapted_literature",
       "adapted_from": "tip_59",
-      "context_slots": [
-        "usual_item"
-      ],
       "safety_tags": {
         "contains": [],
         "dietary_fit": [
