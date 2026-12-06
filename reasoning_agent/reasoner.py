@@ -1,13 +1,12 @@
-"""The one model call per user per day, plus an offline mock with the same contract.
+"""The one model call per user per day, plus a rule-based fallback with the same contract.
 
 Input  (built in code): today's signals, the matched rules (ranked), each rule's
        pre-filtered tips, background notes, her learning phase and a personal-memory summary.
 Output (JSON schema):   {"nudge", "rule_id", "question", "tip_ids", "reasoning"}
 
-Switch to the real model with one env var:  CYCLETUNE_REASONER=claude
-(or `python3 -m reasoning_agent.demo --live`). Credentials come from ANTHROPIC_API_KEY or
-an `ant auth login` profile. Without them the agent falls back to the mock
-unless CYCLETUNE_FALLBACK_TO_MOCK=0.
+The API key comes from ANTHROPIC_API_KEY (environment or reasoning_agent/.env).
+If the call fails, the agent uses the rule-based choice for that day unless
+CYCLETUNE_FALLBACK_TO_RULES=0.
 """
 
 from __future__ import annotations
@@ -67,7 +66,7 @@ class Decision:
     question: str
     tip_ids: list
     reasoning: str
-    source: str = "mock"  # mock | claude | mock-fallback
+    source: str = "rules"  # rules | claude | rules-fallback
     notes: list = field(default_factory=list)
 
     @classmethod
@@ -80,10 +79,14 @@ class ReasonerError(Exception):
     pass
 
 
-class MockReasoner:
-    """Offline, deterministic stand-in for the Claude call. Same input and output contract."""
+class RuleBasedReasoner:
+    """Deterministic choice with the same input and output contract as the Claude call.
 
-    name = "mock"
+    Used when the Claude call fails or its output fails the guardrail checks, so a
+    day with a matched rule still gets a safe, well-ranked nudge.
+    """
+
+    name = "rules"
 
     def decide(self, payload) -> Decision:
         cands = payload["candidates"]
@@ -127,9 +130,10 @@ class ClaudeReasoner:
 
     name = "claude"
 
-    def __init__(self, model, effort="medium"):
+    def __init__(self, model, effort="medium", api_key=None):
         self.model = model
         self.effort = effort
+        self.api_key = api_key or None
         self._client = None
 
     def _client_(self):
@@ -137,8 +141,9 @@ class ClaudeReasoner:
             try:
                 import anthropic
             except ImportError as e:
-                raise ReasonerError("pip install anthropic to use the live reasoner") from e
-            self._client = anthropic.Anthropic()
+                raise ReasonerError("pip install anthropic (see requirements.txt)") from e
+            # ANTHROPIC_API_KEY from config/.env; without it the SDK reads the environment.
+            self._client = anthropic.Anthropic(api_key=self.api_key) if self.api_key else anthropic.Anthropic()
         return self._client
 
     def decide(self, payload) -> Decision:
@@ -176,5 +181,5 @@ class ClaudeReasoner:
 
 def make_reasoner(config):
     if config.reasoner == "claude":
-        return ClaudeReasoner(config.model, config.effort)
-    return MockReasoner()
+        return ClaudeReasoner(config.model, config.effort, config.anthropic_api_key)
+    return RuleBasedReasoner()

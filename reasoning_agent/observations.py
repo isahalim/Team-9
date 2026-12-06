@@ -8,7 +8,7 @@ per user and rule (least recently used first), so a repeated nudge is worded
 differently. If nothing can be filled, the plain `question` is used.
 
 Wording rules (enforced by the templates and by what slots exist): rounded
-numbers, no phase jargon, never a purchase, no causal links.
+numbers, no phase jargon, no causal links.
 """
 
 from __future__ import annotations

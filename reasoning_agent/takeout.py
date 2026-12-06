@@ -8,7 +8,7 @@ without a live menu lookup. If a slot can't be filled from her receipts, the
 tip is dropped for today.
 
 Item words are matched with simple keyword lists. A production version would
-use a menu database or a lookup agent; the demo doesn't need one.
+add a cached menu lookup per restaurant (see README).
 """
 
 from collections import Counter

@@ -69,14 +69,15 @@ class TestFoodOverride(unittest.TestCase):
         c = ctx(busy_week(), profile(flags=["eating_disorder_flag"]), confirmed(), TWO_CYCLES)
         self.assertNotIn("know_28", ids(match_rules(c)))
 
-    def test_know_28_never_mentions_amounts(self):
-        self.assertTrue(scan_text("She spent $80 on takeout.", "know_28"))
-        self.assertEqual(scan_text("Busy week with more takeout than usual.", "know_28"), [])
+    def test_shopping_guardrails_removed(self):
+        self.assertEqual(scan_text("She spent $80 on takeout this busy week.", "know_28"), [])
         k = default_knowledge()
-        self.assertNotIn("never_softened", k.rules["know_20"]["stages"])
+        never = k.rules["know_20"]["stages"]["never_softened"]
+        self.assertFalse(any("Alcohol" in x or "Amounts" in x for x in never))
+        self.assertIn("Eating-disorder or binge inference (know_21)", never)
 
     def test_second_yes_writes_pattern_to_memory(self):
-        a = ReasoningAgent(memory=InMemoryPersonalMemory(), config=AgentConfig(reasoner="mock"))
+        a = ReasoningAgent(memory=InMemoryPersonalMemory(), config=AgentConfig(reasoner="rules", allow_unverified_tips=True))
         from reasoning_agent.agent import DayPlan
         for d in (DAY - timedelta(days=30), DAY - timedelta(days=10)):
             plan = DayPlan(d, "u1", "nudge", rule_id="know_20", question="q")

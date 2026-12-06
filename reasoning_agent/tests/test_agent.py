@@ -5,13 +5,12 @@ from types import SimpleNamespace
 
 from reasoning_agent.agent import ReasoningAgent, delivery_time
 from reasoning_agent.config import AgentConfig
-from reasoning_agent.demo import run
 from reasoning_agent.memory import InMemoryPersonalMemory, JsonFilePersonalMemory
-from reasoning_agent.reasoner import ClaudeReasoner, Decision, MockReasoner, ReasonerError
+from reasoning_agent.reasoner import ClaudeReasoner, Decision, ReasonerError, RuleBasedReasoner
 from reasoning_agent.rules import CLINICIAN_LINE
-from reasoning_agent.simulator import persona_streams
+from reasoning_agent.streams import UserProfile
 
-MAYA_ONBOARDING = date(2026, 9, 29)
+from .fake_api import ONBOARDING, START, USER, fixture_streams
 
 
 class BadReasoner:
@@ -36,14 +35,15 @@ class FailingReasoner:
 class TestAgentDay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.streams, cls.src = persona_streams("maya")
+        cls.streams = fixture_streams()
 
     def agent(self, reasoner=None, **cfg):
-        return ReasoningAgent(memory=InMemoryPersonalMemory(), config=AgentConfig(reasoner="mock", **cfg),
+        return ReasoningAgent(memory=InMemoryPersonalMemory(), config=AgentConfig(reasoner="rules", allow_unverified_tips=True,
+                                                                          **cfg),
                               reasoner=reasoner)
 
     def day(self, agent, d):
-        return agent.run_day(self.streams, d, self.src.start, MAYA_ONBOARDING)
+        return agent.run_day(self.streams, d, START, ONBOARDING)
 
     def test_period_pain_nudge_on_day_two(self):
         plan = self.day(self.agent(), date(2026, 10, 29))
@@ -57,8 +57,8 @@ class TestAgentDay(unittest.TestCase):
         plan = self.day(a, date(2026, 10, 29))
         res = a.answer(plan, "yes", plan.tip_ids[0])
         self.assertEqual(len(res.shown), 2)
-        self.assertEqual(a.memory.chosen_tips("cyt-p01-maya"), [plan.tip_ids[0]])
-        self.assertEqual(a.memory.answers("cyt-p01-maya")[0].answer, "yes")
+        self.assertEqual(a.memory.chosen_tips(USER), [plan.tip_ids[0]])
+        self.assertEqual(a.memory.answers(USER)[0].answer, "yes")
 
     def test_no_shows_nothing_and_no_answer_stores_nothing(self):
         a = self.agent()
@@ -66,7 +66,7 @@ class TestAgentDay(unittest.TestCase):
         self.assertEqual(a.answer(plan, "no").shown, [])
         plan2 = self.day(a, date(2026, 10, 29))
         a.answer(plan2, None)
-        self.assertEqual([x.answer for x in a.memory.answers("cyt-p01-maya")], ["no"])
+        self.assertEqual([x.answer for x in a.memory.answers(USER)], ["no"])
 
     def test_escalation_yes_shows_clinician_line(self):
         a = self.agent()
@@ -85,26 +85,26 @@ class TestAgentDay(unittest.TestCase):
         from reasoning_agent.streams import GmailReceipts
         streams = replace(self.streams, period_flow=GmailReceipts())  # an adapter that returns nothing
         a = self.agent()
-        slots = [a.run_day(streams, date(2026, 10, 26) + timedelta(days=i), self.src.start, MAYA_ONBOARDING).slot
+        slots = [a.run_day(streams, date(2026, 10, 26) + timedelta(days=i), START, ONBOARDING).slot
                  for i in range(7)]
         self.assertEqual([i for i, s in enumerate(slots) if s == "period_question"], [0, 3, 6])
 
     def test_nudge_cap(self):
         a = self.agent()
         for d in (date(2026, 11, 14), date(2026, 11, 16), date(2026, 11, 18)):
-            a.memory.record_nudge("cyt-p01-maya", d, "know_15", "no")
+            a.memory.record_nudge(USER, d, "know_15", "no")
         plan = self.day(a, date(2026, 11, 20))
         self.assertNotEqual(plan.slot, "nudge")
         self.assertIn("weekly cap", plan.blocked["*"])
         a2 = self.agent()
-        a2.memory.record_nudge("cyt-p01-maya", date(2026, 10, 28), "know_09", "no")
+        a2.memory.record_nudge(USER, date(2026, 10, 28), "know_09", "no")
         plan = self.day(a2, date(2026, 10, 29))
         self.assertNotEqual(plan.slot, "nudge")
         self.assertIn("yesterday", plan.blocked["*"])
 
     def test_severe_pain_safety_once_then_tips(self):
         a = self.agent()
-        a.memory.record_nudge("cyt-p01-maya", date(2026, 10, 28), "GR-SAFETY:pain", "shown")
+        a.memory.record_nudge(USER, date(2026, 10, 28), "GR-SAFETY:pain", "shown")
         plan = self.day(a, date(2026, 11, 25))  # severe cramps logged, day 1
         self.assertEqual(plan.slot, "nudge")
         self.assertEqual(plan.rule_id, "know_04")
@@ -121,12 +121,12 @@ class TestAgentDay(unittest.TestCase):
         self.assertEqual(plan.slot, "safety")
         self.assertIsNone(plan.reasoner)
 
-    def test_bad_model_output_falls_back_to_mock(self):
+    def test_bad_model_output_falls_back_to_rules(self):
         r = BadReasoner(dict(nudge=True, rule_id="know_04", question="x", tip_ids=[],
                              reasoning="This is PMDD, clearly."))
         plan = self.day(self.agent(r), date(2026, 10, 29))
         self.assertEqual(r.calls, 1)
-        self.assertEqual(plan.reasoner, "mock-fallback")
+        self.assertEqual(plan.reasoner, "rules-fallback")
         self.assertTrue(any("PMDD" in n or "pmdd" in n for n in plan.post_check))
         self.assertEqual(plan.rule_id, "know_04")
 
@@ -138,18 +138,18 @@ class TestAgentDay(unittest.TestCase):
 
     def test_reasoner_error_falls_back(self):
         plan = self.day(self.agent(FailingReasoner()), date(2026, 10, 29))
-        self.assertEqual(plan.reasoner, "mock-fallback")
+        self.assertEqual(plan.reasoner, "rules-fallback")
         self.assertEqual(plan.slot, "nudge")
 
     def test_reasoner_error_raises_when_fallback_off(self):
         with self.assertRaises(ReasonerError):
-            self.day(self.agent(FailingReasoner(), fallback_to_mock=False), date(2026, 10, 29))
+            self.day(self.agent(FailingReasoner(), fallback_to_rules=False), date(2026, 10, 29))
 
     def test_payload_is_json_and_has_no_ground_truth(self):
         a = self.agent()
         captured = {}
 
-        class Spy(MockReasoner):
+        class Spy(RuleBasedReasoner):
             def decide(self, payload):
                 captured["p"] = payload
                 return super().decide(payload)
@@ -162,8 +162,8 @@ class TestAgentDay(unittest.TestCase):
         self.assertEqual(captured["p"]["candidates"][0]["rule_id"], "know_04")
 
     def test_delivery_time_respects_quiet_hours(self):
-        denise, _ = persona_streams("denise")
-        self.assertEqual(delivery_time(denise.profile), "20:30")  # 06:45 is before 08:00
+        early = UserProfile("u2", "Test", preferred_windows=["06:45-07:15", "20:30-21:00"])
+        self.assertEqual(delivery_time(early), "20:30")  # 06:45 is before 08:00
         self.assertEqual(delivery_time(self.streams.profile), "11:45")
 
 
@@ -196,25 +196,23 @@ class TestClaudeReasoner(unittest.TestCase):
             r.decide({"candidates": []})
 
 
-class TestDemoRun(unittest.TestCase):
-    def test_sixty_days_each_persona(self):
-        import contextlib
-        import io
+class TestSixtyDays(unittest.TestCase):
+    def test_sixty_days_through_the_api_clients(self):
         from reasoning_agent.knowledge import default_knowledge
         k = default_knowledge()
-        for persona in ("maya", "denise"):
-            with contextlib.redirect_stdout(io.StringIO()):
-                log = run(persona)
-            self.assertEqual(len(log), 60)
-            calls = sum(1 for e in log if e["reasoner"])
-            self.assertLessEqual(calls, 60)  # at most one model call per day
-            for e in log:
-                if e["slot"] == "nudge":
-                    n = k.rules[e["rule_id"]]["nudge"]
-                    self.assertTrue(e["question"] == n["question"] or e["question"].endswith(n["ask"]))
-                    self.assertLessEqual(len(e["tip_ids"]), 2)
-                    for t in e["tip_ids"]:
-                        self.assertEqual(k.tips_by_id[t]["rule_id"], e["rule_id"])
+        a = ReasoningAgent(memory=InMemoryPersonalMemory(),
+                           config=AgentConfig(reasoner="rules", allow_unverified_tips=True))
+        streams = fixture_streams()
+        plans = [a.run_day(streams, START + timedelta(days=i), START, ONBOARDING) for i in range(60)]
+        nudges = [p for p in plans if p.slot == "nudge"]
+        self.assertTrue(nudges)
+        for p in nudges:
+            n = k.rules[p.rule_id]["nudge"]
+            self.assertTrue(p.question == n["question"] or p.question.endswith(n["ask"]))
+            self.assertLessEqual(len(p.tip_ids), 2)
+            for t in p.tip_ids:
+                self.assertEqual(k.tips_by_id[t]["rule_id"], p.rule_id)
+            a.answer(p, "no")
 
 
 class TestJsonMemory(unittest.TestCase):

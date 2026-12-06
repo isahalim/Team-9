@@ -11,8 +11,8 @@ Flow of run_day:
                  her periods, and otherwise asked at most every 3 days. Nudges are
                  capped at 3 per 7 days and never on two days in a row.
   4. tips        tools/tip_filter.filter_tips() for each candidate rule (code)
-  5. reasoner    ONE call: Claude Opus 5.5 or the offline mock
-  6. post-check  guardrails.check_decision(); on failure use the mock decision
+  5. reasoner    ONE call: Claude Opus 5.5 (rule-based fallback if it fails)
+  6. post-check  guardrails.check_decision(); on failure use the rule-based decision
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from .guardrails import check_decision
 from .knowledge import default_knowledge
 from .memory import Answer, InMemoryPersonalMemory, Pattern
 from .observations import render, slots
-from .reasoner import MockReasoner, ReasonerError, make_reasoner
+from .reasoner import ReasonerError, RuleBasedReasoner, make_reasoner
 from .takeout import fill_context
 from .rules import CLINICIAN_LINE, RuleContext, match_rules, safety_log_id
 from .signals import compute_signals
@@ -51,7 +51,7 @@ class DayPlan:
     tips: list = field(default_factory=list)  # tip dicts (with use_alternative)
     message: Optional[str] = None  # safety text
     reasoning: str = ""
-    reasoner: Optional[str] = None  # claude | mock | mock-fallback (None = no call made)
+    reasoner: Optional[str] = None  # claude | rules | rules-fallback (None = no call made)
     candidates: list = field(default_factory=list)  # RuleMatch, ranked
     deferred: list = field(default_factory=list)  # candidates that lost the slot today
     blocked: dict = field(default_factory=dict)
@@ -83,7 +83,7 @@ class ReasoningAgent:
         self.knowledge = knowledge or default_knowledge()
         self.memory = memory or InMemoryPersonalMemory()
         self.reasoner = reasoner or make_reasoner(self.config)
-        self.fallback = MockReasoner()
+        self.fallback = RuleBasedReasoner()
 
     # ------------------------------------------------------------ one day
 
@@ -168,7 +168,8 @@ class ReasoningAgent:
                               "avoided_foods": profile.avoided_foods, "diet": profile.diet,
                               "chosen_before": self.memory.chosen_tips(ctx.user_id)},
                 context={"flags": s.context_flags, "steps_below_baseline": s.steps_below_baseline},
-                history=self.memory.tip_history(ctx.user_id), demo=self.config.demo_tips, today=s.day)
+                history=self.memory.tip_history(ctx.user_id), demo=self.config.allow_unverified_tips,
+                today=s.day)
             tips = fill_context(tips, s.takeout)  # food tips name only her own restaurant and items
             # A yes must lead somewhere: skip rules with no tip left (know_06 shows the clinician line).
             if tips or c.escalate or c.rule_id == "know_20":
@@ -189,16 +190,16 @@ class ReasoningAgent:
         payload = self.build_payload(ctx, kept, filtered, m.background, {k: v[0] for k, v in rendered.items()},
                                      m.learning_phase)
         decision = self._call(payload)
-        plan.post_check += [f"live call failed, used mock: {n}" for n in decision.notes]
+        plan.post_check += [f"Claude call failed, used the rule-based choice: {n}" for n in decision.notes]
         cands = {c.rule_id: c for c in kept}
         phase_known = any(p.kind == "boost" and p.rule_id == "know_06"
                           for p in self.memory.confirmed_patterns(ctx.user_id, s.day))
         qs = {k: v[0] for k, v in rendered.items()}
         res = check_decision(decision, cands, filtered, self.knowledge, profile, phase_known, qs)
-        if not res.ok and decision.source != "mock":
+        if not res.ok and decision.source != "rules":
             plan.post_check = [f"rejected {decision.source} output: {n}" for n in res.notes]
             decision = self.fallback.decide(payload)
-            decision.source = "mock-fallback"
+            decision.source = "rules-fallback"
             res = check_decision(decision, cands, filtered, self.knowledge, profile, phase_known, qs)
         plan.post_check += res.notes
         plan.reasoner = decision.source
@@ -219,10 +220,10 @@ class ReasoningAgent:
         try:
             return self.reasoner.decide(payload)
         except ReasonerError as e:
-            if not self.config.fallback_to_mock:
+            if not self.config.fallback_to_rules:
                 raise
             d = self.fallback.decide(payload)
-            d.source = "mock-fallback"
+            d.source = "rules-fallback"
             d.notes.append(str(e))
             return d
 

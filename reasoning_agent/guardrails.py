@@ -50,8 +50,6 @@ def scan_text(text, rule_id, self_reported=(), phase_pattern_known=False):
     for pat in CAUSAL_PATTERNS:
         if re.search(pat, t):
             out.append(f"causal claim ('{pat}') - closed world")
-    if rule_id == "know_28" and re.search(r"\$\s?\d", t):  # stage 2: her own pattern, but no amounts
-        out.append("mentions an amount - know_28 do_not_fire_when")
     if rule_id in MOOD_STRESS_RULES:
         for pat in FOOD_ALCOHOL:
             if re.search(pat, t):

@@ -145,7 +145,7 @@ def _enc(o):
 
 
 class JsonFilePersonalMemory(InMemoryPersonalMemory):
-    """Same stub, persisted to one JSON file (good enough for a demo or a test device)."""
+    """Same stub, persisted to one JSON file (swap for the real personal-memory store)."""
 
     def __init__(self, path):
         super().__init__()

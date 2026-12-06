@@ -182,7 +182,7 @@ def compute_signals(streams, day: date, history_start: date, onboarding_start: O
     """Signals for ``day`` using only data available by midday on ``day``.
 
     checkin_filter: optional set of dates whose check-ins she actually saw (the
-    demo passes the days the scheduler offered a check-in).
+    caller may pass the days the scheduler offered a check-in).
     """
     y = day - timedelta(days=1)
     lookback = max(history_start, day - timedelta(days=60))

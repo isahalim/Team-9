@@ -1,19 +1,13 @@
-"""Data stream adapters: one small adapter per stream, behind one interface.
+"""Record types, the adapter interface, and UserStreams: everything the agent reads for one user.
 
-Every adapter turns a source's own format into a few plain records, so the rest
-of the agent never sees HealthKit, Plaid or WeatherKit shapes. This module holds
-only the record types, the adapter interface, UserStreams and the parsed-receipt
-adapter. The adapters that read the synthetic personas live in
-reasoning_agent/simulator/, which only the demo imports: the agent never opens a
-persona file. A real integration supplies live adapters instead, and nothing
-else changes.
+Each API client in clients/ turns its source's format into these plain records,
+so the rest of the agent never sees HealthKit, Plaid, Gmail or WeatherKit shapes.
 
     class StreamAdapter:
         name: str
         def fetch(self, start: date, end: date) -> list   # records, end inclusive
 
-The agent only ever asks for data up to the moment it runs, so the demo cannot
-peek at the future.
+The agent only ever asks for data up to the day it runs.
 """
 
 from __future__ import annotations
@@ -143,13 +137,12 @@ class StreamAdapter:
 
 
 class GmailReceipts(StreamAdapter):
-    """Item-level order receipts parsed from Gmail (mock).
+    """Structured order receipts (from clients/gmail.py + receipt_parser.py) as Purchases.
 
-    The real feed needs gmail.readonly, a restricted scope (CASA review), so the
-    demo reads a small hand-made fixture instead: reasoning_agent/mock_data/gmail_receipts.json.
     Unlike Plaid, a receipt has the time and the items, which is what know_11
     (sweet purchase) and know_16 (afternoon caffeine) need. One receipt becomes
-    one Purchase per category found in its items.
+    one Purchase per category found in its items; a takeout receipt becomes one
+    "takeout" Purchase with its items (for the know_28 food tips).
     """
 
     name = "gmail_receipts"

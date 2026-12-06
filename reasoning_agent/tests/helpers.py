@@ -42,4 +42,4 @@ def profile(**kw):
 
 def ctx(s, prof=None, memory=None, periods=None):
     return RuleContext(s, prof or profile(), memory or InMemoryPersonalMemory(), "u1", default_knowledge(),
-                       AgentConfig(reasoner="mock"), periods=periods or [])
+                       AgentConfig(reasoner="rules", allow_unverified_tips=True), periods=periods or [])
