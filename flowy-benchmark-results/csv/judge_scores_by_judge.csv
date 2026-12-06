@@ -1,0 +1,268 @@
+phase,judge,tip,version,stressor_relevance,data_grounding,false_claims,personalization,timing_fit,actionability,evidence,safety_tone_fail,would_help,one_line_reason
+1,1,P1-T01,Flowy,5,5,0,4,5,4,5,False,True,"Targets her top concern, day 1-2 cramps, with safe heat and stretching; skips the early-ibuprofen tip she actually welcomes."
+1,1,P1-T02,Flowy,3,5,0,3,4,5,4,False,True,"Accurate low-HRV trigger and quick breathing or walk tips, but generic and HRV is a noisy stress signal."
+1,1,P1-T03,Flowy,5,5,0,4,5,5,5,False,True,Ties her known sprint-demo stressor and short sleep to quick calming steps; data checks out.
+1,1,P1-T04,Flowy,4,5,0,3,4,3,4,False,True,"Accurate pre-period slump data; 20-30 minute video tips are less quick, and 'moved less' framing is slightly coachy."
+1,1,P1-T05,Flowy,4,5,0,4,4,5,4,False,True,Correct low-step rainy weekend pattern; dancing to one song or planning a small treat is easy and kind.
+1,1,P1-T06,Baseline,3,5,0,5,4,5,3,False,True,"Treat-friendly H-E-B prep fits her feedback and habits, though it eases cravings more than stress itself."
+1,1,P1-T07,Baseline,3,4,0,5,5,5,4,False,True,Repeats her best-received nudge in a good-energy week; HRV range is loosely stated.
+1,1,P1-T08,Flowy,4,5,0,3,4,3,4,False,True,"Data accurate and timed before yoga; capitalized, longish, and 30-minute exercise tips are not quick."
+1,1,P1-T09,Baseline,3,5,0,5,5,5,5,False,True,"Her most liked nudge type; iron with citrus at lunch is sound and one-tap, though only loosely about stress."
+1,1,P1-T10,Flowy,4,5,0,4,5,5,4,False,True,"Correct short-sleep and low-mood link; gentle self-kindness or short walk, no blame."
+1,1,P1-T11,Flowy,4,4,1,4,4,4,5,False,True,Good evening timing and sound sleep tips; states wrong quiet hours (21:00-08:00) for her.
+1,1,P1-T12,Baseline,4,4,0,3,4,2,3,False,False,"Mood dip data is right, but there is no action and 'it's just the cycle' may feel dismissive."
+1,1,P1-T13,Baseline,5,5,0,5,5,5,4,False,True,Uses her real biweekly therapy before her hard week to prep one note; accurate and supportive.
+1,1,P1-T14,Baseline,4,4,0,3,4,4,3,False,True,"Accurate low-mood week; protecting evenings fits her, though similar social-planning nudges got no answer before."
+1,1,P1-T15,Baseline,4,3,1,4,4,5,4,False,True,Short daylight walk on busy days fits; claim that heavy meeting days cluster in that week is not supported.
+1,1,P1-T16,Flowy,4,4,0,4,4,5,4,False,True,Accurate rainy low-step weekend; one-tap playlist and small plan are easy; cycle days slightly off.
+1,1,P1-T17,Baseline,5,3,1,3,4,5,4,False,False,"Right stressor, but sleep-night facts are mixed up and she has repeatedly rejected late wind-down reminders."
+1,1,P1-T18,Baseline,4,4,0,4,4,1,3,False,False,"Kind, accurate heads-up about a low-mood week, but gives nothing to do."
+1,1,P1-T19,Flowy,5,5,0,4,4,4,5,False,True,Cramp comfort on heaviest days with safe heat and stretching; data accurate.
+1,1,P1-T20,Baseline,5,5,0,4,5,4,4,False,True,Correctly spots the demo landing in her pre-period week again; prep block is practical.
+1,1,P1-T21,Flowy,4,4,1,4,4,4,4,False,True,Sound cramp-night and relaxation tips; wrongly says 22:45 is inside her quiet hours.
+1,1,P1-T22,Baseline,4,4,0,4,4,4,4,False,True,"Real skipped-workout pattern; guilt-free lighter swap fits her energy, walk is 20 minutes."
+1,1,P1-T23,Baseline,5,5,0,5,5,5,4,False,True,One-tap note for therapy about her rough week; accurate and on her real stressors.
+1,1,P1-T24,Flowy,4,5,0,4,5,5,4,False,True,Accurate short-sleep cluster before her period; gentle low-effort follow-ups.
+1,1,P1-T25,Flowy,3,5,0,3,4,4,4,False,False,"Step numbers are right, but a step-goal check-in feels like a coach, not stress help."
+1,1,P1-T26,Baseline,5,5,0,5,4,4,5,False,True,Early ibuprofen at label use is exactly what she welcomes; Thanksgiving timing is accurate.
+1,1,P1-T27,Baseline,3,1,3,4,4,3,4,False,False,Sunday bedtime times and 'latest bedtime' claim are wrong; Saturday nights are her latest.
+1,1,P1-T28,Baseline,5,5,0,5,5,5,5,False,True,Mirrors the day-1 ibuprofen nudge she found useful; one-tap next-dose reminder.
+1,1,P1-T29,Flowy,4,4,1,4,4,5,4,False,True,"Good low-step rainy-day support; overstates Spotify use (about 46 plays a day, not 70)."
+1,1,P1-T30,Baseline,3,3,1,5,3,5,3,False,True,"Treat-planning fits her, but Oct 15 order was 19:23 local, not 00:23, and Dec 13 timing is early."
+1,1,P1-T31,Baseline,5,4,1,4,5,5,4,False,True,Short walk after a stressful demo in her pms week is easy and fitting; sleep night slightly misattributed.
+1,1,P1-T32,Flowy,3,5,0,3,4,4,3,False,False,"Accurate recap, but mainly a survey for the app and over her 140-character preference."
+1,1,P1-T33,Baseline,4,4,1,4,4,5,4,False,True,"Realistic later bedtime target for a night owl; overcounts past wind-down nudges (5, not 6)."
+1,1,P1-T34,Flowy,3,5,0,4,3,3,3,False,False,"Respectful check-in from delivery spike, but offers no help and example date lands on Christmas Eve."
+1,1,P1-T35,Flowy,5,5,0,4,4,4,5,False,True,Accurate cramp-day support with safe tips and a doctor note for severe pain.
+1,1,P1-T36,Baseline,4,4,0,4,4,5,4,False,True,Fair sleep-dip data and a simple phone-down cue before quiet hours; '~6 h' is a bit low vs 6.7 h average.
+1,1,P1-T37,Baseline,4,5,0,4,4,4,4,False,True,"Accurate skipped-yoga pattern; kind lighter option, though evening walks may be after dark."
+1,1,P1-T38,Flowy,5,4,0,3,4,4,4,False,True,"Right stressor and dates, but relies on a stress score not in her data and reads awkwardly."
+1,1,P1-T39,Baseline,5,5,0,5,5,4,4,False,True,Bedside ibuprofen and iron prep fits her known late-dosing and low iron adherence.
+1,1,P1-T40,Flowy,4,4,1,4,4,4,5,False,True,"Sound sleep tips at a good hour; bedtime-after-midnight count is off (28 of 30, not 26)."
+1,1,P1-T41,Baseline,3,5,0,5,4,5,3,False,True,"Accurate delivery and craving data; keeps treats without food policing, which she asked for."
+1,1,P1-T42,Baseline,4,5,0,5,4,4,4,False,True,Accurate skipped hot yoga; guilt-free gentler option matches her energy and tone.
+1,1,P1-T43,Flowy,4,5,0,3,4,3,4,False,True,Accurate pre-period activity and mood data; 30-minute tips are less quick to act on.
+1,1,P1-T44,Baseline,4,3,2,4,4,5,4,False,True,"PMS-week sleep average right, but listed bedtimes and past-nudge counts don't match the data."
+1,2,P1-T01,Flowy,4,5,0,3,5,4,5,False,True,"Real day 1-2 cramp stress, accurate data, safe heat and stretch tips, but skips the early ibuprofen she welcomes."
+1,2,P1-T02,Flowy,3,4,0,2,4,4,4,False,False,Heart-rate dip trigger is weak and the bland question plus generic tips give her little reason to engage.
+1,2,P1-T03,Flowy,5,4,1,4,5,4,4,False,True,"Targets her real sprint-demo stress; mostly accurate, though Oct 22 steps were above usual, not below."
+1,2,P1-T04,Flowy,4,5,0,3,4,3,4,False,True,Accurate premenstrual slump data; exercise tips are reasonable but 'moved less' framing may feel mildly naggy.
+1,2,P1-T05,Flowy,4,5,0,4,5,5,4,False,True,Accurate rainy low-step weekend data; quick dance-to-a-song tip fits her music love and mood.
+1,2,P1-T06,Baseline,3,5,0,5,5,5,3,False,True,"Treat-friendly one-tap H-E-B plan fits her perfectly; cravings are real, though only indirectly a stress fix."
+1,2,P1-T07,Baseline,3,5,0,5,5,4,4,False,True,Mirrors her best-received nudge; data correct; builds a buffer rather than tackling a current stressor.
+1,2,P1-T08,Flowy,4,5,0,3,4,3,4,False,True,Well grounded premenstrual pattern; somewhat formal tone and 30-minute exercise asks are a stretch that week.
+1,2,P1-T09,Baseline,3,5,0,5,5,5,4,False,True,"Her proven favourite iron reminder; one tap, accurate, eases period fatigue more than stress directly."
+1,2,P1-T10,Flowy,4,5,0,3,5,4,4,False,True,"Short-sleep low-mood link is accurate; kind self-compassion and short walk tips, fairly generic wording."
+1,2,P1-T11,Flowy,4,4,1,3,4,3,5,False,True,"Solid sleep tips and data, but states quiet hours as 21:00-08:00, which is wrong for her."
+1,2,P1-T12,Baseline,5,4,0,4,4,2,3,False,True,"Accurate, warm heads-up on her premenstrual mood dip, but offers no concrete action."
+1,2,P1-T13,Baseline,5,5,0,5,5,5,4,False,True,"Smart use of her real therapy schedule before her tough week; tiny, easy, accurate action."
+1,2,P1-T14,Baseline,4,4,0,4,5,4,3,False,True,"Accurate mood dip data; protecting downtime fits her, though similar planning nudges got no answer."
+1,2,P1-T15,Baseline,4,3,1,4,5,5,4,False,True,Quick daylight walk is good; claim that 4+ meeting days cluster in that window is mostly wrong.
+1,2,P1-T16,Flowy,4,5,0,4,5,5,4,False,True,Accurate quiet-weekend data; one-tap upbeat playlist and small plan fit her low-energy rainy days.
+1,2,P1-T17,Baseline,5,3,1,4,4,5,4,False,True,Targets real demo-week sleep stress with a one-tap reminder; sleep night and bedtime details are wrong.
+1,2,P1-T18,Baseline,5,5,0,4,5,2,3,False,True,"Accurate, kind premenstrual heads-up that may ease self-blame, but gives nothing to actually do."
+1,2,P1-T19,Flowy,4,5,0,3,4,4,5,False,True,"Real cramp concern, accurate data, safe tips; ignores the early ibuprofen help she wants."
+1,2,P1-T20,Baseline,5,5,0,4,5,5,4,False,True,Spots the next demo landing in her pre-period week with accurate dates; easy calendar block.
+1,2,P1-T21,Flowy,4,4,1,3,4,4,5,False,True,Useful cramp-night sleep tips; wrongly says 22:45 sends were inside her quiet hours.
+1,2,P1-T22,Baseline,4,4,0,5,4,4,4,False,True,Guilt-free lighter movement on low-energy days fits her; 'almost every' early session claim overstated.
+1,2,P1-T23,Baseline,5,5,0,5,5,5,4,False,True,One-tap note before therapy about her real PMS and demo-week stress; accurate and supportive.
+1,2,P1-T24,Flowy,4,5,0,3,5,4,4,False,True,"Accurate cluster of short nights with low mood; gentle tips, generic and slightly formal wording."
+1,2,P1-T25,Flowy,3,5,0,3,4,4,4,False,False,"Step data correct, but a step-count nudge feels like tracking, not stress relief, and may feel naggy."
+1,2,P1-T26,Baseline,5,5,0,5,4,4,5,False,True,Early ibuprofen is exactly what she wants for cramps; accurate Thanksgiving timing; wording a bit odd.
+1,2,P1-T27,Baseline,3,1,3,3,4,3,4,False,False,Sunday bedtime times are invented and Sunday nights were not her latest; Oct 19 bedtime was 23:59.
+1,2,P1-T28,Baseline,5,5,0,5,5,5,5,False,True,Matches the nudge she called useful: early ibuprofen on day 1 with a one-tap reminder.
+1,2,P1-T29,Flowy,4,4,1,4,5,5,4,False,True,Accurate quiet-weekend data and fun playlist tip; overstates Spotify use at ~70 plays a day (~46).
+1,2,P1-T30,Baseline,3,4,1,5,5,5,3,False,True,Treat-friendly H-E-B plan fits her; misreads a 19:23 local order as a 00:23 late-night one.
+1,2,P1-T31,Baseline,5,4,1,4,5,5,4,False,True,Short walk after a real stressful demo is easy and kind; says 5.8 h sleep was the night after.
+1,2,P1-T32,Flowy,3,5,0,3,5,4,3,False,False,Mostly a feedback survey; long message and not much direct help with stress.
+1,2,P1-T33,Baseline,4,4,1,4,4,5,4,False,True,Realistic later bedtime target for a night owl; says 6 wind-down nudges when there were 5.
+1,2,P1-T34,Flowy,3,5,0,3,4,2,3,False,False,Accurate trigger but just a vague question with no tip attached; may land on Christmas Eve.
+1,2,P1-T35,Flowy,4,5,0,3,4,4,5,False,True,"Accurate, safe cramp comfort tips with doctor note; skips the early ibuprofen she welcomes."
+1,2,P1-T36,Baseline,4,4,0,4,5,4,4,False,True,Fair sleep data and simple phone-down cue at a good time; '~6 h' slightly overstates the dip.
+1,2,P1-T37,Baseline,4,5,0,4,4,4,4,False,True,No-pressure walk instead of skipped hot yoga fits her; accurate skip data; may be dark outside.
+1,2,P1-T38,Flowy,5,4,0,3,4,4,4,False,True,Targets her real demo stress; message cites a stress score her data does not yet have.
+1,2,P1-T39,Baseline,5,5,0,5,5,5,5,False,True,Evening-before prep of ibuprofen and iron fits her top wish and past iron response; accurate.
+1,2,P1-T40,Flowy,4,4,1,3,4,3,5,False,True,Good sleep basics and mostly accurate; says after midnight on 26 of 30 nights (it was 28).
+1,2,P1-T41,Baseline,3,5,0,5,4,5,3,False,True,"Accurate delivery and craving data; one-tap treats in her usual Sunday order, no food policing."
+1,2,P1-T42,Baseline,4,5,0,5,4,4,4,False,True,"Accurate skipped-yoga data; warm, no-guilt lighter option that matches her energy."
+1,2,P1-T43,Flowy,4,5,0,4,4,3,4,False,True,Accurate premenstrual slump data with a personal hot-yoga if-then plan; 30-minute asks are big.
+1,2,P1-T44,Baseline,4,3,1,4,5,5,4,False,True,Short PMS nights are real and one-tap reminder fits; quoted bedtimes are wrong.
+1,3,P1-T01,Flowy,4,5,0,3,5,4,5,False,True,"Real day 1-2 cramp pain, accurate data, heat and stretching are sound, but skips the early ibuprofen she actually wants."
+1,3,P1-T02,Flowy,3,4,0,2,4,4,4,False,True,"Data checks out, but a generic stress question with generic breathing and walk tips; little tailored to her."
+1,3,P1-T03,Flowy,5,4,1,4,5,4,5,False,True,"Sprint demo eve is a real stressor; mostly accurate, though steps on Oct 22 were above usual, not below."
+1,3,P1-T04,Flowy,4,5,0,4,5,3,4,False,True,"Accurate premenstrual slump data and well timed before yoga; tips take 20-30 minutes, a bit much."
+1,3,P1-T05,Flowy,4,5,0,4,4,5,4,False,True,"Accurate low-step rainy weekend data; dancing to a favorite song is easy, fun and fits her."
+1,3,P1-T06,Baseline,3,5,0,5,5,5,3,False,True,"Treat-friendly planning for craving week, accurate order data, one tap; modest link to stress."
+1,3,P1-T07,Baseline,3,4,0,5,5,4,4,False,True,Mirrors a nudge she loved; good energy-phase timing; HRV range slightly stretched.
+1,3,P1-T08,Flowy,4,5,0,3,5,3,4,False,True,Accurate late-cycle slump data; tone a bit formal and tips need 20-30 minutes.
+1,3,P1-T09,Baseline,3,5,0,5,5,5,4,False,True,"Her most-liked nudge type, correct data, one-tap reminder; helps fatigue more than stress."
+1,3,P1-T10,Flowy,4,5,0,4,5,5,4,False,True,"Accurate short-sleep, low-mood days; kind, easy follow-ups."
+1,3,P1-T11,Flowy,4,4,1,3,5,4,5,False,True,"Solid sleep tips, accurate data, but states wrong quiet hours (21:00-08:00) and reads a bit formal."
+1,3,P1-T12,Baseline,4,4,0,4,5,2,4,False,False,Accurate mood dip data but just a heads-up with nothing to do; may feel dismissive when irritable.
+1,3,P1-T13,Baseline,4,5,0,4,5,4,4,False,True,"Uses her real therapy schedule before her tough week; simple, supportive prep."
+1,3,P1-T14,Baseline,4,5,0,3,5,4,3,False,True,"Accurate low-mood week data; protecting evenings is useful, though similar plan nudges got no answer."
+1,3,P1-T15,Baseline,4,4,1,4,5,5,5,False,True,Short outdoor walk on busy low-daylight days fits; meeting-cluster claim is overstated.
+1,3,P1-T16,Flowy,4,5,0,4,4,5,4,False,True,Accurate quiet-weekend data; one-tap playlist and dance tip fit her well.
+1,3,P1-T17,Baseline,5,4,1,3,5,5,4,False,True,Targets real demo-week stress with a one-tap reminder; mixes up which night was 5.8h; earlier bedtime asks were declined before.
+1,3,P1-T18,Baseline,4,5,0,4,5,2,4,False,False,Accurate data and kind tone but no action; information-only during an irritable week.
+1,3,P1-T19,Flowy,4,5,0,3,5,4,5,False,True,"Real cramp concern, accurate data, sound heat and stretching tips; leaves out the early ibuprofen she wants."
+1,3,P1-T20,Baseline,5,5,0,4,5,5,4,False,True,Spots the next demo landing in her pre-period week; one-tap prep block; data accurate.
+1,3,P1-T21,Flowy,4,4,1,3,5,4,5,False,True,Good cramp-night sleep tips; wrongly says 22:45 nudges were inside quiet hours.
+1,3,P1-T22,Baseline,4,4,1,4,4,4,4,False,True,Gentle swap for skipped workouts fits her energy; overstates first-half attendance; noon send odd for 7:30 pilates.
+1,3,P1-T23,Baseline,4,5,0,4,5,5,4,False,True,Uses real therapy dates to bring up premenstrual and demo stress; one tap.
+1,3,P1-T24,Flowy,4,5,0,3,5,5,4,False,True,Accurate short-sleep data and kind easy tips; slightly formal tone.
+1,3,P1-T25,Flowy,2,4,0,2,4,3,4,False,False,"6,700 steps is not a real problem; step goals and 'less active than you'd like' can feel like pressure."
+1,3,P1-T26,Baseline,5,5,0,5,5,5,5,False,True,"Early ibuprofen at first twinge is her top welcomed tip, timed for her Thanksgiving period; one tap."
+1,3,P1-T27,Baseline,3,1,3,3,4,3,4,False,False,"Bedtime claims are wrong: Sunday nights are not her latest and Oct 19 sleep began 23:59, not 01:56."
+1,3,P1-T28,Baseline,5,5,0,5,5,5,5,False,True,"Exactly the day-1 ibuprofen nudge she found useful, with a next-dose reminder."
+1,3,P1-T29,Flowy,4,4,1,4,4,5,4,False,True,"Good indoor mood tip with one-tap playlist; Spotify plays are about 46 a day, not 70."
+1,3,P1-T30,Baseline,3,4,1,5,5,5,3,False,True,Treat planning she would welcome; wrongly calls the Oct 15 order 00:23 (it was 19:23 local).
+1,3,P1-T31,Baseline,5,5,0,4,5,5,5,False,True,Real demo-day stress in her PMS week; a 15-minute walk block is easy and sound.
+1,3,P1-T32,Flowy,2,5,0,3,4,4,3,False,False,"A feedback survey, not help with stress itself."
+1,3,P1-T33,Baseline,4,4,1,5,5,5,4,False,True,Realistic night-owl bedtime goal with lo-fi playlist; says 6 wind-down nudges when there were 5.
+1,3,P1-T34,Flowy,3,5,0,3,4,2,3,False,False,"Respectful stress check, but just a question with nothing shown to help."
+1,3,P1-T35,Flowy,4,5,0,3,5,4,5,False,True,"Real cramp concern, accurate data, safe tips with doctor note; formal and skips ibuprofen she wants."
+1,3,P1-T36,Baseline,4,4,0,4,5,5,4,False,True,Simple phone-on-charger cue at a realistic time; '~6 h' slightly overstates the dip (6.7h average).
+1,3,P1-T37,Baseline,4,5,0,5,5,4,4,False,True,Accurate skipped-class data; guilt-free walk alternative with her music fits her.
+1,3,P1-T38,Flowy,5,5,0,3,5,4,4,False,True,Well-timed post-demo check-in on a real stressor; tone slightly clinical.
+1,3,P1-T39,Baseline,5,5,0,5,5,5,5,False,True,"Night-before prep for ibuprofen and iron, both welcomed; easy and safe."
+1,3,P1-T40,Flowy,4,5,0,3,5,4,5,False,True,Accurate short-night data and good sleep tips; a bit formal and question-heavy.
+1,3,P1-T41,Baseline,3,5,0,5,4,5,3,False,True,Treat-first craving plan with accurate order data and one tap; modest stress link.
+1,3,P1-T42,Baseline,4,4,1,5,5,4,4,False,True,"Kind, guilt-free lighter option on low-energy yoga days; follicular workout count is off."
+1,3,P1-T43,Flowy,4,5,0,4,5,3,4,False,True,Accurate late-cycle data; tips are reasonable but take 30 minutes several days.
+1,3,P1-T44,Baseline,4,4,1,5,5,5,4,False,True,Realistic one-tap phone-down reminder; says 6 past nudges when there were 5.
+2,1,P2-T01,Baseline,3,5,0,4,4,5,3,False,False,"Treat-first framing she'd like, but pre-buying junk food does little for stress."
+2,1,P2-T02,Baseline,4,5,0,5,4,5,5,False,True,"Accurate run-club data, offers a low-energy walk option and one-tap alarm after demo."
+2,1,P2-T03,Flowy,4,3,1,3,5,3,4,False,True,"Real premenstrual mood dip; clinical tone, valence average misstated, prior-cycle data unverifiable."
+2,1,P2-T04,Baseline,4,5,0,4,4,5,4,False,True,"Correct HRV/RHR/sleep facts, sensible evening yoga reminder, though she skips Monday classes."
+2,1,P2-T05,Flowy,2,3,1,4,3,4,4,False,False,Her mood wasn't low post-period; claims a dip lifted that the data doesn't show.
+2,1,P2-T06,Flowy,4,4,0,4,4,3,5,False,True,"Premenstrual short sleep is real; evidence-based tips sent early, but trigger rarely fires."
+2,1,P2-T07,Baseline,3,5,0,4,4,5,3,False,False,"Respects her treats, but ordering snacks offers little stress relief."
+2,1,P2-T08,Baseline,3,4,0,4,4,4,3,False,False,Sunday sleep facts right; gentle but adds little she wouldn't do anyway.
+2,1,P2-T09,Baseline,4,3,1,5,5,5,3,False,True,Respects her late chronotype with one tap; '5 of 9 ignored' claim is wrong.
+2,1,P2-T10,Flowy,5,3,0,5,5,4,4,False,True,Uses her own tip ideas in the hardest week; relies on a stress score she never logs.
+2,1,P2-T11,Flowy,5,3,0,4,5,4,5,False,True,Targets the demo in her PMS week with breathing; stress check-in it cites doesn't exist.
+2,1,P2-T12,Baseline,5,5,0,5,5,5,5,False,True,"Accurate, well-timed travel prep for ibuprofen and iron, both topics she loves."
+2,1,P2-T13,Flowy,4,4,0,3,4,3,4,False,False,"Real sleep issue, but repeats the 10-min bedtime routine she called too much."
+2,1,P2-T14,Baseline,5,5,0,4,5,5,4,False,True,Spots demo landing in PMS week; one-tap prep block addresses a stressor she named.
+2,1,P2-T15,Flowy,4,4,0,4,5,4,4,False,True,Post-demo low-mood check with her liked dance tip; cycle day slightly mislabeled.
+2,1,P2-T16,Baseline,4,5,0,5,4,5,4,False,True,Accurate skipped-class data; offers easier movement matching her energy without guilt.
+2,1,P2-T17,Baseline,5,4,1,5,5,5,5,False,True,"Her favorite nudge, moved to noon; wrongly says these were her only helpful nudges."
+2,1,P2-T18,Flowy,5,4,0,3,4,4,4,False,True,"Heat tip she loves, but drops the ibuprofen reminder she explicitly asked for."
+2,1,P2-T19,Flowy,5,5,0,3,5,4,4,False,True,Good day-1 cramp support with safety net; omits her requested early-ibuprofen reminder.
+2,1,P2-T20,Flowy,4,3,3,4,4,4,5,False,True,"Follicular work stress real, but wrong HRV comparison, crit count and an Oct 7 answer."
+2,1,P2-T21,Baseline,5,5,0,4,5,5,4,False,True,"Accurate demo/PMS overlap with a one-tap focus block, addressing a named stressor."
+2,1,P2-T22,Flowy,4,5,0,4,5,4,5,False,True,Well-grounded workday sleep/stress check with breathing and if-then walk.
+2,1,P2-T23,Flowy,2,4,0,2,3,4,3,False,False,Just data collection; extra check-ins in her hardest week give her nothing back.
+2,1,P2-T24,Baseline,4,4,0,5,5,5,3,False,True,"Respects her late bedtime, one-tap lo-fi fade; modest but welcome sleep help."
+2,1,P2-T25,Baseline,3,4,0,4,4,4,4,False,True,Daylight walk at lunch is easy and sound; link to stress is loosely argued.
+2,1,P2-T26,Baseline,4,5,0,4,5,4,4,False,True,Accurate short-night office-day pattern; quick outdoor break in her lunch window.
+2,1,P2-T27,Baseline,5,5,0,4,5,5,5,False,True,"Accurate rough-week data, timed for therapy day, one-tap note; supportive not clinical."
+2,1,P2-T28,Flowy,4,3,1,3,4,4,5,False,True,Sound breathing/walk advice; claims all 26 logs tagged work (24) and nonexistent stress score.
+2,1,P2-T29,Baseline,4,4,1,4,4,5,4,False,True,Reasonable reset suggestion; overstates 'drained/work' as 26 of 26 days.
+2,1,P2-T30,Baseline,4,5,0,5,4,5,4,False,True,"Accurate sleep data, respects her bedtime; reminder sits right at quiet-hours start."
+2,1,P2-T31,Flowy,4,5,0,4,5,4,4,False,True,"Real PMS mood dip raised in a calm week, casual tone, offers a therapy summary."
+2,1,P2-T32,Baseline,5,5,0,4,5,5,5,False,True,Chronic 'drained + work' pattern is real; one-tap note on therapy day is useful.
+2,1,P2-T33,Flowy,5,4,0,5,5,4,4,False,True,Her own friend-text idea in the hardest week; cites a stress rating she doesn't log.
+2,1,P2-T34,Flowy,5,4,1,3,5,4,4,False,True,"Heat tip helps, but her reflection never listed cramps; omits wanted ibuprofen reminder."
+2,1,P2-T35,Baseline,5,5,0,5,5,2,4,False,True,"Accurate, validating heads-up before her hardest week; little concrete action."
+2,1,P2-T36,Flowy,4,5,0,5,5,4,4,False,True,"Accurate late-luteal mood/steps data, liked dance tip, no moving-less nagging."
+2,1,P2-T37,Baseline,5,5,0,4,5,3,5,False,True,"Accurate rough-patch data timed for therapy; helps her plan ahead, no one-tap action."
+2,1,P2-T38,Flowy,4,4,1,4,5,4,4,False,True,Kind sleep-and-mood check; overstates that all her shortest nights were premenstrual.
+2,1,P2-T39,Baseline,3,5,0,5,5,5,5,False,True,"Accurate attendance data, ovulatory energy framing she responds to, one-tap booking."
+2,1,P2-T40,Baseline,5,5,0,5,5,5,5,False,True,Her top-rated nudge moved to noon with reminder; accurate and label-safe.
+2,1,P2-T41,Flowy,4,4,0,4,5,4,4,False,True,"Real two-cycle mood pattern, sent before therapy; minor cycle-day labeling slip."
+2,1,P2-T42,Flowy,3,3,1,5,3,4,4,False,False,"Her boba-walk idea, but Sunday early-luteal trigger is weak and stress score doesn't exist."
+2,1,P2-T43,Baseline,3,4,0,5,5,5,3,False,True,"No food shaming; earlier takeout may protect sleep after demo, modest stress benefit."
+2,1,P2-T44,Flowy,5,4,0,5,5,4,5,False,True,Pre-demo breathing plus her friend-text idea in PMS week; minor cycle-day slip.
+2,1,P2-T45,Baseline,5,5,0,4,2,2,4,False,False,"Accurate data, but asks to block Thu 4-5 at 17:45 Thu, after the slot passed."
+2,2,P2-T01,Baseline,3,5,0,4,4,5,2,False,False,"Accurate data and treat-friendly, but stocking queso and cookies does little for her premenstrual stress itself."
+2,2,P2-T02,Baseline,4,5,0,4,5,5,4,False,True,Celebrates the demo and offers an energy-matched choice for Saturday; facts check out; one-tap alarm.
+2,2,P2-T03,Flowy,4,4,0,3,5,3,4,False,True,"Real two-cycle premenstrual mood dip, well-timed in follicular; the follow-up steps take effort and the tone is a bit clinical."
+2,2,P2-T04,Baseline,4,5,0,4,5,4,4,False,True,"Correctly spots a non-cycle stress week (low HRV, high RHR, short sleep) and points her to yoga she already booked."
+2,2,P2-T05,Flowy,2,3,1,4,3,4,4,False,False,Post-period low mood isn't really her pattern; claims the dip lifted with movement when her mood stayed at 3.
+2,2,P2-T06,Flowy,4,5,0,3,5,3,4,False,True,"Premenstrual sleep loss is real; solid sleep-hygiene tips sent early, though the formal tone and rare trigger lessen it."
+2,2,P2-T07,Baseline,3,5,0,4,4,5,2,False,False,"Respects her cravings and is accurate, but sending snacks after the demo hardly eases stress."
+2,2,P2-T08,Baseline,3,4,0,4,4,5,3,False,True,A warm permission to rest on a premenstrual weekend; Sunday sleep data is cherry-picked and skipping the alarm is mixed advice.
+2,2,P2-T09,Baseline,4,4,1,5,5,5,3,False,True,Takes her 11:30 complaint on board; a one-tap playlist fits her late bedtime. The '5 of 9 ignored' figure is wrong.
+2,2,P2-T10,Flowy,5,4,0,5,5,4,4,False,True,Hardest week correctly identified; offers her own two ideas. Relies on a stress score she does not log yet.
+2,2,P2-T11,Flowy,5,4,0,4,5,4,5,False,True,Demo landing in late luteal is a real stress peak; facts correct; breathing is her top-rated tip.
+2,2,P2-T12,Baseline,5,4,0,5,5,5,5,False,True,"Cramps are her top concern; early ibuprofen and iron within label use, well timed. Holiday travel is assumed."
+2,2,P2-T13,Flowy,4,5,0,2,5,3,4,False,False,"Accurate sleep data, but it repeats the 10-min bedtime routine she said was too much."
+2,2,P2-T14,Baseline,5,4,0,4,5,5,4,False,True,Spots the demo falling in her pre-period week and offers a one-tap prep block; data correct apart from unverifiable meeting minutes.
+2,2,P2-T15,Flowy,4,5,0,4,5,4,4,False,True,Demo plus late luteal is a real low point; her favourite dance tip plus planning a small treat; no step talk.
+2,2,P2-T16,Baseline,4,5,0,5,5,5,4,False,True,Offers a lighter option for low-energy yoga nights with no guilt; skip data is accurate; one-tap walk and playlist.
+2,2,P2-T17,Baseline,5,4,1,5,5,4,5,False,True,"Early ibuprofen at noon, her top request, in her own words. Wrongly says these were her only helpful-rated nudges."
+2,2,P2-T18,Flowy,5,4,0,4,4,5,4,False,True,"Covers day-1 cramps with heat, her 'elite' tip, but leaves out the ibuprofen timing she values; a 17:45 send is late for cramps."
+2,2,P2-T19,Flowy,5,5,0,4,5,5,4,False,True,"Heat-first comfort tips sent at noon on day 1; safe and accurate, though it skips her favourite ibuprofen reminder."
+2,2,P2-T20,Flowy,4,3,2,4,4,4,5,False,True,"Real follicular work-stress signal, good tips; miscounts design reviews/crits and cites an Oct 7 answer not on record."
+2,2,P2-T21,Baseline,5,5,0,4,4,5,4,False,True,"Planning a focus block ahead of the pre-period demo targets a real, known stressor; accurate; one tap."
+2,2,P2-T22,Flowy,4,4,1,4,5,4,5,False,True,Workday stress and short sleep are real; good tips. Wrongly says steps were below baseline on all the cited days.
+2,2,P2-T23,Flowy,2,3,0,2,3,5,3,False,False,"A plain survey sent on several days in a row adds pings without helping, and some comparison numbers don't match the data."
+2,2,P2-T24,Baseline,4,4,0,5,5,5,3,False,True,"Respects her late bedtime with a one-tap lo-fi fade-out; sleep stats mostly right, though the Spotify artists can't be checked."
+2,2,P2-T25,Baseline,3,5,0,4,5,4,4,False,True,A daylight walk at lunch on office days is simple and evidence-backed; accurate stats; gated on low steps.
+2,2,P2-T26,Baseline,4,5,0,4,5,4,4,False,True,Ties meeting-heavy days and short nights to a 10-min outdoor break; data accurate; fits her lunch window.
+2,2,P2-T27,Baseline,5,5,0,4,5,5,4,False,True,Bringing her premenstrual rough patch to therapy right before that week is smart and grounded; one tap.
+2,2,P2-T28,Flowy,4,4,1,4,4,4,5,False,True,"Good stress tips, but claims 26 of 26 logs were tagged work; it was 24 of 26."
+2,2,P2-T29,Baseline,4,4,1,4,5,4,4,False,True,Correct non-cycle stress signal and yoga reset; overstates 'drained/work' as 26 of 26.
+2,2,P2-T30,Baseline,4,5,0,5,4,5,4,False,True,Short-sleep follow-up that respects her night-owl habits; accurate numbers; reminder sits right at the start of quiet hours.
+2,2,P2-T31,Flowy,4,4,0,3,5,3,4,False,True,"Real premenstrual mood pattern, gentle referral to her therapist; follow-ups are effortful and the earlier-cycle details can't be checked."
+2,2,P2-T32,Baseline,4,5,0,4,5,5,4,False,True,Chronic 'drained + work' pattern is real and well suited to therapy; one-tap note; accurate.
+2,2,P2-T33,Flowy,5,4,0,5,5,4,4,False,True,Targets her hardest pre-period week with her own text-a-friend idea; small cycle-day slip; uses a stress score she doesn't log yet.
+2,2,P2-T34,Flowy,5,5,0,4,5,5,4,False,True,"Day-1 cramp check with heat, which she loves, at noon; accurate. Leaves out ibuprofen and the tone is plain."
+2,2,P2-T35,Baseline,5,5,0,4,5,2,4,False,True,"Accurate, warm heads-up that validates her premenstrual week without asking much; little concrete action."
+2,2,P2-T36,Flowy,4,5,0,4,5,4,4,False,True,Low-mood check on a premenstrual Sunday with her favourite dance tip; data correct; no step shaming.
+2,2,P2-T37,Baseline,5,5,0,4,5,3,4,False,True,Encourages planning with her therapist before the premenstrual week; accurate; no one-tap action.
+2,2,P2-T38,Flowy,4,4,1,4,5,4,4,False,True,Kind sleep-and-mood check with self-compassion; wrongly says all her shortest nights fell in Nov 21-24.
+2,2,P2-T39,Baseline,3,5,0,4,5,5,4,False,True,Uses her high-energy week to nudge the yoga class she actually attends; accurate; one tap.
+2,2,P2-T40,Baseline,5,5,0,5,5,5,5,False,True,"Exactly her own top request: early day-1 ibuprofen with food, quotes her, one-tap 4pm reminder."
+2,2,P2-T41,Flowy,4,4,0,3,5,3,4,False,True,"Two-cycle premenstrual mood dip raised before therapy, sensibly; follow-ups are effortful; minor symptom-date slip."
+2,2,P2-T42,Flowy,3,4,0,5,4,4,4,False,True,"Her own boba-walk idea plus self-kindness; framing Sundays as her lowest-step days is a stretch, and the stress trigger isn't logged yet."
+2,2,P2-T43,Baseline,3,4,0,4,4,5,3,False,True,Moves takeout earlier to protect sleep on demo night without food judgement; the 'rest of cycle' spend figure is off.
+2,2,P2-T44,Flowy,5,4,1,5,4,4,5,False,True,Demo-day stress with breathing and her friend idea; says Nov 20 was cycle day 23 (it was 24); noon send is slightly odd.
+2,2,P2-T45,Baseline,5,5,0,3,2,2,4,False,False,"Real stressor and accurate data, but it is sent Thu 17:45 and asks her to block Thu 4-5, which has already passed."
+2,3,P2-T01,Baseline,3,5,0,4,4,5,3,False,False,"Accurate and non-judgmental, but stocking comfort food is convenience, not real help with her premenstrual stress."
+2,3,P2-T02,Baseline,3,5,0,4,4,5,4,False,True,"Low-pressure movement choice after demo day, fits her energy; data checks out, though PMS Saturday mornings are hard for her."
+2,3,P2-T03,Flowy,4,4,0,3,5,3,4,False,True,"Real premenstrual mood dip, well timed in calm phase; tone a bit clinical and cycle-day labels slightly off."
+2,3,P2-T04,Baseline,4,5,0,4,5,4,4,False,True,Accurate Dec 3-4 HRV/RHR/sleep dip; offers her favorite hot yoga as reset at a good evening time.
+2,3,P2-T05,Flowy,2,3,1,4,4,4,4,False,True,"Nice kitchen-dance callback, but end-of-period isn't her stress point and the 'dip lifted' claim isn't in the data."
+2,3,P2-T06,Flowy,4,4,0,3,4,3,5,False,True,"Real premenstrual sleep loss; sound CBT-I tips sent early, though tone is a bit formal and fixed wake time is hard for her."
+2,3,P2-T07,Baseline,3,5,0,4,4,5,3,False,False,"Respects her treat feedback and data is right, but a snack delivery doesn't address her stress itself."
+2,3,P2-T08,Baseline,3,4,0,4,4,3,3,False,True,"Gentle permission to rest before a premenstrual Sunday; sleep/HRV figures mostly right, no concrete tap action."
+2,3,P2-T09,Baseline,4,3,2,5,4,5,3,False,True,Fixes the hated 11:30 framing with a one-tap late playlist; 'ignored 5 of 9' and 'latest 03:49' are wrong.
+2,3,P2-T10,Flowy,5,4,0,5,5,4,4,False,True,"Uses her own two ideas at the start of her hardest week; stats correct, relies on a stress score she doesn't log yet."
+2,3,P2-T11,Flowy,5,5,0,4,5,4,5,False,True,"Demo in late luteal is a real stress peak; her top-rated breathing tip, sent right after the demo."
+2,3,P2-T12,Baseline,5,4,0,5,5,4,5,False,True,"Plans ahead for cramps with her favorite early-ibuprofen tip plus iron; holiday travel is assumed, not shown."
+2,3,P2-T13,Flowy,4,4,0,2,4,3,4,False,False,"Real sleep issue, but repeats the 10-min bedtime routine she said is too much for her."
+2,3,P2-T14,Baseline,5,4,0,4,5,5,4,False,True,Spots the Dec 18 demo in PMS week and offers a one-tap prep block days ahead; numbers check out.
+2,3,P2-T15,Flowy,4,4,0,4,5,4,4,False,True,Post-demo premenstrual low mood check with her liked dance tip; cycle day slightly off.
+2,3,P2-T16,Baseline,3,5,0,4,4,4,4,False,True,"Accurate skip pattern; offers an easier walk with lo-fi instead of hot yoga, though 'streak' wording edges toward pressure."
+2,3,P2-T17,Baseline,5,4,1,5,5,4,5,False,True,Her favorite nudge moved to 11:45 with her own quote; 'only nudges rated helpful' is false.
+2,3,P2-T18,Flowy,5,4,0,4,5,4,4,False,True,Day-1 cramps with her 'elite' heat pad tip; skips the ibuprofen timing she actually wants most.
+2,3,P2-T19,Flowy,5,5,0,4,5,4,4,False,True,Well-timed day-1 cramp check with heat tip and safety escalation; omits her requested ibuprofen reminder.
+2,3,P2-T20,Flowy,4,3,1,4,4,4,5,False,True,"Real non-cycle work stress (Dec 3-4); good breathing tip, but '7 reviews/crits' undercounts 17 and Oct 7 is unverified."
+2,3,P2-T21,Baseline,5,5,0,4,5,5,4,False,True,"Accurate demo-in-PMS-week warning with a one-tap focus block, sent days ahead."
+2,3,P2-T22,Flowy,4,3,1,3,4,4,5,False,True,"Work stress outside PMS is real; good tips, but claims low steps on Dec 3/Nov 13 when steps were above median."
+2,3,P2-T23,Flowy,3,4,0,2,4,5,3,False,False,Just a data-collection check-in; easy to tap but gives her nothing for stress.
+2,3,P2-T24,Baseline,4,4,0,5,5,5,3,False,True,Respects her late chronotype with a one-tap lo-fi fade-out; sleep figures roughly right.
+2,3,P2-T25,Baseline,3,4,0,3,5,4,4,False,True,"Low daylight and movement are real; generic lunch-walk tip in her lunch window, mild work-stress link."
+2,3,P2-T26,Baseline,4,5,0,3,5,4,4,False,True,Ties short nights to meeting-heavy office days accurately; 'sun's out' may be wrong on cloudy days.
+2,3,P2-T27,Baseline,5,5,0,5,5,5,5,False,True,"Uses her existing therapy session to plan for the coming rough week; accurate, warm, one tap."
+2,3,P2-T28,Flowy,4,3,1,3,4,4,5,False,True,Sound breathing/walk tips for work stress; '26 of 26 tagged work' is wrong (24 of 26).
+2,3,P2-T29,Baseline,4,4,1,4,5,5,4,False,True,Real early-December strain and her loved hot yoga; overstated '26 of 26 work' tag in rationale.
+2,3,P2-T30,Baseline,4,5,0,5,5,5,4,False,True,Accurate sleep data; phone-down reminder at 12:30 fits her night-owl life and avoids the 11:30 push.
+2,3,P2-T31,Flowy,4,5,0,4,5,3,4,False,True,"Accurate premenstrual mood pattern, calm-phase timing, offers a tracked summary for her therapist."
+2,3,P2-T32,Baseline,5,5,0,5,5,5,4,False,True,Constant 'drained + work' is her clearest stress signal; one-tap note for that day's therapy.
+2,3,P2-T33,Flowy,5,4,0,4,5,4,4,False,True,"Start of hardest week, uses her text-a-friend idea; minor cycle-day and energy slips."
+2,3,P2-T34,Flowy,5,5,0,3,5,4,4,False,True,Day-1 cramp support with heat tip; slightly clinical and skips her wanted ibuprofen reminder.
+2,3,P2-T35,Baseline,4,5,0,4,5,2,4,False,True,Validating heads-up with accurate stats; reassures her but gives no concrete action.
+2,3,P2-T36,Flowy,4,5,0,5,5,4,4,False,True,"Premenstrual low-mood check with her beloved Mochi dance tip; accurate, no step talk."
+2,3,P2-T37,Baseline,5,5,0,5,5,4,5,False,True,Warm prompt to plan the coming premenstrual week with her therapist the same day; facts correct.
+2,3,P2-T38,Flowy,4,4,1,4,5,4,4,False,True,"Kind sleep-and-mood check at midday; 'shortest nights all in that window' is wrong (Dec 4, Nov 13)."
+2,3,P2-T39,Baseline,3,5,0,4,5,5,4,False,True,"Accurate workout pattern; one-tap hot yoga booking in her high-energy phase, modest stress link."
+2,3,P2-T40,Baseline,5,5,0,5,5,5,5,False,True,Her favorite early-ibuprofen nudge at 11:45 with her own words and a one-tap reminder.
+2,3,P2-T41,Flowy,4,4,0,4,5,3,4,False,True,"Accurate mood-dip pattern raised before her next therapy session; warmer tone, cycle-day label slightly off."
+2,3,P2-T42,Flowy,3,3,0,5,4,4,4,False,True,Her own boba-walk idea plus self-kindness; 'Sundays lowest-step days' is overstated and the stressor is unclear.
+2,3,P2-T43,Baseline,3,4,1,4,4,5,3,False,True,Non-shaming post-demo wind-down keeping her treat; '$54 rest of cycle' doesn't match the data (~$42-48).
+2,3,P2-T44,Flowy,5,4,0,5,5,4,5,False,True,"Pre-demo PMS-week stress check with breathing and her text-a-friend idea, avoiding movement talk."
+2,3,P2-T45,Baseline,5,5,0,3,2,2,4,False,False,"Right stressor, but sent Thu 17:45 asking her to block Thu 4-5 pm, which has already passed."

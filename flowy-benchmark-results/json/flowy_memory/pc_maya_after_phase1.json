@@ -1,0 +1,938 @@
+{
+  "schema_version": "0.1",
+  "user_id": "cyt-p01-maya",
+  "created": "2026-10-06",
+  "grounded_in": {
+    "guardrail_doc_version": "0.1-draft",
+    "lit_db_version": "2.5-draft",
+    "tips_version": "1.9-draft"
+  },
+  "profile": {
+    "age_range": "18-24",
+    "cycle_regularity": "regular",
+    "typical_cycle_length_days": 29,
+    "typical_period_length_days": 5,
+    "contraception_or_hormonal_treatment": "copper IUD (non-hormonal)",
+    "known_conditions": [
+      "mild anxiety (self-reported, in therapy)",
+      "iron deficiency history"
+    ],
+    "life_context": [
+      "junior UX designer, hybrid (office Tue/Thu)",
+      "sprint demos every second Friday"
+    ],
+    "language": "en",
+    "timezone": "America/Chicago",
+    "flags": [],
+    "allergies": [],
+    "avoided_foods": [],
+    "diet": "omnivore",
+    "source": "user",
+    "last_confirmed": "2026-10-06"
+  },
+  "preferences": {
+    "nudges_per_day_max": 1,
+    "nudges_per_week_max": 3,
+    "quiet_hours": {
+      "start": "00:30",
+      "end": "09:30"
+    },
+    "preferred_nudge_times": [
+      "12:00",
+      "17:45"
+    ],
+    "tip_style": "quick_actions",
+    "tip_categories_wanted": [
+      "cramp relief",
+      "sleep wind-down",
+      "movement that fits her energy",
+      "social planning"
+    ],
+    "tip_categories_avoid": [
+      "weight",
+      "calorie counts",
+      "diet culture"
+    ],
+    "tip_count_per_suggestion": 2,
+    "data_sources_allowed": [],
+    "reflection_reminder": {
+      "enabled": true,
+      "days_after_period_start": 0
+    },
+    "paused_until": null,
+    "counters": {
+      "nudge_fatigue": 0,
+      "ignored_in_a_row": 2
+    },
+    "source": "user",
+    "last_confirmed": "2026-10-06"
+  },
+  "cycle_state": {
+    "date": "2026-11-04",
+    "last_period_start": "2026-10-28",
+    "current_cycle_day": 7,
+    "current_phase": "unknown",
+    "phase_confidence": "low",
+    "phase_source": null,
+    "next_period_predicted": "2026-11-25",
+    "cycle_number": 3,
+    "today_signals": [],
+    "cycle_history": [
+      {
+        "cycle_number": 1,
+        "start": "2026-09-01",
+        "length_days": 28
+      },
+      {
+        "cycle_number": 2,
+        "start": "2026-09-29",
+        "length_days": 29
+      },
+      {
+        "cycle_number": 3,
+        "start": "2026-10-28",
+        "length_days": null
+      }
+    ],
+    "checkin_scores": [
+      {
+        "date": "2026-10-06",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-08",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-09",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-10",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-11",
+        "mood": 5,
+        "stress": null
+      },
+      {
+        "date": "2026-10-12",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-13",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-14",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-15",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-18",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-19",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-20",
+        "mood": 3,
+        "stress": null
+      },
+      {
+        "date": "2026-10-21",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-22",
+        "mood": 3,
+        "stress": null
+      },
+      {
+        "date": "2026-10-24",
+        "mood": 3,
+        "stress": null
+      },
+      {
+        "date": "2026-10-25",
+        "mood": 3,
+        "stress": null
+      },
+      {
+        "date": "2026-10-27",
+        "mood": 3,
+        "stress": null
+      },
+      {
+        "date": "2026-10-28",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-29",
+        "mood": 3,
+        "stress": null
+      },
+      {
+        "date": "2026-10-30",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-10-31",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-11-01",
+        "mood": 4,
+        "stress": null
+      },
+      {
+        "date": "2026-11-03",
+        "mood": 4,
+        "stress": null
+      }
+    ]
+  },
+  "food_pattern": {
+    "food_stage": 1,
+    "know_20_yes_dates": [],
+    "stage_2_since": null
+  },
+  "pattern_answers": {
+    "know_10": [
+      {
+        "date": "2026-10-07",
+        "answer": "yes",
+        "phase": "unknown",
+        "cycle": 2
+      },
+      {
+        "date": "2026-10-21",
+        "answer": "yes",
+        "phase": "unknown",
+        "cycle": 2
+      }
+    ],
+    "know_16": [
+      {
+        "date": "2026-10-17",
+        "answer": "no",
+        "phase": "unknown",
+        "cycle": 2
+      }
+    ],
+    "know_03": [
+      {
+        "date": "2026-10-19",
+        "answer": "no",
+        "phase": "unknown",
+        "cycle": 2
+      },
+      {
+        "date": "2026-10-21",
+        "answer": "no",
+        "phase": "unknown",
+        "cycle": 2
+      }
+    ],
+    "know_12": [
+      {
+        "date": "2026-10-22",
+        "answer": "yes",
+        "phase": "unknown",
+        "cycle": 2
+      }
+    ],
+    "know_01": [
+      {
+        "date": "2026-10-25",
+        "answer": "no",
+        "phase": "unknown",
+        "cycle": 2
+      }
+    ],
+    "know_07": [
+      {
+        "date": "2026-10-25",
+        "answer": "yes",
+        "phase": "unknown",
+        "cycle": 2
+      },
+      {
+        "date": "2026-10-31",
+        "answer": "yes",
+        "phase": "menses",
+        "cycle": 3
+      }
+    ],
+    "know_04": [
+      {
+        "date": "2026-10-28",
+        "answer": "yes",
+        "phase": "menses",
+        "cycle": 3
+      },
+      {
+        "date": "2026-10-28",
+        "answer": "yes",
+        "phase": "menses",
+        "cycle": 3
+      },
+      {
+        "date": "2026-10-29",
+        "answer": "yes",
+        "phase": "menses",
+        "cycle": 3
+      }
+    ]
+  },
+  "pattern_overrides": [],
+  "tip_history": [
+    {
+      "id": "TH-001",
+      "tip_id": "tip_36",
+      "tip_label": "Try two minutes of slow breathing, making each breath out lo",
+      "shown_count": 1,
+      "shown_dates": [
+        "2026-10-21"
+      ],
+      "picked_count": 1,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [
+        {
+          "date": "2026-10-21",
+          "phase": "unknown",
+          "lit_id": "know_10"
+        }
+      ],
+      "ratings": [
+        {
+          "cycle_number": 3,
+          "rating": "helpful"
+        }
+      ],
+      "last_rating": "helpful",
+      "weight": 0.9,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-10-21",
+      "last_confirmed": "2026-11-04",
+      "review_by": null
+    },
+    {
+      "id": "TH-002",
+      "tip_id": "tip_39",
+      "tip_label": "Take a self-kindness break: say to yourself what you'd tell ",
+      "shown_count": 1,
+      "shown_dates": [
+        "2026-10-21"
+      ],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 1,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "last_rating": null,
+      "weight": 0.45,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "literature",
+      "status": "pending",
+      "created": "2026-10-21",
+      "last_confirmed": null,
+      "review_by": null
+    },
+    {
+      "id": "TH-003",
+      "tip_id": "tip_34",
+      "tip_label": "Can't go out? Put on one song and dance or move around indoo",
+      "shown_count": 1,
+      "shown_dates": [
+        "2026-10-22"
+      ],
+      "picked_count": 1,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [
+        {
+          "date": "2026-10-22",
+          "phase": "unknown",
+          "lit_id": "know_12"
+        }
+      ],
+      "ratings": [
+        {
+          "cycle_number": 3,
+          "rating": "helpful"
+        }
+      ],
+      "last_rating": "helpful",
+      "weight": 0.8,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-10-22",
+      "last_confirmed": "2026-11-04",
+      "review_by": null
+    },
+    {
+      "id": "TH-004",
+      "tip_id": "tip_35",
+      "tip_label": "Plan one small thing you usually enjoy for later today and p",
+      "shown_count": 1,
+      "shown_dates": [
+        "2026-10-22"
+      ],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 1,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "last_rating": null,
+      "weight": 0.45,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "literature",
+      "status": "pending",
+      "created": "2026-10-22",
+      "last_confirmed": null,
+      "review_by": null
+    },
+    {
+      "id": "TH-005",
+      "tip_id": "tip_14",
+      "tip_label": "Keep the same wake-up time every day this week, even after a",
+      "shown_count": 1,
+      "shown_dates": [
+        "2026-10-25"
+      ],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 1,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "last_rating": null,
+      "weight": 0.45,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "literature",
+      "status": "pending",
+      "created": "2026-10-25",
+      "last_confirmed": null,
+      "review_by": null
+    },
+    {
+      "id": "TH-006",
+      "tip_id": "tip_16",
+      "tip_label": "Before bed, try 10 minutes of slow breathing or tensing and ",
+      "shown_count": 2,
+      "shown_dates": [
+        "2026-10-25",
+        "2026-10-31"
+      ],
+      "picked_count": 1,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 1,
+      "thumbs_down_in_a_row": 0,
+      "picks": [
+        {
+          "date": "2026-10-25",
+          "phase": "unknown",
+          "lit_id": "know_07"
+        }
+      ],
+      "ratings": [
+        {
+          "cycle_number": 3,
+          "rating": "neutral"
+        }
+      ],
+      "last_rating": "neutral",
+      "weight": 0.55,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-10-25",
+      "last_confirmed": "2026-10-25",
+      "review_by": null
+    },
+    {
+      "id": "TH-007",
+      "tip_id": "tip_07",
+      "tip_label": "Put a covered heat pad or warm water bottle on your lower be",
+      "shown_count": 3,
+      "shown_dates": [
+        "2026-10-28",
+        "2026-10-28",
+        "2026-10-29"
+      ],
+      "picked_count": 3,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [
+        {
+          "date": "2026-10-28",
+          "phase": "menses",
+          "lit_id": "know_04"
+        },
+        {
+          "date": "2026-10-28",
+          "phase": "menses",
+          "lit_id": "know_04"
+        },
+        {
+          "date": "2026-10-29",
+          "phase": "menses",
+          "lit_id": "know_04"
+        }
+      ],
+      "ratings": [
+        {
+          "cycle_number": 3,
+          "rating": "helpful"
+        }
+      ],
+      "last_rating": "helpful",
+      "weight": 1.0,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-10-28",
+      "last_confirmed": "2026-11-04",
+      "review_by": null
+    },
+    {
+      "id": "TH-008",
+      "tip_id": "tip_08",
+      "tip_label": "Try 10 minutes of gentle stretching today, stopping if anyth",
+      "shown_count": 3,
+      "shown_dates": [
+        "2026-10-28",
+        "2026-10-28",
+        "2026-10-29"
+      ],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 3,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "last_rating": null,
+      "weight": 0.45,
+      "retired_until_cycle": 5,
+      "retirement_count": 1,
+      "phase": "any",
+      "source": "literature",
+      "status": "retired",
+      "created": "2026-10-28",
+      "last_confirmed": null,
+      "review_by": null
+    },
+    {
+      "id": "TH-009",
+      "tip_id": "tip_17",
+      "tip_label": "On cramp nights, use a warm water bottle before bed, then re",
+      "shown_count": 1,
+      "shown_dates": [
+        "2026-10-31"
+      ],
+      "picked_count": 1,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [
+        {
+          "date": "2026-10-31",
+          "phase": "menses",
+          "lit_id": "know_07"
+        }
+      ],
+      "ratings": [
+        {
+          "cycle_number": 3,
+          "rating": "neutral"
+        }
+      ],
+      "last_rating": "neutral",
+      "weight": 0.6,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-10-31",
+      "last_confirmed": "2026-10-31",
+      "review_by": null
+    },
+    {
+      "id": "TH-010",
+      "tip_id": "own:UR-001",
+      "tip_label": "nudge me to text a friend for a low-key hang instead of doom",
+      "shown_count": 0,
+      "shown_dates": [],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "last_rating": null,
+      "weight": 0.5,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "pending",
+      "created": "2026-11-04",
+      "last_confirmed": null,
+      "review_by": null
+    },
+    {
+      "id": "TH-011",
+      "tip_id": "own:UR-002",
+      "tip_label": "boba or a cookie run on a walk counts as a treat AND moving,",
+      "shown_count": 0,
+      "shown_dates": [],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [],
+      "last_rating": null,
+      "weight": 0.5,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "pending",
+      "created": "2026-11-04",
+      "last_confirmed": null,
+      "review_by": null
+    }
+  ],
+  "user_reported": [
+    {
+      "id": "UR-001",
+      "type": "own_tip",
+      "description": "nudge me to text a friend for a low-key hang instead of doom scrolling when i'm pms-ing",
+      "linked_lit_id": null,
+      "times_mentioned": 1,
+      "needs": [],
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-11-04",
+      "last_confirmed": "2026-11-04",
+      "review_by": "2027-04-27"
+    },
+    {
+      "id": "UR-002",
+      "type": "own_tip",
+      "description": "boba or a cookie run on a walk counts as a treat AND moving, suggest that",
+      "linked_lit_id": null,
+      "times_mentioned": 1,
+      "needs": [],
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-11-04",
+      "last_confirmed": "2026-11-04",
+      "review_by": "2027-04-27"
+    },
+    {
+      "id": "UR-003",
+      "type": "trigger",
+      "description": "the week before my period was rough, sprint demo + design reviews + bloating and barely sleeping. the dance one was cute, did it in the kitchen w mochi watching lol. bedtime breathing is fine but i'm on my phone till 1am so 10 min is a lot. heat pad = elite. pls stop asking why i moved less when i'm bloated",
+      "linked_lit_id": null,
+      "times_mentioned": 1,
+      "needs": [],
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-11-04",
+      "last_confirmed": "2026-11-04",
+      "review_by": "2027-04-27"
+    }
+  ],
+  "reflection_log": [
+    {
+      "cycle_number": 3,
+      "date": "2026-11-04",
+      "completed": true,
+      "cycle_rating": 3,
+      "tip_ratings_given": [
+        {
+          "tip_id": "tip_36",
+          "rating": "helpful"
+        },
+        {
+          "tip_id": "tip_34",
+          "rating": "helpful"
+        },
+        {
+          "tip_id": "tip_16",
+          "rating": "neutral"
+        },
+        {
+          "tip_id": "tip_07",
+          "rating": "helpful"
+        },
+        {
+          "tip_id": "tip_17",
+          "rating": "neutral"
+        }
+      ],
+      "tips_tried": [],
+      "pattern_levels_given": [],
+      "new_user_items": [
+        "UR-001",
+        "UR-002",
+        "UR-003"
+      ],
+      "summary_shown": "Here's what I learned. Still true?",
+      "user_edits": [],
+      "stress_overall": null
+    }
+  ],
+  "change_log": [
+    {
+      "date": "2026-10-06",
+      "section": "profile",
+      "entry_id": null,
+      "change": "PC created from onboarding",
+      "trigger": "onboarding",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-21",
+      "section": "tip_history",
+      "entry_id": "TH-001",
+      "change": "picked tip_36",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-21",
+      "section": "tip_history",
+      "entry_id": "TH-002",
+      "change": "skipped tip_39",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-22",
+      "section": "tip_history",
+      "entry_id": "TH-003",
+      "change": "picked tip_34",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-22",
+      "section": "tip_history",
+      "entry_id": "TH-004",
+      "change": "skipped tip_35",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-25",
+      "section": "tip_history",
+      "entry_id": "TH-005",
+      "change": "skipped tip_14",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-25",
+      "section": "tip_history",
+      "entry_id": "TH-006",
+      "change": "picked tip_16",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-007",
+      "change": "picked tip_07",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-008",
+      "change": "skipped tip_08",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-008",
+      "change": "skipped tip_08",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-007",
+      "change": "picked tip_07",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-29",
+      "section": "tip_history",
+      "entry_id": "TH-007",
+      "change": "picked tip_07",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-29",
+      "section": "tip_history",
+      "entry_id": "TH-008",
+      "change": "skipped tip_08",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-29",
+      "section": "tip_history",
+      "entry_id": "TH-008",
+      "change": "retired for 2 cycles: 3 skips since last pick",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-31",
+      "section": "tip_history",
+      "entry_id": "TH-009",
+      "change": "picked tip_17",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-31",
+      "section": "tip_history",
+      "entry_id": "TH-006",
+      "change": "skipped tip_16",
+      "trigger": "check_in",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "user_reported",
+      "entry_id": "UR-001",
+      "change": "new own_tip",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "user_reported",
+      "entry_id": "UR-002",
+      "change": "new own_tip",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "tip_history",
+      "entry_id": "TH-001",
+      "change": "rated helpful",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "tip_history",
+      "entry_id": "TH-003",
+      "change": "rated helpful",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "tip_history",
+      "entry_id": "TH-006",
+      "change": "rated neutral",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "tip_history",
+      "entry_id": "TH-007",
+      "change": "rated helpful",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "tip_history",
+      "entry_id": "TH-009",
+      "change": "rated neutral",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "user_reported",
+      "entry_id": "UR-003",
+      "change": "new trigger",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-04",
+      "section": "reflection_log",
+      "entry_id": null,
+      "change": "reflection for cycle 3",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    }
+  ]
+}

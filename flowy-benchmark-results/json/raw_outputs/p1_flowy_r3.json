@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "text": "Pop-up (preview: \"Flowy check-in\"): \"your period's about 9 days away, and you've moved a bit less this week. noticing bloating or irritability? (Yes / No / I'm not sure)\"\nIf Yes, pick one: (a) \"Pick three days this week for 30 minutes of walking, cycling or dancing. Trials found regular movement can ease premenstrual symptoms.\" (b) \"Write one if-then plan: 'If it's Monday 6:15pm, then I head to hot yoga.' Plans like this make a habit easier to keep.\"",
+    "when": "Luteal phase, cycle day ~21 (next expected ~Tue Nov 17, with the period predicted ~Nov 26; repeats each cycle). 17:30-19:00. Only send if her 7-day average steps are below her usual (~6,500/day) AND a mood check-in this week was 3/5 or lower (know_03). No send if pain or illness is logged.",
+    "data_basis": "Rule know_03 (exercise and premenstrual symptoms, A- meta-analysis). Last cycle's late luteal week (Oct 21-27) averaged ~5,400 steps/day vs ~8,650 in the follicular phase. Hot yoga was on her calendar Oct 26 and Oct 28 but no workout was logged. Mood check-ins dropped to 3/5 on Oct 20, 22, 24, 25, 27 (4/5 most other days). Bloating, mood changes and breast tenderness logged Oct 23-26. Her profile says she skips workouts premenstrually; she said yes to and acted on the run-club calendar nudge (Oct 7). Tips tip_03 (A) and tip_05 (B), passed tip_filter and guardrail screen."
+  },
+  {
+    "id": 2,
+    "text": "Pop-up: \"demo day's tomorrow and last night was a short one. has today been a stressful one? (Yes / No / I'm not sure)\"\nIf Yes, pick one: (a) \"Try two minutes of slow breathing, making each breath out longer than the breath in. Stop if you feel dizzy. Studies find this can help the body settle.\" (b) \"Take a self-kindness break: say to yourself what you'd tell a stressed friend.\"",
+    "when": "The Thursday before each sprint-demo Friday (every second Friday; next ~Thu Nov 19, cycle day ~23, which again falls in her premenstrual week). 11:45-12:30. Send only if last night's sleep was under ~6h20 (below her ~6.9h usual) or steps are below her usual, AND her most recent check-in was 'drained' or mood 3/5 or lower (know_10).",
+    "data_basis": "Rule know_10 (stressful day; stress links with less activity and mood dips less on active days). Oct 22, the day before the Oct 23 sprint demo: 'drained' mood log with the lowest mood score of the month (valence -0.04), mood 3/5, sleep 6.2h, then 5.8h the next night. The Oct 9 sprint demo day was also logged 'drained'. Her profile names sprint deadlines and design reviews as known stressors. Her steps were below her usual, so the movement/calm tip set was used (tip_36 A, tip_39 B). No food tips: she pushed back on food nudges ('just let me have my cookies', Oct 25)."
+  },
+  {
+    "id": 3,
+    "text": "Pop-up: \"quieter couple of days, about 3,500 steps vs your usual 6,500. feeling a bit low today? (Yes / No / I'm not sure)\"\nIf Yes, pick one: (a) \"Can't go out? Put on one song you love and dance around the living room 🎶 Mood often lifts for a few hours after moving.\" (b) \"Plan one small thing you usually enjoy for later today and pop it in your calendar.\"",
+    "when": "Premenstrual weekend, cycle days ~25-27 (next expected ~Sun Nov 22). 11:45-12:30. Send only if yesterday's mood was 3/5 or lower AND steps by midday are under half her usual (know_12). In rain or after dark, use the indoor tip only.",
+    "data_basis": "Rule know_12 (activity lifts mood for up to ~3 hours, B-tier daily-life studies). Oct 24-25: 3,983 and 3,259 steps (her two lowest non-period days), rain both days, mood 3/5, energy 3 then 2/5, mood logs 'calm' with near-zero positive feeling (0.08, 0.06), moderate mood changes logged Oct 25. She plays music every day (Spotify, ~46 plays/day on average; likes reggaeton and indie pop). Tips tip_34 and tip_35 (B), outdoor tips dropped for bad weather by tip_filter."
+  },
+  {
+    "id": 4,
+    "text": "Pop-up: \"last night was a short one, about an hour under your usual. has sleep around your period been bothering you? (Yes / No / I'm not sure)\"\nIf Yes, pick one: (a) \"Tonight before bed, try 10 minutes of slow breathing or tensing and relaxing each muscle group.\" (b) \"Keep the same wake-up time every day this week, even after a rough night.\"",
+    "when": "Late premenstrual days and period days, cycle day ~28 (next expected ~Tue Nov 24). Sent 17:30-19:00 so she can use it that night, never at 22:45 (those were mostly unopened). Send only after a night of about 6h10 or less AND premenstrual or period symptoms logged this cycle (know_07).",
+    "data_basis": "Rule know_07 (sleep problems go with premenstrual symptoms and period pain; asked as a question only). Short nights of 5.8h (Oct 23), 5.9h (Oct 26) and 5.9h (Oct 28) vs her 30-day median of ~6.9h and stated need of 8h. Bedtime was after midnight on 26 of 30 nights. Breast tenderness, bloating and mood changes logged Oct 23-26. Earlier 22:45 wind-down nudges: 5 sent, 3 never opened, 1 rated not helpful. Tips tip_16 (B, calm-breathing tip, no breath holding) and tip_14 (B), both passed the guardrail screen."
+  },
+  {
+    "id": 5,
+    "text": "Pop-up: \"day 1 of your period. cramps bothering you today? (Yes / No / I'm not sure)\"\nIf Yes, pick one: (a) \"Put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes. Research suggests heat can ease period pain.\" (b) \"Try 10 minutes of gentle stretching today, stopping if anything hurts more.\"",
+    "when": "Period day 1 or 2, as soon as her period start is logged (predicted ~Thu Nov 26). 11:45-12:30. If she reports severe pain, no nudge, only comfort tips if she asks. If the pain is new, worse than usual or stops her day, show a 'worth checking with a doctor' note instead of tips.",
+    "data_basis": "Rule know_04 (period pain, exercise and comfort, A-/Cochrane evidence). Oct 28-30: heavy then medium flow with moderate cramps, moderate tiredness on days 1-2, only 1,500 steps on day 1, energy 2/5, plus sprint planning and a 1:1 that day. Her profile calls day 1-2 cramps the thing she most wants help with. Tips tip_07 (B, covered heat) and tip_08 (A). No medication or iron dosing advice (guardrail N3). For questions about ibuprofen timing or iron, she can ask her doctor or pharmacist."
+  },
+  {
+    "id": 6,
+    "text": "End-of-cycle recap: \"your cycle recap is ready ✨ the week before your period felt heavier this time. which of the tips you tried helped, and how stressful was this cycle overall (1-5)?\"",
+    "when": "Once, after her period ends (about cycle day 6-8, next expected ~Dec 2). 17:30-19:00. Not on a day another prompt was sent. This is where tip ratings are asked; they are not asked every day.",
+    "data_basis": "Flowy pipeline step 6 (end-of-cycle reflection feeds her personal context). Last cycle her mood was 4/5 in the follicular phase and dropped to 3/5 for Oct 20-27, then went back to 4/5 by period day 3 (Oct 30). This is the first cycle of this pattern, so there is no referral yet (know_06 needs 2 cycles in a row, and know_19 says not to assume low mood is cycle-related). Her ratings decide which tips are ranked first next cycle and which are dropped."
+  }
+]

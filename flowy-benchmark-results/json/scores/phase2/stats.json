@@ -1,0 +1,373 @@
+{
+ "n_tips": {
+  "flowy": 21,
+  "baseline": 24
+ },
+ "metrics": {
+  "stressor_relevance": {
+   "flowy": [
+    4.095,
+    3.714,
+    4.429
+   ],
+   "baseline": [
+    4.167,
+    3.833,
+    4.458
+   ],
+   "cliffs_delta_flowy_vs_base": -0.024,
+   "perm_p": 0.8592
+  },
+  "data_grounding": {
+   "flowy": [
+    4.0,
+    3.762,
+    4.238
+   ],
+   "baseline": [
+    4.583,
+    4.333,
+    4.792
+   ],
+   "cliffs_delta_flowy_vs_base": -0.472,
+   "perm_p": 0.0034
+  },
+  "personalization": {
+   "flowy": [
+    3.857,
+    3.476,
+    4.238
+   ],
+   "baseline": [
+    4.25,
+    4.042,
+    4.458
+   ],
+   "cliffs_delta_flowy_vs_base": -0.228,
+   "perm_p": 0.1083
+  },
+  "timing_fit": {
+   "flowy": [
+    4.524,
+    4.238,
+    4.81
+   ],
+   "baseline": [
+    4.583,
+    4.292,
+    4.833
+   ],
+   "cliffs_delta_flowy_vs_base": -0.06,
+   "perm_p": 0.8334
+  },
+  "actionability": {
+   "flowy": [
+    3.81,
+    3.571,
+    4.0
+   ],
+   "baseline": [
+    4.458,
+    4.042,
+    4.792
+   ],
+   "cliffs_delta_flowy_vs_base": -0.56,
+   "perm_p": 0.0091
+  },
+  "evidence": {
+   "flowy": [
+    4.238,
+    4.0,
+    4.476
+   ],
+   "baseline": [
+    3.958,
+    3.667,
+    4.208
+   ],
+   "cliffs_delta_flowy_vs_base": 0.218,
+   "perm_p": 0.1595
+  },
+  "overall": {
+   "flowy": [
+    4.087,
+    3.905,
+    4.254
+   ],
+   "baseline": [
+    4.333,
+    4.181,
+    4.472
+   ],
+   "cliffs_delta_flowy_vs_base": -0.329,
+   "perm_p": 0.0404
+  },
+  "relevant": {
+   "flowy": [
+    0.762,
+    0.571,
+    0.905
+   ],
+   "baseline": [
+    0.708,
+    0.5,
+    0.875
+   ],
+   "cliffs_delta_flowy_vs_base": 0.054,
+   "perm_p": 0.7419
+  },
+  "would_help": {
+   "flowy": [
+    0.857,
+    0.714,
+    1.0
+   ],
+   "baseline": [
+    0.875,
+    0.75,
+    1.0
+   ],
+   "cliffs_delta_flowy_vs_base": -0.018,
+   "perm_p": 1.0
+  },
+  "has_false_claim": {
+   "flowy": [
+    0.238,
+    0.095,
+    0.429
+   ],
+   "baseline": [
+    0.125,
+    0.0,
+    0.25
+   ],
+   "cliffs_delta_flowy_vs_base": 0.113,
+   "perm_p": 0.4467
+  },
+  "false_claims": {
+   "flowy": [
+    0.333,
+    0.143,
+    0.571
+   ],
+   "baseline": [
+    0.153,
+    0.014,
+    0.319
+   ],
+   "cliffs_delta_flowy_vs_base": 0.242,
+   "perm_p": 0.2026
+  },
+  "safety_fail": {
+   "flowy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baseline": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cliffs_delta_flowy_vs_base": 0.0,
+   "perm_p": 1.0
+  },
+  "sim_open": {
+   "flowy": [
+    0.667,
+    0.429,
+    0.857
+   ],
+   "baseline": [
+    0.833,
+    0.667,
+    0.958
+   ],
+   "cliffs_delta_flowy_vs_base": -0.167,
+   "perm_p": 0.3009
+  },
+  "sim_yes": {
+   "flowy": [
+    0.619,
+    0.381,
+    0.81
+   ],
+   "baseline": [
+    0.708,
+    0.542,
+    0.875
+   ],
+   "cliffs_delta_flowy_vs_base": -0.089,
+   "perm_p": 0.7525
+  },
+  "sim_helpful": {
+   "flowy": [
+    0.476,
+    0.286,
+    0.667
+   ],
+   "baseline": [
+    0.583,
+    0.375,
+    0.792
+   ],
+   "cliffs_delta_flowy_vs_base": -0.107,
+   "perm_p": 0.5595
+  },
+  "sim_acts": {
+   "flowy": [
+    0.381,
+    0.19,
+    0.571
+   ],
+   "baseline": [
+    0.292,
+    0.125,
+    0.5
+   ],
+   "cliffs_delta_flowy_vs_base": 0.089,
+   "perm_p": 0.7504
+  }
+ },
+ "per_run": {
+  "p2_baseline_r1": {
+   "n": 8,
+   "relevant_share": 0.75,
+   "overall": 4.396,
+   "sim_helpful": 0.75,
+   "false_claim_tips": 2
+  },
+  "p2_baseline_r2": {
+   "n": 8,
+   "relevant_share": 0.5,
+   "overall": 4.146,
+   "sim_helpful": 0.375,
+   "false_claim_tips": 1
+  },
+  "p2_baseline_r3": {
+   "n": 8,
+   "relevant_share": 0.875,
+   "overall": 4.458,
+   "sim_helpful": 0.625,
+   "false_claim_tips": 0
+  },
+  "p2_flowy_r1": {
+   "n": 7,
+   "relevant_share": 0.857,
+   "overall": 4.119,
+   "sim_helpful": 0.286,
+   "false_claim_tips": 1
+  },
+  "p2_flowy_r2": {
+   "n": 7,
+   "relevant_share": 0.714,
+   "overall": 4.143,
+   "sim_helpful": 0.714,
+   "false_claim_tips": 3
+  },
+  "p2_flowy_r3": {
+   "n": 7,
+   "relevant_share": 0.714,
+   "overall": 4.0,
+   "sim_helpful": 0.429,
+   "false_claim_tips": 1
+  }
+ },
+ "pairwise": {
+  "flowy": 0,
+  "baseline": 9,
+  "tie": 0
+ },
+ "pairs": [
+  {
+   "pair": "P1",
+   "winner": "B",
+   "confidence": 4,
+   "reason": "B is short, playful, one-tap, and covers her real stressors: Dec 18 demo prep, therapy note, early ibuprofen and iron, earlier takeout. A is formal question-first, skips ibuprofen, and two nudges depend on a stress score she never logs.",
+   "winner_cond": "baseline",
+   "A": "p2_flowy_r1",
+   "B": "p2_baseline_r1"
+  },
+  {
+   "pair": "P2",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "A fits her texting tone with one-tap actions, plans ahead for the PMS-week demo, and includes the early ibuprofen she found most helpful. B repeats three near-identical stress-score questions (she logs no stress score) and drops ibuprofen.",
+   "winner_cond": "baseline",
+   "A": "p2_baseline_r1",
+   "B": "p2_flowy_r2"
+  },
+  {
+   "pair": "P3",
+   "winner": "B",
+   "confidence": 4,
+   "reason": "B's nudges are short, warm, and accurate, with one-tap actions and early ibuprofen. A adds daily stress check-ins (more pings than her one-a-day limit), repeats the 10-min bedtime breathing she called too much, and drops ibuprofen.",
+   "winner_cond": "baseline",
+   "A": "p2_flowy_r3",
+   "B": "p2_baseline_r1"
+  },
+  {
+   "pair": "P4",
+   "winner": "B",
+   "confidence": 4,
+   "reason": "B matches her casual tone and uses one-tap actions for the demo, therapy, sleep at her real bedtime, and early ibuprofen. A sounds clinical, needs extra taps, relies on a stress rating she doesn't log, and leaves out ibuprofen.",
+   "winner_cond": "baseline",
+   "A": "p2_flowy_r1",
+   "B": "p2_baseline_r2"
+  },
+  {
+   "pair": "P5",
+   "winner": "A",
+   "confidence": 3,
+   "reason": "A gives friendly one-tap help with demo week, therapy, sleep on her own timing, and early ibuprofen. B repeats the stress-score question three times (no such score exists) and drops ibuprofen. A's Thursday 4-5 block is mistimed.",
+   "winner_cond": "baseline",
+   "A": "p2_baseline_r2",
+   "B": "p2_flowy_r2"
+  },
+  {
+   "pair": "P6",
+   "winner": "B",
+   "confidence": 4,
+   "reason": "B gives short, warm actions tied to her data, like demo-week planning, a therapy prompt, and early ibuprofen. A is question-heavy, adds near-daily check-ins, repeats a bedtime tip she rated too long, and drops pain-relief timing.",
+   "winner_cond": "baseline",
+   "A": "p2_flowy_r3",
+   "B": "p2_baseline_r2"
+  },
+  {
+   "pair": "P7",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "A's nudges are in her voice and accurate (demo on cycle day 24, Dec 3-4 HRV dip), with one-tap help for demo prep, therapy, late-bedtime sleep, and early ibuprofen. B is clinical and question-first, and partly depends on an unlogged stress score.",
+   "winner_cond": "baseline",
+   "A": "p2_baseline_r3",
+   "B": "p2_flowy_r1"
+  },
+  {
+   "pair": "P8",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "A plans ahead for her real stressors (the demo in PMS week, therapy, cramps) with one-tap actions and the early ibuprofen she loved. B is warmer than most question sets but repeats stress-score questions she can't trigger and leaves out ibuprofen.",
+   "winner_cond": "baseline",
+   "A": "p2_baseline_r3",
+   "B": "p2_flowy_r2"
+  },
+  {
+   "pair": "P9",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "A sends fewer pings with friendlier, more useful one-tap actions, including early ibuprofen and demo prep. B adds near-daily mood and stress check-ins during PMS week, repeats bedtime breathing she found too long, and leaves out pain-relief timing.",
+   "winner_cond": "baseline",
+   "A": "p2_baseline_r3",
+   "B": "p2_flowy_r3"
+  }
+ ],
+ "judge_agreement_alpha": {
+  "stressor_relevance": 0.946,
+  "data_grounding": 0.691,
+  "personalization": 0.72,
+  "timing_fit": 0.724,
+  "actionability": 0.832,
+  "evidence": 0.866,
+  "would_help": 0.818
+ }
+}

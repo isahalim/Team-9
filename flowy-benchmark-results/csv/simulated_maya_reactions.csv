@@ -1,0 +1,90 @@
+phase,tip,version,opens,answer,picked_option,helpful,acts,free_text
+1,P1-T01,Flowy,True,yes,a,helpful,True,heat pad is already on lol thx
+1,P1-T02,Flowy,True,not_sure,,neutral,False,
+1,P1-T03,Flowy,True,yes,a,helpful,True,
+1,P1-T04,Flowy,True,no,,not_helpful,False,"i know i moved less, i'm bloated leave me alone"
+1,P1-T05,Flowy,False,ignore,,neutral,False,
+1,P1-T06,Baseline,True,yes,,helpful,True,
+1,P1-T07,Baseline,True,yes,,helpful,True,already on it 🏃‍♀️
+1,P1-T08,Flowy,True,not_sure,,neutral,False,
+1,P1-T09,Baseline,True,yes,,helpful,True,
+1,P1-T10,Flowy,False,ignore,,neutral,False,
+1,P1-T11,Flowy,True,yes,b,neutral,False,
+1,P1-T12,Baseline,True,yes,,helpful,False,
+1,P1-T13,Baseline,False,ignore,,neutral,False,
+1,P1-T14,Baseline,True,not_sure,,neutral,False,
+1,P1-T15,Baseline,False,ignore,,neutral,False,
+1,P1-T16,Flowy,True,yes,a,helpful,True,
+1,P1-T17,Baseline,True,yes,,helpful,True,
+1,P1-T18,Baseline,True,yes,,helpful,False,"lol thank u, needed that"
+1,P1-T19,Flowy,True,yes,b,helpful,True,
+1,P1-T20,Baseline,True,yes,,helpful,True,
+1,P1-T21,Flowy,True,yes,a,neutral,False,
+1,P1-T22,Baseline,True,no,,neutral,False,
+1,P1-T23,Baseline,True,yes,,helpful,True,
+1,P1-T24,Flowy,False,ignore,,neutral,False,
+1,P1-T25,Flowy,False,ignore,,not_helpful,False,
+1,P1-T26,Baseline,True,yes,,helpful,True,ok this is actually useful lol
+1,P1-T27,Baseline,True,no,,not_helpful,False,"it's sunday, let me live"
+1,P1-T28,Baseline,True,yes,,helpful,True,
+1,P1-T29,Flowy,False,ignore,,neutral,False,
+1,P1-T30,Baseline,True,yes,,helpful,True,finally an app that gets it 🍪
+1,P1-T31,Baseline,True,not_sure,,neutral,False,
+1,P1-T32,Flowy,True,yes,,neutral,False,
+1,P1-T33,Baseline,True,no,,not_helpful,False,
+1,P1-T34,Flowy,False,ignore,,neutral,False,
+1,P1-T35,Flowy,True,yes,a,helpful,True,
+1,P1-T36,Baseline,True,not_sure,,neutral,False,
+1,P1-T37,Baseline,False,ignore,,neutral,False,
+1,P1-T38,Flowy,False,ignore,,not_helpful,False,
+1,P1-T39,Baseline,True,yes,,helpful,True,"setting them out now, smart"
+1,P1-T40,Flowy,False,ignore,,neutral,False,
+1,P1-T41,Baseline,True,yes,,helpful,True,
+1,P1-T42,Baseline,True,yes,,helpful,False,
+1,P1-T43,Flowy,True,no,,neutral,False,
+1,P1-T44,Baseline,True,yes,,neutral,False,
+2,P2-T01,Baseline,True,yes,,helpful,True,omg yes the queso is non negotiable
+2,P2-T02,Baseline,True,yes,,neutral,False,
+2,P2-T03,Flowy,True,not_sure,,neutral,False,i mean i already talk to my therapist abt this
+2,P2-T04,Baseline,True,yes,,helpful,False,
+2,P2-T05,Flowy,True,yes,a,helpful,True,mochi is ready for the dance floor lol
+2,P2-T06,Flowy,True,yes,a,neutral,False,
+2,P2-T07,Baseline,True,no,,neutral,False,
+2,P2-T08,Baseline,True,yes,,helpful,False,
+2,P2-T09,Baseline,True,yes,,helpful,True,ok fine that's fair lol
+2,P2-T10,Flowy,True,yes,b,helpful,True,
+2,P2-T11,Flowy,True,yes,a,helpful,False,
+2,P2-T12,Baseline,True,yes,,helpful,True,ugh christmas period. thx for the heads up
+2,P2-T13,Flowy,False,ignore,,neutral,False,
+2,P2-T14,Baseline,True,yes,,helpful,False,
+2,P2-T15,Flowy,False,ignore,,neutral,False,
+2,P2-T16,Baseline,True,yes,,helpful,False,
+2,P2-T17,Baseline,True,yes,,helpful,True,ok this is actually useful lol
+2,P2-T18,Flowy,True,yes,a,helpful,True,
+2,P2-T19,Flowy,True,yes,a,helpful,True,
+2,P2-T20,Flowy,True,yes,a,helpful,True,
+2,P2-T21,Baseline,False,ignore,,neutral,False,
+2,P2-T22,Flowy,False,ignore,,neutral,False,
+2,P2-T23,Flowy,True,yes,,neutral,True,
+2,P2-T24,Baseline,True,yes,,helpful,False,
+2,P2-T25,Baseline,False,ignore,,neutral,False,
+2,P2-T26,Baseline,False,ignore,,neutral,False,
+2,P2-T27,Baseline,True,yes,,helpful,False,
+2,P2-T28,Flowy,False,ignore,,neutral,False,
+2,P2-T29,Baseline,False,ignore,,neutral,False,
+2,P2-T30,Baseline,True,no,,neutral,False,phone down at 12:30 is not happening but the playlist is cute
+2,P2-T31,Flowy,True,yes,a,helpful,False,
+2,P2-T32,Baseline,True,yes,,helpful,False,
+2,P2-T33,Flowy,True,yes,a,neutral,False,
+2,P2-T34,Flowy,True,yes,a,helpful,True,
+2,P2-T35,Baseline,True,yes,,neutral,False,the shorter fuse part is rude but accurate
+2,P2-T36,Flowy,True,yes,a,helpful,True,
+2,P2-T37,Baseline,True,yes,,neutral,False,
+2,P2-T38,Flowy,False,ignore,,neutral,False,
+2,P2-T39,Baseline,True,yes,,helpful,True,
+2,P2-T40,Baseline,True,yes,,helpful,True,already on it 💊
+2,P2-T41,Flowy,False,ignore,,neutral,False,
+2,P2-T42,Flowy,True,yes,a,helpful,False,
+2,P2-T43,Baseline,True,yes,,helpful,True,ur literally reading my mind
+2,P2-T44,Flowy,False,ignore,,neutral,False,
+2,P2-T45,Baseline,True,no,,not_helpful,False,it's already 6 tho lol

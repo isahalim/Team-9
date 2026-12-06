@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "text": "Your check-ins show a mood dip in the week before each of your last two periods. Has it felt hard to manage? [Yes] [No] [I'm not sure]\nIf Yes: This pattern is worth mentioning to a clinician, and your therapist is a good place to start. Optional, pick one: (a) Rate your mood each day for the next two cycles, so the pattern is easy to show a doctor. (b) Book a visit with your doctor or gynecologist and bring your mood notes.",
+    "when": "Mon Dec 7, 2026 at 12:00 (her 11:45-12:30 window), cycle day 13, follicular, when her mood is back to baseline. One-time; uses that day's single prompt (no mood check-in that day). Referral question is exempt from the 3-per-week cap. If she dismisses it, offer again at most once next cycle and only if the dip repeats.",
+    "data_basis": "know_06 fires: mood check-ins fell to 2,2,2,1,2 on Nov 21-25 (cycle days 24-28 + day 1; Apple State of Mind valence avg -0.46, 'irritated/drained') and recovered to 3 from Nov 26 on; previous cycle (PC) late-luteal moods dropped from 4 to 3 on Oct 20-27 with a Yes to 'feeling low' (know_12) on Oct 22, then back to 4 after the Oct 28 start = same pattern in 2 consecutive cycles. Her own reflection (UR-003): 'the week before my period was rough'. Safety gate not triggered (only one day at mood 1). Tier 2: answer goes to the safety log, not PC; no diagnosis named (N8); she is in therapy every 2 weeks (profile)."
+  },
+  {
+    "id": 2,
+    "text": "You slept about 5½ hours last night. Has today been a stressful one? [Yes] [No] [I'm not sure]\nIf Yes, pick one: (a) Try two minutes of slow breathing, making each breath out longer than the breath in. Studies find slow breathing can ease stress. (b) Make an if-then plan: 'When my next task ends, I'll walk for 10 minutes.' Even a short walk can soften a stressful day.",
+    "when": "Office day Thu Dec 10, 2026 at 12:00 (cycle day 15). Send only if the trigger holds that morning: last night's sleep under 6 h (below her ~6.2 h typical) AND HRV below her usual non-premenstrual range (<46 ms) or steps by noon below her baseline; skip if she already worked out that morning. If not met, no nudge (do not move it to another day).",
+    "data_basis": "know_10 (stress, Medium/High). Workday stress shows outside the premenstrual week too: Apple State of Mind tagged 'drained' + 'work' on 24 of 26 logged days; short nights on workdays (weekday avg 6.1 h vs weekend 7.1 h, 11 nights <6 h, sleep need 8 h); HRV 38-39 ms on Dec 3-4 (follicular, so not a cycle dip per know_23) vs her 58 ms baseline, with sleep 5.8/5.3 h and the Dec 4 sprint demo; same combo Nov 12-13. Movement tip set because steps were below baseline on those days. tip_36 = her own 'helpful' pick (PC weight 0.9); tip_38 is new for her (Tier B). Her stressors: design reviews and biweekly sprint demos (profile)."
+  },
+  {
+    "id": 3,
+    "text": "Your last check-in had stress at 4/5. Has today been a stressful one? [Yes] [No] [I'm not sure]\nIf Yes, pick one: (a) Your idea: a boba or cookie run on foot counts as a treat and a walk 🧋 (b) Take a self-kindness break: say to yourself what you'd tell a stressed friend.",
+    "when": "Sun Dec 13, 2026 at 12:00 (cycle day 18, luteal). Only if her most recent check-in had stress 4-5/5 (or mood ≤2) AND last night's sleep was below her typical or steps are below baseline by noon. Skip if she has been active above baseline today.",
+    "data_basis": "know_10 (stress). Sundays have been her lowest-step days (5,263 / 4,610 / 1,736 / 2,107) and Nov 8 / Nov 22 showed 'irritated, drained' state of mind. Tip (a) is her own saved tip UR-002 ('boba or a cookie run on a walk counts as a treat AND moving, suggest that'), re-screened by guardrails (passes); her personal context outranks library ranking on relevance. Tip (b) tip_39 (Tier B self-compassion meta-analysis). No tip about eating less, no food wording she dislikes ('just let me have my cookies', Nov 22)."
+  },
+  {
+    "id": 4,
+    "text": "You rated your stress 4/5 recently. Has today been a stressful one? [Yes] [No] [I'm not sure]\nIf Yes, pick one: (a) Your idea: text a friend for a low-key hang tonight instead of doom scrolling. (b) Fit in a 10-20 minute walk today; even a short one counts.",
+    "when": "Wed Dec 16, 2026 at 12:00 (cycle day 21, first day of the last 7 days before her predicted Dec 23 period). Only if her previous day's check-in had stress 4-5/5 (or mood ≤2) AND last night's sleep was below typical. Not on a day she already answered Yes to a nudge.",
+    "data_basis": "know_10 (stress). Last cycle the same days (Nov 18-24) brought the clearest stress shift of the month: sleep avg 5.8 h (5.1 and 5.3 h on Nov 23-24), mood 2→1, energy 1-2, state-of-mind valence -0.46, steps ~3,900/day. Stress signal comes from her check-in, not HRV (the premenstrual HRV dip is not read as stress, know_23). Tip (a) is her own tip UR-001 ('text a friend for a low-key hang instead of doom scrolling when i'm pms-ing'), screened OK by guardrails. Tip (b) tip_37 (Tier A). Does not mention her moving less (she asked us to stop, UR-003)."
+  },
+  {
+    "id": 5,
+    "text": "Feeling a bit low today? [Yes] [No] [I'm not sure]\nIf Yes, pick one: (a) Can't go out? Put on one song and dance or move around indoors. Some studies find mood lifts for a few hours after even a little movement. (b) Plan one small thing you usually enjoy for later today and put it in your calendar.",
+    "when": "Fri Dec 18, 2026 at 17:45, after the sprint demo (cycle day 23, the next biweekly demo after Nov 20 and Dec 4). Only if she had a low-mood check-in (≤2) this week or yesterday's steps were below typical, AND steps by 17:45 are under half her usual. It's dark by then, so indoor tip only.",
+    "data_basis": "know_12 (mood + activity, Medium). Last sprint demo (Nov 20) fell on the same cycle day: 1,500 steps, sleep 5.8 h, HRV 38 ms, and moods of 2 the next 3 days. Plain question only (no step observation), because she asked us to stop pointing out moving less when bloated (UR-003) and low mood is not labelled as period-related (know_19). Tip (a) tip_34 = she rated it helpful ('did it in the kitchen w mochi watching'); tip (b) tip_35, Tier B behavioural-activation evidence."
+  },
+  {
+    "id": 6,
+    "text": "Last night was a short one, about an hour under your usual. Has sleep around your period been bothering you? [Yes] [No] [I'm not sure]\nIf Yes, pick one: (a) If you can't sleep after about 20 minutes, get up and do something calm until sleepy. (b) Keep the same wake-up time every day this week, even after a rough night. Sleep guidelines suggest both can help sleep settle.",
+    "when": "Sun Dec 20, 2026 at 17:45 (cycle day 25), well before quiet hours (no wind-down pings at 22:45 or later). Only if last night's sleep was ≥1 h below her ~6.2 h typical AND she has logged a period symptom this cycle (bloating, breast tenderness, mood changes, as on Nov 20-24).",
+    "data_basis": "know_07 (sleep around the period, Low → question only; needs 2 signals). Last cycle: sleep 5.1-6.2 h on Nov 19-26 plus logged bloating, breast pain and mood changes on Nov 20-24; she answered Yes to this question twice (Oct 25, Oct 31). Personal context: the 10-min bedtime breathing (tip_16) was rated neutral and 'on my phone till 1am so 10 min is a lot', and old 23:30 wind-down nudges got 'i'm not tired at 11:30' (Nov 9, Dec 1), so evening-chronotype-friendly tips tip_15 + tip_14 (Tier B, AASM guideline) and an earlier send time. tip_17 left out (bleeding days only)."
+  },
+  {
+    "id": 7,
+    "text": "You're on day 1 of your period. Cramps bothering you today? [Yes] [No] [I'm not sure]\nIf Yes, pick one: (a) Put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes. (b) Press firmly on the point four finger-widths above your inner ankle for 1 minute each side.",
+    "when": "Period day 1 as logged in Apple Health (predicted Wed Dec 23, 2026), at 12:00. If she logs severe pain on day 1-2, send no check-in nudge: comfort tips only if she asks. Not on a day the 'has your period started?' question is shown.",
+    "data_basis": "know_04 (period pain, High). Logged heavy flow + moderate cramps + fatigue Nov 25-26; mood 2 and energy 1 on day 1, lowest steps of the month (1,500); her reflection lists cramps among the rough-week stressors. Tip (a) tip_07 = her top-rated tip ('heat pad = elite', picked 3 of 3 times, weight 1.0); tip (b) tip_10 (Tier B, new for her). Medicine timing reminders are left out by the guardrail on medication advice (N3), even though she liked them."
+  }
+]

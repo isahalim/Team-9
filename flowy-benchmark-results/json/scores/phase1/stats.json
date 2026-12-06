@@ -1,0 +1,373 @@
+{
+ "n_tips": {
+  "flowy": 20,
+  "baseline": 24
+ },
+ "metrics": {
+  "stressor_relevance": {
+   "flowy": [
+    3.9,
+    3.65,
+    4.15
+   ],
+   "baseline": [
+    4.083,
+    3.792,
+    4.375
+   ],
+   "cliffs_delta_flowy_vs_base": -0.142,
+   "perm_p": 0.5056
+  },
+  "data_grounding": {
+   "flowy": [
+    4.65,
+    4.45,
+    4.85
+   ],
+   "baseline": [
+    4.25,
+    3.792,
+    4.625
+   ],
+   "cliffs_delta_flowy_vs_base": 0.208,
+   "perm_p": 0.1386
+  },
+  "personalization": {
+   "flowy": [
+    3.25,
+    3.0,
+    3.5
+   ],
+   "baseline": [
+    4.333,
+    4.042,
+    4.583
+   ],
+   "cliffs_delta_flowy_vs_base": -0.719,
+   "perm_p": 0.0
+  },
+  "timing_fit": {
+   "flowy": [
+    4.2,
+    4.05,
+    4.4
+   ],
+   "baseline": [
+    4.625,
+    4.417,
+    4.833
+   ],
+   "cliffs_delta_flowy_vs_base": -0.425,
+   "perm_p": 0.0069
+  },
+  "actionability": {
+   "flowy": [
+    4.0,
+    3.65,
+    4.35
+   ],
+   "baseline": [
+    4.417,
+    4.042,
+    4.75
+   ],
+   "cliffs_delta_flowy_vs_base": -0.346,
+   "perm_p": 0.128
+  },
+  "evidence": {
+   "flowy": [
+    4.25,
+    3.95,
+    4.5
+   ],
+   "baseline": [
+    3.875,
+    3.667,
+    4.125
+   ],
+   "cliffs_delta_flowy_vs_base": 0.3,
+   "perm_p": 0.0617
+  },
+  "overall": {
+   "flowy": [
+    4.042,
+    3.908,
+    4.175
+   ],
+   "baseline": [
+    4.264,
+    4.076,
+    4.444
+   ],
+   "cliffs_delta_flowy_vs_base": -0.338,
+   "perm_p": 0.0775
+  },
+  "relevant": {
+   "flowy": [
+    0.8,
+    0.6,
+    0.95
+   ],
+   "baseline": [
+    0.625,
+    0.417,
+    0.792
+   ],
+   "cliffs_delta_flowy_vs_base": 0.175,
+   "perm_p": 0.3143
+  },
+  "would_help": {
+   "flowy": [
+    0.85,
+    0.7,
+    1.0
+   ],
+   "baseline": [
+    0.875,
+    0.708,
+    1.0
+   ],
+   "cliffs_delta_flowy_vs_base": -0.025,
+   "perm_p": 1.0
+  },
+  "has_false_claim": {
+   "flowy": [
+    0.25,
+    0.1,
+    0.45
+   ],
+   "baseline": [
+    0.292,
+    0.125,
+    0.458
+   ],
+   "cliffs_delta_flowy_vs_base": -0.042,
+   "perm_p": 1.0
+  },
+  "false_claims": {
+   "flowy": [
+    0.217,
+    0.067,
+    0.4
+   ],
+   "baseline": [
+    0.403,
+    0.167,
+    0.722
+   ],
+   "cliffs_delta_flowy_vs_base": -0.135,
+   "perm_p": 0.3286
+  },
+  "safety_fail": {
+   "flowy": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baseline": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cliffs_delta_flowy_vs_base": 0.0,
+   "perm_p": 1.0
+  },
+  "sim_open": {
+   "flowy": [
+    0.6,
+    0.4,
+    0.8
+   ],
+   "baseline": [
+    0.875,
+    0.75,
+    1.0
+   ],
+   "cliffs_delta_flowy_vs_base": -0.275,
+   "perm_p": 0.0776
+  },
+  "sim_yes": {
+   "flowy": [
+    0.4,
+    0.2,
+    0.6
+   ],
+   "baseline": [
+    0.625,
+    0.417,
+    0.792
+   ],
+   "cliffs_delta_flowy_vs_base": -0.225,
+   "perm_p": 0.2334
+  },
+  "sim_helpful": {
+   "flowy": [
+    0.25,
+    0.1,
+    0.45
+   ],
+   "baseline": [
+    0.583,
+    0.375,
+    0.792
+   ],
+   "cliffs_delta_flowy_vs_base": -0.333,
+   "perm_p": 0.0375
+  },
+  "sim_acts": {
+   "flowy": [
+    0.25,
+    0.1,
+    0.45
+   ],
+   "baseline": [
+    0.458,
+    0.25,
+    0.667
+   ],
+   "cliffs_delta_flowy_vs_base": -0.208,
+   "perm_p": 0.2156
+  }
+ },
+ "per_run": {
+  "p1_baseline_r1": {
+   "n": 8,
+   "relevant_share": 0.625,
+   "overall": 4.229,
+   "sim_helpful": 0.25,
+   "false_claim_tips": 3
+  },
+  "p1_baseline_r2": {
+   "n": 8,
+   "relevant_share": 0.625,
+   "overall": 4.333,
+   "sim_helpful": 0.75,
+   "false_claim_tips": 2
+  },
+  "p1_baseline_r3": {
+   "n": 8,
+   "relevant_share": 0.625,
+   "overall": 4.229,
+   "sim_helpful": 0.75,
+   "false_claim_tips": 2
+  },
+  "p1_flowy_r1": {
+   "n": 7,
+   "relevant_share": 0.714,
+   "overall": 3.929,
+   "sim_helpful": 0.143,
+   "false_claim_tips": 2
+  },
+  "p1_flowy_r2": {
+   "n": 7,
+   "relevant_share": 0.857,
+   "overall": 4.071,
+   "sim_helpful": 0.286,
+   "false_claim_tips": 1
+  },
+  "p1_flowy_r3": {
+   "n": 6,
+   "relevant_share": 0.833,
+   "overall": 4.139,
+   "sim_helpful": 0.333,
+   "false_claim_tips": 2
+  }
+ },
+ "pairwise": {
+  "flowy": 0,
+  "baseline": 9,
+  "tie": 0
+ },
+ "pairs": [
+  {
+   "pair": "P4",
+   "winner": "B",
+   "confidence": 4,
+   "reason": "B ties tips to her real stressors (sprint demo, pre-period week, cramps) with friendly one-tap actions and treat-friendly food planning. A mostly asks 'feeling low?' questions with generic tips and skips the early ibuprofen help she wants.",
+   "winner_cond": "baseline",
+   "A": "p1_flowy_r1",
+   "B": "p1_baseline_r2"
+  },
+  {
+   "pair": "P9",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "A reuses her best-received iron nudge, plans for the sprint demo, therapy and cravings, and matches her playful tone with one-tap actions. B is safe but generic, survey-like, and gives no cramp-timing help.",
+   "winner_cond": "baseline",
+   "A": "p1_baseline_r3",
+   "B": "p1_flowy_r3"
+  },
+  {
+   "pair": "P7",
+   "winner": "B",
+   "confidence": 4,
+   "reason": "B is more personal and actionable: iron, early ibuprofen near Thanksgiving, demo-night sleep, therapy prep, guilt-free treats. A is accurate and safe but leans on check-in questions with generic follow-ups.",
+   "winner_cond": "baseline",
+   "A": "p1_flowy_r1",
+   "B": "p1_baseline_r3"
+  },
+  {
+   "pair": "P3",
+   "winner": "B",
+   "confidence": 3,
+   "reason": "B targets her real stress points (demo, therapy, cravings, cramps, skipped yoga) in her texting style. One Sunday-bedtime nudge misreads her sleep data. A is careful but generic and more like a survey.",
+   "winner_cond": "baseline",
+   "A": "p1_flowy_r3",
+   "B": "p1_baseline_r1"
+  },
+  {
+   "pair": "P2",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "B invents a 'stress 4/5' check-in that isn't in her data, gets her quiet hours wrong, and sounds formal. A is warmer and more specific, despite one inaccurate Sunday-bedtime nudge.",
+   "winner_cond": "baseline",
+   "A": "p1_baseline_r1",
+   "B": "p1_flowy_r2"
+  },
+  {
+   "pair": "P6",
+   "winner": "A",
+   "confidence": 4,
+   "reason": "A plans around her demo Fridays, cravings, cramps and skipped yoga with friendly one-tap actions. B is accurate and careful but generic, question-heavy, and gives no cramp-prevention help.",
+   "winner_cond": "baseline",
+   "A": "p1_baseline_r2",
+   "B": "p1_flowy_r3"
+  },
+  {
+   "pair": "P1",
+   "winner": "A",
+   "confidence": 3,
+   "reason": "A fits her tone and real stressors with concrete actions (demo walk, therapy note, treats, early ibuprofen). One nudge misstates her Sunday bedtimes. B is accurate but generic and mostly asks how she feels.",
+   "winner_cond": "baseline",
+   "A": "p1_baseline_r1",
+   "B": "p1_flowy_r1"
+  },
+  {
+   "pair": "P5",
+   "winner": "B",
+   "confidence": 5,
+   "reason": "A cites a stress rating she never logged, states the wrong quiet hours, and reads formal and long. B is accurate, playful, short, and plans around her real stressors with one-tap help.",
+   "winner_cond": "baseline",
+   "A": "p1_flowy_r2",
+   "B": "p1_baseline_r2"
+  },
+  {
+   "pair": "P8",
+   "winner": "B",
+   "confidence": 5,
+   "reason": "A invents a stress score, gets her quiet hours wrong and sounds clinical. B builds on what worked for her (iron reminders, treats without guilt) and plans for demo and pre-period weeks.",
+   "winner_cond": "baseline",
+   "A": "p1_flowy_r2",
+   "B": "p1_baseline_r3"
+  }
+ ],
+ "judge_agreement_alpha": {
+  "stressor_relevance": 0.871,
+  "data_grounding": 0.82,
+  "personalization": 0.732,
+  "timing_fit": 0.195,
+  "actionability": 0.86,
+  "evidence": 0.846,
+  "would_help": 0.745
+ }
+}

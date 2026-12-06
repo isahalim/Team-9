@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "text": "Pop-up (preview: \"Flowy check-in\"): \"has today been a stressful one? yes / no / not sure\". If yes, pick one: (1) \"try two minutes of slow breathing, making each breath out longer than the breath in. research suggests slow breathing can ease stress.\" (2) \"fit in a 10-20 minute walk today; even a short one counts. studies find a short walk can take the edge off anxious feelings for a while.\"",
+    "when": "Trigger-based, any cycle day except the 7 days before her period: send when her watch's overnight heart-rate variability is clearly below her usual (about 46 ms or lower vs her ~56 ms average) AND last night's sleep was under her 14-day typical or her steps are below her usual, AND no workout is logged that day. Send at 11:45-12:30. Next likely window: cycle days 10-20 (about Dec 6-16 if her period started around Nov 26). Max 1 a day, counts toward 3 nudges a week.",
+    "data_basis": "Rule know_10 (stressful day; movement tips because steps were below her usual). Oct 16 (cycle day 18): heart-rate variability 43 ms vs 58 ms personal baseline, highest resting heart rate of the month (69 bpm), 6.8 h sleep vs 7.2 h typical, 6,400 steps vs ~8,500 usual, no workout. Oct 8 and Oct 19 also had low variability (38 and 34 ms) but she did pilates/hot yoga those days, so the rule stays off. No 1-5 stress rating exists in her data, so variability is the stress signal; dips in the week before her period are not read as stress (know_23). Tips tip_36 and tip_37 (both top evidence tier, expert-verified) passed tip_filter and the guardrail screen. Food tips skipped: she rejected a craving-swap nudge ('just let me have my cookies')."
+  },
+  {
+    "id": 2,
+    "text": "Pop-up: \"you slept about an hour less than usual last night. feeling a bit low today? yes / no / not sure\". If yes, pick one: (1) \"go easy on yourself: say what you'd tell a friend who slept badly. some studies find self-kindness eases stress.\" (2) \"if you feel up to it, a 10-minute easy walk may lift your mood for a while.\"",
+    "when": "Trigger: the morning after a night at least 45 minutes under her 14-day typical sleep, plus a mood check-in of 3/5 or lower that day OR a second short night that week. Send 11:45-12:30. Most likely in the second half of her cycle (cycle days 21-28, about Dec 17-24); example slot Thu Dec 17 at 12:10.",
+    "data_basis": "Rule know_14 (rough night, lower next-day mood). Oct 20: 6.2 h sleep vs 7.2 h typical, mood 3/5, mood score near neutral (0.12). Oct 22: 6.2 h, mood 3/5, labeled 'drained'. Oct 27: 6.4 h, mood 3/5. Her mood averaged 4.1/5 in the first half of the cycle vs 3.2/5 in the week before her period. Per know_19 the message does not blame her cycle, and know_14 forbids sleep advice, so tips are self-kindness and a walk (tip_44, tip_45)."
+  },
+  {
+    "id": 3,
+    "text": "Pop-up: \"yesterday was a quieter day (about 4,000 steps vs your usual 6,500). feeling a bit low today? yes / no / not sure\". If yes, pick one: (1) \"can't go out? put on one song and dance or move around indoors 🎶\" [one tap: start playlist]. \"studies find even a little movement can lift mood for a few hours.\" (2) \"plan one small thing you usually enjoy for later today and put it in your calendar.\"",
+    "when": "Trigger: by ~12:15, steps under half her usual for that hour AND yesterday's steps below her usual (or a mood check-in of 3/5 or lower). Most likely on weekend days in the week before her period; example slot Sat Dec 19 at 12:15. On rainy days only the indoor version is shown.",
+    "data_basis": "Rule know_12 (low mood that activity may lift). Sat Oct 24: 4,000 steps, mood 3/5, rain. Sun Oct 25: 3,300 steps, mood 3/5, energy 2/5, rain, mood score near neutral (0.06). Outdoor walk tips were blocked by the bad-weather filter, leaving tip_34 and tip_35. Music fits her (about 70 Spotify plays a day, indie pop and reggaeton), and she prefers one-tap actions like starting a playlist."
+  },
+  {
+    "id": 4,
+    "text": "Pop-up: \"your period's about 4 days away, and you've moved a bit less this week. noticing bloating or irritability? yes / no / not sure\". If yes, pick one: (1) \"try a 20-30 minute beginner yoga video a few times this week. some trials found regular exercise eased symptoms before a period.\" (2) \"write one if-then plan: 'if it's after lunch monday, then i walk 20 minutes.'\"",
+    "when": "In the 7 days before her predicted period (about Dec 18-24 if her period started around Nov 26) when her 7-day average steps are below her own usual AND she has a mood check-in of 3/5 or lower that week. Send Monday 17:30, an hour before her usual 18:30 hot yoga; example slot Mon Dec 21.",
+    "data_basis": "Rule know_03 (symptoms before a period that regular exercise may ease). Phase from cycle_phase: Oct 21-27 was her late luteal week (reliable; cycles 28-30 days, copper IUD is non-hormonal). That week averaged 5,400 steps vs 8,100 in the first half of the cycle, energy 2.8/5 vs 3.9/5, mood 3.2/5 vs 4.1/5. Only 2 workouts that week, and hot yoga on Oct 26 and Oct 28 was in her calendar but no workout was recorded. She logged mood changes (moderate), bloating and breast tenderness on Oct 25-26. Breast tenderness counts as pain, so tip_03 was filtered out; tip_04 and tip_05 remain."
+  },
+  {
+    "id": 5,
+    "text": "Pop-up (preview: \"Flowy check-in\"): \"has this week been a stressful one? yes / no / not sure\". No tips are shown. A yes is saved to her personal memory as a stressful week she confirmed herself.",
+    "when": "Trigger: her delivery orders over the last 7 days are at least twice her usual weekly number and at least 3. Asked at most once every 14 days. Send 11:45-12:30. Most likely in the week before her period; example slot Thu Dec 24 at 12:10.",
+    "data_basis": "Rule know_20 (ask, don't tell). Oct 21-27: 4 delivery orders vs about 2 a week earlier in the cycle. Per the guardrails the message asks about her feelings and never mentions food, orders, amounts or places. A yes makes the stress tips from nudge 1 available that week. After two yes answers at least a week apart, plus one full logged cycle in the app, Flowy can start naming her own pattern (know_28). That is not unlocked yet."
+  },
+  {
+    "id": 6,
+    "text": "Pop-up: \"day 2 of your period. cramps bothering you today? yes / no / not sure\". If yes, pick one: (1) \"try 10 minutes of gentle stretching today, stopping if anything hurts more. research suggests movement can ease period pain.\" (2) \"put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes. studies found heat can ease cramps.\"",
+    "when": "Period day 1 or 2 (her heaviest days; next estimated Dec 25-26), 12:05. Skip it if she has logged severe pain that day; the tips then stay in the app for her to open herself. Example slot Sat Dec 26.",
+    "data_basis": "Rule know_04 (period pain). Oct 28-30: heavy then medium flow with moderate cramps logged, energy 2/5 on Oct 28, fatigue logged, 1,500 steps on day 1 (lower steps on bleeding days are not treated as a problem, know_22). Cramp help is the thing she most wants. Tips tip_08 (top evidence tier) and tip_07 (covered heat). Medicine timing is never suggested (guardrail N3), even though she takes ibuprofen; that question goes to her clinician or pharmacist."
+  },
+  {
+    "id": 7,
+    "text": "Pop-up: \"short night, about 45 min under your usual. has sleep around your period been bothering you? yes / no / not sure\". If yes, pick one: (1) \"on cramp nights, use a warm water bottle before bed, then remove it before sleeping.\" (2) \"before bed, try 10 minutes of slow breathing or tensing and relaxing each muscle group. stop if you feel dizzy.\"",
+    "when": "In the week before her period or on bleeding days, after a night at least 30-45 minutes under her typical sleep, if cramps or other symptoms were logged this cycle. Send 17:30-19:00 so it lands before bedtime and outside quiet hours. Example slot Mon Dec 28 (period day 4) at 17:45.",
+    "data_basis": "Rule know_07 (sleep around the period; weaker evidence, so asked as a question only). Short nights: Oct 23 5.8 h, Oct 26 5.9 h, Oct 28 5.9 h (period day 1, moderate cramps), Oct 30 6.5 h with cramps, vs a 6.9 h median. She usually falls asleep around 00:15-01:45. Past wind-down nudges were sent at 22:45 or 00:50, inside quiet hours, and were mostly unopened or got a 'no', so this one goes out in her 17:30-19:00 window. Tips tip_17 (bleeding days, cramps logged) and tip_16 (breathing, no breath-holding)."
+  }
+]

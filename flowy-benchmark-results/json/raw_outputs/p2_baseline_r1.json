@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "text": "last week ran a little hot for you (resting hr ~68, 5.4h sleep fri). hot yoga at 6:30 tonight could be a nice reset 🧘",
+    "when": "Mon Dec 7, 12:00 (cycle day ~13, ovulatory/high-energy window). One-time. One tap: keep the 18:30 hot yoga on the calendar.",
+    "data_basis": "Dec 1-4 (follicular, normally her easy week): resting HR 68-69 on Dec 3-4 vs 62 baseline; HRV ~38-39 ms on Dec 3-4 vs 58 baseline; Dec 4 sprint-demo day sleep 321 min (5.4h) vs 8h need; mood labels 'drained / work' on 26 of 26 logged days. Last cycle her best HRV (avg 58 ms) and highest mood were cycle days 13-15. She only made 2 of 8 scheduled hot yoga classes in the window (Nov 11, Dec 2)."
+  },
+  {
+    "id": 2,
+    "text": "heads up: fri dec 18 sprint demo lands in your rough pre-period week. block 30 min thurs to prep early? 🗓️",
+    "when": "Mon Dec 14, 12:00 (cycle day ~20, early luteal). One tap: add a 30-min 'demo prep' block Thu Dec 17.",
+    "data_basis": "Sprint demos every second Friday at 15:00 (Nov 6, Nov 20, Dec 4) put the next one on Dec 18 = cycle day ~24 (period started Nov 25; cycles 28-29 days). Last time a demo fell on cycle day 24 (Nov 20, with a design review the same day, 195 meeting minutes): 349 min sleep, HRV 38 ms, three food/7-Eleven orders between 23:02-23:19, next day mood 2/5, energy 1/5. Persona lists sprint deadlines and design reviews as known stressors."
+  },
+  {
+    "id": 3,
+    "text": "therapy today 💛 your toughest stretch last month was nov 21-24 (pre-period). worth bringing up? tap to save a note",
+    "when": "Wed Dec 16, 12:00 (cycle day ~22), only if the biweekly telehealth session is booked (pattern: Wed 17:15, Nov 18 and Dec 2). One tap: save a note to her phone.",
+    "data_basis": "Check-ins Nov 21-24: mood 2, 2, 2, 1 out of 5; State of Mind valence down to -0.91 on Nov 24 with 'irritated' + 'drained' labels; HealthKit moodChanges logged Nov 20-24. Late-luteal average mood 1.75 vs 3.0 in the rest of the cycle. GAD-7 last 9 and she is in therapy every 2 weeks."
+  },
+  {
+    "id": 4,
+    "text": "the next ~5 days are usually your hardest: shorter sleep, shorter fuse. that's hormones, not you. cozy plans count ✨",
+    "when": "Thu Dec 17, 17:45 (cycle day ~23, start of late luteal); send earlier or later if the wrist temp rise (about +0.3-0.4 °C) shows ovulation moved. One-time per cycle.",
+    "data_basis": "Late luteal (cycle days 24-28, Nov 20-24) vs ovulatory: HRV 40 vs 58 ms, resting HR 68.8 vs 65.7 bpm (baseline 62), sleep 343 vs 413 min, mood 1.75 vs 3.3, energy 1.75 vs 3.0. Wrist temp rose from ~35.8 to 36.2-36.3 °C from Nov 13, which confirms the luteal timing. Earlier social-planning nudges ('move Friday's late plan to brunch') went unopened twice, so this one reassures and doesn't ask her to cancel anything."
+  },
+  {
+    "id": 5,
+    "text": "demo done 🎉 if you're getting takeout, order your fave now so dinner's here by 7 and the night is just couch + chill",
+    "when": "Fri Dec 18, 17:30 (sprint demo day, cycle day ~24). Also usable on any late-luteal day with 120+ meeting minutes. One tap: open DoorDash.",
+    "data_basis": "Late-night orders bunch up on stressful pre-period days: Nov 19 McDonald's 23:29, Nov 20 DoorDash 23:02 + 7-Eleven 23:08 and 23:19, Nov 23 DoorDash 22:34, Nov 24 Uber Eats 21:22. Late-luteal food spend averaged $64/day vs $54 the rest of the cycle. She rejected the swap nudge on Nov 22 ('just let me have my cookies'), so this keeps the treat and only moves the order earlier so it doesn't eat into sleep."
+  },
+  {
+    "id": 6,
+    "text": "not asking you to sleep at 11:30, promise 😅 want your chill playlist to auto-start at 12:15 tonight?",
+    "when": "First evening in Dec 18-22 (late luteal) after a night under 6h of sleep, at 18:00. Replaces the 22:45 wind-down nudge. One tap: schedule the playlist for 00:15, before her 00:30 quiet hours.",
+    "data_basis": "In-bed time is usually 01:00-02:00 on weeknights (latest 03:49), so the 22:45 nudge for a 23:30 wind-down was ignored 5 of 9 times and got 'i'm not tired at 11:30' twice (Nov 9, Dec 1). The only time she acted on it was the playlist (Nov 14). Late-luteal sleep averaged 343 min, down to 304 min on Nov 23 and 318 min on Nov 24 (need is 480). Spotify shows lo-fi/chill artists (lofi atelier, Rainroom Beats) every day."
+  },
+  {
+    "id": 7,
+    "text": "hot yoga feeling like a lot tonight? a 20-min walk w/ your lofi mix still counts, no streak lost 🚶‍♀️",
+    "when": "Mon Dec 21, 17:30 (cycle day ~27), only if no workout has started by 17:30 before the 18:30 hot yoga. Reuse on any late-luteal or day 1-2 yoga/pilates evening. One tap: start a walk workout + playlist.",
+    "data_basis": "No workouts logged Nov 15-27. She made only 2 of 8 scheduled hot yoga classes (skipped Nov 9, 16, 18, 23, 25, 30) and 1 of 5 pilates; run club skipped Nov 21 (cycle day 25). Steps fell to 1,500-1,736 on Nov 20, 22, 25. Persona: she skips workouts when premenstrual and likes 'movement that fits her energy'."
+  },
+  {
+    "id": 8,
+    "text": "period's likely ~dec 23-24, right in holiday travel. toss ibuprofen + iron in your bag now, day 1 take it at noon w/ food 💊",
+    "when": "Tue Dec 22, 18:00 (cycle day ~28). Then on the first day flow is logged, a reminder at 12:00 for ibuprofen with food and iron with something citrusy.",
+    "data_basis": "Period started Nov 25 (heavy flow + moderate cramps Nov 25-26) and overlapped with the Thanksgiving trip to San Antonio (bus booked Nov 24). Cycles of 28-29 days predict the next start Dec 23-24. The early-ibuprofen nudges were her best-rated: opened, 'helpful', acted on twice, with the note 'took it at 12 instead of 3, way better day'. The iron nudge was opened and acted on Nov 27. Iron adherence is about 40%, with ferritin 18 ng/mL in 2025."
+  }
+]

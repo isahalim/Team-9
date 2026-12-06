@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "text": "your watch noticed a rough week: short sleep + heart working harder than usual. hot yoga tonight could be a reset 🧘‍♀️ leave reminder at 6?",
+    "when": "Mon 2026-12-07 (cycle day ~13, late follicular), 17:30. Trigger: send only if 3-night avg HRV < 45 ms and resting HR >= 67 bpm (true on Dec 3-4). Skip if yoga already logged/cancelled.",
+    "data_basis": "Stress markers rose outside the usual premenstrual window: Dec 3-4 (cycle days 9-10) HRV 38-39 ms vs 47-49 ms on the same cycle days last cycle (Nov 5-6) and her 58 ms baseline; resting HR 68-69 vs 62 baseline; sleep 5.8h and 5.3h; Dec 4 sprint demo deadline. Hot yoga is on her calendar Mon/Wed 18:30 but only 2 of 8 calendared classes in 30 days were logged as workouts (Nov 11, Dec 2). Evening-window nudges were opened more often (3 of 4 at ~17:45) than midday ones (1 of 4)."
+  },
+  {
+    "id": 2,
+    "text": "heads up: sprint demo fri 12/18 lands in your pms week. block a focus hour wed or thu now so friday isn't a scramble?",
+    "when": "Mon 2026-12-14 (cycle day ~20), 17:30. One-tap action: add a 'focus block' to the work calendar on Wed 12/16 or Thu 12/17.",
+    "data_basis": "Sprint demo deadlines every second Friday (Nov 6, Nov 20, Dec 4) -> next is Dec 18, predicted cycle day ~24 (cycle started Nov 25; cycles 28-29 days). On the last demo that fell in late luteal (Nov 20, CD24): HRV 38 ms, sleep 5.8h, bloating + mood changes logged, 3 late-night food charges between 23:02 and 23:19. Late-luteal days averaged HRV 40 ms, resting HR 68.8, mood 1.75/5 vs 3.1 in follicular."
+  },
+  {
+    "id": 3,
+    "text": "therapy at 5:15 today. your check-ins have said 'drained + work' almost every day this month. want a note of that to bring up?",
+    "when": "Wed 2026-12-16 (cycle day ~22), 11:45, the day of her biweekly telehealth therapy (Nov 18, Dec 2 -> Dec 16). One-tap: open a note pre-filled with the pattern.",
+    "data_basis": "State of Mind logs: 'drained' + association 'work' on nearly every log Nov 6 - Dec 4, valence near 0 even in follicular phase, low of -0.91 on Nov 24. Persona: GAD-7 = 9, in therapy every 2 weeks; known stressors are VP design reviews and sprint deadlines."
+  },
+  {
+    "id": 4,
+    "text": "cozy weekend kit? queso, chips + cookies on h-e-b curbside, so the good stuff is already home when pms week hits 🍪",
+    "when": "Thu 2026-12-17 (cycle day ~23, just before late luteal), 17:30. One-tap: add to H-E-B cart. No calorie or swap language.",
+    "data_basis": "Late-luteal food/delivery spending was $64/day vs $45/day in follicular, with late-night orders (Nov 20 at 23:02, 23:08, 23:19; Nov 23 at 22:34) and 'salty'/'sweet'/'carbs' cravings logged Nov 21-25. Her last craving-swap nudge (Nov 22, dark chocolate + strawberries) was rated not helpful: 'just let me have my cookies'. Comfort foods from her profile: queso + chips, Insomnia cookies, boba, spicy ramen."
+  },
+  {
+    "id": 5,
+    "text": "demo's done 🎉 run club at 8 tmrw, or a slow lady bird lake walk if you're low. both count. want an alarm?",
+    "when": "Fri 2026-12-18 (cycle day ~24), 18:00, after the sprint demo. One-tap: set alarm for Sat run club.",
+    "data_basis": "Run club Saturdays 08:00: attended Nov 7, 14, 28 but skipped Nov 21 (cycle day 25: energy 1/5, mood 2/5, HRV 26 ms). Steps dropped to 1,500-4,900 on most late-luteal days (Nov 20-25). Profile: skips workouts premenstrually; welcomes 'movement that fits her energy'."
+  },
+  {
+    "id": 6,
+    "text": "short nights lately. no 11:30 bedtime talk, promise. want lo-fi to fade out at 12:30 so you drift a bit earlier tonight?",
+    "when": "Late luteal, Sat 2026-12-19 to Tue 2026-12-22 (cycle days ~25-28). Trigger: previous night < 6h sleep. Send 17:30-19:00 and schedule the playlist for 00:30 (not 23:30); max once in this window.",
+    "data_basis": "Late-luteal sleep averaged 5.7h vs 6.65h in follicular (need: 8h); 11 of 30 nights under 6h; bedtime usually 01:00-02:30. The old 22:45 nudge for a 23:30 wind-down was rejected twice: 'i'm not tired at 11:30'. Spotify shows late-night plays of lo-fi artists (lofi atelier, Rainroom Beats), and she did start the playlist once (Nov 14)."
+  },
+  {
+    "id": 7,
+    "text": "day 1 🩸 take ibuprofen with food now, before cramps peak. last time 12 instead of 3 made a 'way better day'. remind at 4?",
+    "when": "Cycle day 1 of next period (predicted ~Wed 2026-12-23 to Thu 12-24). Trigger: first MenstrualFlow log; send at 11:45 (or right away if logged later). Repeat on day 2 instead of any other nudge.",
+    "data_basis": "Nov 25-26 (CD1-2): heavy flow, moderate cramps, fatigue, mood 2/5 and valence -0.52 on day 1. Her pain-relief nudge was rated helpful both days, reminder set; feedback: 'took it at 12 instead of 3, way better day'. Earlier nudges went out at 17:45-18:20, after cramps peaked."
+  },
+  {
+    "id": 8,
+    "text": "back-to-back meetings + a short night. 10 min outside at lunch? the sun's out and your brain will thank you ☀️",
+    "when": "Office days (Tue/Thu) when the work calendar has 3+ meetings and the previous night was < 6h sleep; 11:45. Skip days with another nudge (max 1/day) and during late-luteal days already covered above.",
+    "data_basis": "Time in daylight often only 16-40 min/day (e.g. Nov 28: 16, Dec 3: 22). Low-HRV office days follow short nights: Dec 3 (sleep 5.8h, HRV 38), Nov 19 (5.9h, HRV 36, design review), Nov 12 (5.9h, HRV 44, mood 2). The persona lists design reviews with the VP and sprint deadlines as her main stressors."
+  }
+]

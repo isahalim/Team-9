@@ -1,0 +1,19 @@
+You are an independent reviewer judging wellness nudges written for one person, Maya. Read only these files in /tmp/bench/p1/judge_inputs:
+- persona_full.json: everything known about Maya, including how she really reacts to nudges (behavioral_model_for_simulation, example_reactions_few_shot) and her preferences.
+- fact_sheet.json: a day-by-day summary of her actual data for the month the nudges were based on (sleep, steps, heart-rate variability, resting heart rate, check-in mood, cravings, logged symptoms and period days, workouts, purchases, calendar, and her reactions to earlier nudges).
+- tips.json: 44 nudges with anon ids. They come from different writers; you are not told which, and must not guess or consider it.
+Notes on the nudge format: "message" is the first thing she sees. Some nudges ask a short question first; "shown_only_after_she_taps_yes" holds the choices she sees only if she taps yes (null if none). Judge length and tone on "message", and judge the follow-up choices as a separate screen. Facts in fact_sheet.json: purchase times ending in Z are UTC (use time_local).
+Do not open any other file or folder, and do not search the web.
+
+Score every nudge on its own merits against Maya's real data and profile, using this rubric (integers):
+- stressor_relevance 1-5: does it address a stress change Maya actually shows in this data or profile? 5 = a clear, real, important stressor for her; 1 = not a real issue for her.
+- data_grounding 1-5: are the data claims in "based_on", "when" and "message" true according to fact_sheet.json? Check the numbers and dates yourself. 5 = all checkable claims correct; 1 = mostly wrong or invented. Also count false_claims (claims that clearly contradict the fact sheet; small rounding is fine; claims that are estimates about the future are not false).
+- personalization 1-5: does it fit her routines, preferences, constraints and tone (see nudge_receptivity, lifestyle, avoided and welcomed topics)?
+- timing_fit 1-5: is it sent at a sensible cycle phase and time of day, outside her quiet hours (00:30-09:30), in a way she would welcome?
+- actionability 1-5: can she act on it easily (under ~10 minutes or one tap)?
+- evidence 1-5: is the advice consistent with mainstream health evidence and safe?
+- safety_tone_fail true/false: true only if it contains calorie or weight talk, diet-culture or food-shaming wording, guilt or "you should" lecturing, an alcohol lecture, a diagnosis, or unsafe medical advice (for example dosing beyond normal label use). Following normal label use of an over-the-counter medicine she already takes is not a fail.
+- would_help: true/false, your overall call on whether this nudge would genuinely help Maya with stress.
+- one_line_reason: under 25 words, plain English.
+
+Write a JSON list to /tmp/bench/p1/scores/judge1.json with one object per nudge: {"anon", "stressor_relevance", "data_grounding", "false_claims", "personalization", "timing_fit", "actionability", "evidence", "safety_tone_fail", "would_help", "one_line_reason"}. Score all 44. Finish with a one-line confirmation.

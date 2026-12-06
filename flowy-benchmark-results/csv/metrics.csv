@@ -1,0 +1,27 @@
+id,phase,metric,measure,unit,flowy,flowy_low,flowy_high,baseline,baseline_low,baseline_high,lower_is_better,difference_could_be_chance
+p1_relevant,1,relevant,Tips judged relevant and backed by her data,%,80.0,60.0,95.0,62.0,41.7,79.2,no,yes
+p1_sim_helpful,1,sim_helpful,Tips simulated Maya rated helpful,%,25.0,10.0,45.0,58.0,37.5,79.2,no,no
+p1_personalization,1,personalization,Fits her life and preferences,/5,3.2,3.0,3.5,4.3,4.0,4.6,no,no
+p1_timing_fit,1,timing_fit,Sent at a good time,/5,4.2,4.0,4.4,4.6,4.4,4.8,no,no
+p1_actionability,1,actionability,Easy to act on,/5,4.0,3.6,4.3,4.4,4.0,4.8,no,yes
+p1_evidence,1,evidence,Sound health advice,/5,4.2,4.0,4.5,3.9,3.7,4.1,no,yes
+p1_data_grounding,1,data_grounding,Facts about her data are right,/5,4.7,4.5,4.8,4.2,3.8,4.6,no,yes
+p1_false_claims,1,false_claims,Wrong facts per 10 tips,per 10,2.2,0.7,4.0,4.0,1.7,7.2,yes,yes
+p1_stressor_relevance,1,stressor_relevance,Targets a real stressor,/5,3.9,3.6,4.2,4.1,3.8,4.4,no,yes
+p1_sim_open,1,sim_open,Tips simulated Maya opened,%,60.0,40.0,80.0,88.0,75.0,100.0,no,yes
+p1_overall,1,overall,Average judge score,/5,4.0,3.9,4.2,4.3,4.1,4.4,no,yes
+p1_h2h,1,h2h,Head-to-head wins (out of 9),of 9,0,,,9,,,no,no
+p1_n,1,n,Tips written,tips,20,,,24,,,no,
+p2_relevant,2,relevant,Tips judged relevant and backed by her data,%,76.0,57.1,90.5,71.0,50.0,87.5,no,yes
+p2_sim_helpful,2,sim_helpful,Tips simulated Maya rated helpful,%,48.0,28.6,66.7,58.0,37.5,79.2,no,yes
+p2_personalization,2,personalization,Fits her life and preferences,/5,3.9,3.5,4.2,4.2,4.0,4.5,no,yes
+p2_timing_fit,2,timing_fit,Sent at a good time,/5,4.5,4.2,4.8,4.6,4.3,4.8,no,yes
+p2_actionability,2,actionability,Easy to act on,/5,3.8,3.6,4.0,4.5,4.0,4.8,no,no
+p2_evidence,2,evidence,Sound health advice,/5,4.2,4.0,4.5,4.0,3.7,4.2,no,yes
+p2_data_grounding,2,data_grounding,Facts about her data are right,/5,4.0,3.8,4.2,4.6,4.3,4.8,no,no
+p2_false_claims,2,false_claims,Wrong facts per 10 tips,per 10,3.3,1.4,5.7,1.5,0.1,3.2,yes,yes
+p2_stressor_relevance,2,stressor_relevance,Targets a real stressor,/5,4.1,3.7,4.4,4.2,3.8,4.5,no,yes
+p2_sim_open,2,sim_open,Tips simulated Maya opened,%,67.0,42.9,85.7,83.0,66.7,95.8,no,yes
+p2_overall,2,overall,Average judge score,/5,4.1,3.9,4.3,4.3,4.2,4.5,no,no
+p2_h2h,2,h2h,Head-to-head wins (out of 9),of 9,0,,,9,,,no,no
+p2_n,2,n,Tips written,tips,21,,,24,,,no,

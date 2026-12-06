@@ -1,0 +1,226 @@
+{
+ "reflection_items": {
+  "cycle_number": 3,
+  "items": [
+   {
+    "kind": "tip_rating",
+    "tip_id": "tip_36",
+    "picked_on": "2026-10-21",
+    "phase": "unknown",
+    "options": [
+     "helpful",
+     "neutral",
+     "not_helpful"
+    ]
+   },
+   {
+    "kind": "tip_rating",
+    "tip_id": "tip_34",
+    "picked_on": "2026-10-22",
+    "phase": "unknown",
+    "options": [
+     "helpful",
+     "neutral",
+     "not_helpful"
+    ]
+   },
+   {
+    "kind": "tip_rating",
+    "tip_id": "tip_16",
+    "picked_on": "2026-10-25",
+    "phase": "unknown",
+    "options": [
+     "helpful",
+     "neutral",
+     "not_helpful"
+    ]
+   },
+   {
+    "kind": "open_question",
+    "own_tips_allowed": true
+   },
+   {
+    "kind": "summary",
+    "cycle_rating_options": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "other_tips_offered": [
+   "tip_39",
+   "tip_35",
+   "tip_14",
+   "tip_08"
+  ],
+  "rating_options": [
+   "helpful",
+   "neutral",
+   "not_helpful"
+  ]
+ },
+ "tips_she_picked_this_month": [
+  {
+   "tip_id": "tip_07",
+   "text": "Put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes."
+  },
+  {
+   "tip_id": "tip_16",
+   "text": "Before bed, try 10 minutes of slow breathing or tensing and relaxing each muscle group."
+  },
+  {
+   "tip_id": "tip_17",
+   "text": "On cramp nights, use a warm water bottle before bed, then remove it before sleeping."
+  },
+  {
+   "tip_id": "tip_34",
+   "text": "Can't go out? Put on one song and dance or move around indoors."
+  },
+  {
+   "tip_id": "tip_36",
+   "text": "Try two minutes of slow breathing, making each breath out longer than the breath in."
+  }
+ ],
+ "tips_shown_not_picked": [
+  {
+   "tip_id": "tip_08",
+   "text": "Try 10 minutes of gentle stretching today, stopping if anything hurts more."
+  },
+  {
+   "tip_id": "tip_14",
+   "text": "Keep the same wake-up time every day this week, even after a rough night."
+  },
+  {
+   "tip_id": "tip_16",
+   "text": "Before bed, try 10 minutes of slow breathing or tensing and relaxing each muscle group."
+  },
+  {
+   "tip_id": "tip_35",
+   "text": "Plan one small thing you usually enjoy for later today and put it in your calendar."
+  },
+  {
+   "tip_id": "tip_39",
+   "text": "Take a self-kindness break: say to yourself what you'd tell a stressed friend."
+  }
+ ],
+ "pending_overrides": [],
+ "her_replies_this_month": [
+  {
+   "date": "2026-10-17",
+   "question_rule": "know_13",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-19",
+   "question_rule": "know_03",
+   "answer": "not_sure",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-19",
+   "question_rule": "know_03",
+   "answer": "no",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-20",
+   "question_rule": "know_14",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-21",
+   "question_rule": "know_10",
+   "answer": "yes",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-21",
+   "question_rule": "know_03",
+   "answer": "no",
+   "free_text": "i know i moved less, i'm bloated leave me alone"
+  },
+  {
+   "date": "2026-10-21",
+   "question_rule": "know_10",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-22",
+   "question_rule": "know_10",
+   "answer": "not_sure",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-22",
+   "question_rule": "know_12",
+   "answer": "yes",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-24",
+   "question_rule": "know_12",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-24",
+   "question_rule": "know_14",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-24",
+   "question_rule": "know_12",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-25",
+   "question_rule": "know_07",
+   "answer": "yes",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-26",
+   "question_rule": "know_20",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-26",
+   "question_rule": "know_07",
+   "answer": null,
+   "free_text": null
+  },
+  {
+   "date": "2026-10-28",
+   "question_rule": "know_04",
+   "answer": "yes",
+   "free_text": "heat pad is already on lol thx"
+  },
+  {
+   "date": "2026-10-28",
+   "question_rule": "know_04",
+   "answer": "yes",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-29",
+   "question_rule": "know_04",
+   "answer": "yes",
+   "free_text": null
+  },
+  {
+   "date": "2026-10-31",
+   "question_rule": "know_07",
+   "answer": "yes",
+   "free_text": null
+  }
+ ]
+}

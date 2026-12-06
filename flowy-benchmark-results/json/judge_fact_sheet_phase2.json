@@ -1,0 +1,2640 @@
+{
+ "notes": "Purchase times ending in Z are UTC; time_local gives her local time. Sleep on a date = the night ending that morning; sleep_start is when she fell asleep. Quiet hours (from profile): 00:30-09:30.",
+ "window": {
+  "start": "2026-11-05",
+  "end": "2026-12-04",
+  "days": 30,
+  "timezone": "America/Chicago",
+  "notes": [
+   "DST ended 2026-11-01 (offset -05:00 -> -06:00)",
+   "Thanksgiving 2026-11-26"
+  ]
+ },
+ "daily": [
+  {
+   "date": "2026-11-05",
+   "dow": "Thu",
+   "StepCount": 9651,
+   "AppleExerciseTime": 60,
+   "TimeInDaylight": 46,
+   "hrv_ms": 49.0,
+   "rhr": 64,
+   "sleep_h": 6.62,
+   "sleep_start": "00:55",
+   "health_symptoms": [],
+   "workouts": [
+    "Pilates"
+   ],
+   "state_of_mind": [
+    {
+     "valence": 0.46,
+     "valenceClassification": "slightlyPleasant",
+     "labels": [
+      "happy",
+      "confident"
+     ],
+     "associations": [
+      "friends"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 4,
+   "checkin_energy": 5,
+   "cravings": [
+    "sweet"
+   ],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 42.04,
+     "time": "2026-11-06T02:10:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-05 20:10 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 42.04,
+     "time": "2026-11-06T02:10:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-05 20:10 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Design review",
+    "Sprint planning",
+    "1:1 with lead",
+    "Pilates",
+    "Dinner with Alex"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-05T10:00:00-06:00"
+    ],
+    [
+     "Design review",
+     "2026-11-05T11:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-05T13:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-05T13:00:00-06:00"
+    ],
+    [
+     "Pilates",
+     "2026-11-05T07:30:00-06:00"
+    ],
+    [
+     "Dinner with Alex",
+     "2026-11-05T19:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 14.4,
+    "precip_chance": 0.04
+   },
+   "spotify_plays": 60,
+   "wrist_temp_c": 35.76
+  },
+  {
+   "date": "2026-11-06",
+   "dow": "Fri",
+   "StepCount": 5717,
+   "AppleExerciseTime": 6,
+   "TimeInDaylight": 48,
+   "hrv_ms": 47.1,
+   "rhr": 66,
+   "sleep_h": 6.17,
+   "sleep_start": "01:37",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.03,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [
+    "salty"
+   ],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 34.27,
+     "time": "2026-11-07T00:33:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-06 18:33 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 34.27,
+     "time": "2026-11-07T00:33:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-06 18:33 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Sprint planning",
+    "Sprint planning",
+    "Sprint demo (deadline)",
+    "Trivia night"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-06T10:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-06T11:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-06T13:00:00-06:00"
+    ],
+    [
+     "Sprint demo (deadline)",
+     "2026-11-06T15:00:00-06:00"
+    ],
+    [
+     "Trivia night",
+     "2026-11-06T19:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 27.7,
+    "precip_chance": 0.07
+   },
+   "spotify_plays": 42,
+   "wrist_temp_c": 35.73
+  },
+  {
+   "date": "2026-11-07",
+   "dow": "Sat",
+   "StepCount": 7854,
+   "AppleExerciseTime": 37,
+   "TimeInDaylight": 68,
+   "hrv_ms": 53.2,
+   "rhr": 65,
+   "sleep_h": 7.58,
+   "sleep_start": "02:45",
+   "health_symptoms": [],
+   "workouts": [
+    "Running"
+   ],
+   "state_of_mind": [
+    {
+     "valence": 0.04,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 27.81,
+     "time": "2026-11-08T00:31:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-07 18:31 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 27.81,
+     "time": "2026-11-08T00:31:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-07 18:31 local"
+    }
+   ],
+   "calendar": [
+    "Run club"
+   ],
+   "calendar_times": [
+    [
+     "Run club",
+     "2026-11-07T08:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "PartlyCloudy",
+    "temp_max_c": 22.0,
+    "precip_chance": 0.07
+   },
+   "spotify_plays": 31,
+   "wrist_temp_c": 35.77
+  },
+  {
+   "date": "2026-11-08",
+   "dow": "Sun",
+   "StepCount": 5263,
+   "AppleExerciseTime": 5,
+   "TimeInDaylight": 47,
+   "hrv_ms": 64.5,
+   "rhr": 64,
+   "sleep_h": 8.62,
+   "sleep_start": "04:09",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.52,
+     "valenceClassification": "unpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 2,
+   "checkin_energy": 4,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 12.44,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 36.49,
+     "time": "2026-11-09T04:08:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-08 22:08 local"
+    },
+    {
+     "merchant": "H-E-B",
+     "amount": 99.03,
+     "time": null,
+     "category": "FOOD_AND_DRINK_GROCERIES"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 12.44,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 36.49,
+     "time": "2026-11-09T04:08:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-08 22:08 local"
+    },
+    {
+     "merchant": "H-E-B",
+     "amount": 99.03,
+     "time": null,
+     "category": "FOOD_AND_DRINK_GROCERIES"
+    }
+   ],
+   "calendar": [
+    "Dinner with Alex"
+   ],
+   "calendar_times": [
+    [
+     "Dinner with Alex",
+     "2026-11-08T19:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Rain",
+    "temp_max_c": 22.2,
+    "precip_chance": 0.81
+   },
+   "spotify_plays": 39,
+   "wrist_temp_c": 35.69
+  },
+  {
+   "date": "2026-11-09",
+   "dow": "Mon",
+   "StepCount": 5552,
+   "AppleExerciseTime": 6,
+   "TimeInDaylight": 52,
+   "hrv_ms": 52.8,
+   "rhr": 65,
+   "sleep_h": 7.08,
+   "sleep_start": "01:08",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.55,
+     "valenceClassification": "pleasant",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 4,
+   "checkin_energy": 3,
+   "cravings": [
+    "caffeine"
+   ],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 27.4,
+     "time": "2026-11-10T01:37:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-09 19:37 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 26.46,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 27.4,
+     "time": "2026-11-10T01:37:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-09 19:37 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 26.46,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-09T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-09T11:00:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-09T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 25.0,
+    "precip_chance": 0.12
+   },
+   "spotify_plays": 32,
+   "wrist_temp_c": 35.89
+  },
+  {
+   "date": "2026-11-10",
+   "dow": "Tue",
+   "StepCount": 9013,
+   "AppleExerciseTime": 10,
+   "TimeInDaylight": 33,
+   "hrv_ms": 58.0,
+   "rhr": 66,
+   "sleep_h": 7.0,
+   "sleep_start": "01:17",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.12,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 36.17,
+     "time": "2026-11-11T03:37:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-10 21:37 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 36.17,
+     "time": "2026-11-11T03:37:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-10 21:37 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "Design review",
+    "Sprint planning"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-10T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-10T11:00:00-06:00"
+    ],
+    [
+     "Design review",
+     "2026-11-10T14:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-10T15:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 18.9,
+    "precip_chance": 0.04
+   },
+   "spotify_plays": 69,
+   "wrist_temp_c": 35.91
+  },
+  {
+   "date": "2026-11-11",
+   "dow": "Wed",
+   "StepCount": 7343,
+   "AppleExerciseTime": 68,
+   "TimeInDaylight": 37,
+   "hrv_ms": 63.5,
+   "rhr": 66,
+   "sleep_h": 6.58,
+   "sleep_start": "01:33",
+   "health_symptoms": [],
+   "workouts": [
+    "Yoga"
+   ],
+   "state_of_mind": [
+    {
+     "valence": -0.0,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 41.61,
+     "time": "2026-11-12T05:22:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-11 23:22 local"
+    },
+    {
+     "merchant": "Uber Eats",
+     "amount": 33.14,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 41.61,
+     "time": "2026-11-12T05:22:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-11 23:22 local"
+    },
+    {
+     "merchant": "Uber Eats",
+     "amount": 33.14,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Sprint planning",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-11T10:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-11T16:00:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-11T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 13.3,
+    "precip_chance": 0.08
+   },
+   "spotify_plays": 45,
+   "wrist_temp_c": 35.64
+  },
+  {
+   "date": "2026-11-12",
+   "dow": "Thu",
+   "StepCount": 3712,
+   "AppleExerciseTime": 4,
+   "TimeInDaylight": 39,
+   "hrv_ms": 44.2,
+   "rhr": 66,
+   "sleep_h": 5.87,
+   "sleep_start": "01:38",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.4,
+     "valenceClassification": "slightlyUnpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 2,
+   "checkin_energy": 2,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 48.87,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 48.87,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "1:1 with lead",
+    "Figma crit",
+    "Pilates"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-12T10:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-12T14:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-12T15:00:00-06:00"
+    ],
+    [
+     "Pilates",
+     "2026-11-12T07:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Rain",
+    "temp_max_c": 22.1,
+    "precip_chance": 0.78
+   },
+   "spotify_plays": 42,
+   "wrist_temp_c": 35.87
+  },
+  {
+   "date": "2026-11-13",
+   "dow": "Fri",
+   "StepCount": 7062,
+   "AppleExerciseTime": 7,
+   "TimeInDaylight": 31,
+   "hrv_ms": 51.2,
+   "rhr": 70,
+   "sleep_h": 5.47,
+   "sleep_start": "02:23",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [],
+   "checkin_mood": null,
+   "checkin_energy": null,
+   "cravings": null,
+   "purchases": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 11.9,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 11.9,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "1:1 with lead"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-13T10:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-13T15:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 25.0,
+    "precip_chance": 0.15
+   },
+   "spotify_plays": 47,
+   "wrist_temp_c": 36.19
+  },
+  {
+   "date": "2026-11-14",
+   "dow": "Sat",
+   "StepCount": 9601,
+   "AppleExerciseTime": 49,
+   "TimeInDaylight": 33,
+   "hrv_ms": 27.2,
+   "rhr": 67,
+   "sleep_h": 6.82,
+   "sleep_start": "03:53",
+   "health_symptoms": [],
+   "workouts": [
+    "Running"
+   ],
+   "state_of_mind": [],
+   "checkin_mood": null,
+   "checkin_energy": null,
+   "cravings": null,
+   "purchases": [
+    {
+     "merchant": "Whataburger",
+     "amount": 23.36,
+     "time": "2026-11-14T18:50:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-14 12:50 local"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 16.14,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "Whataburger",
+     "amount": 23.36,
+     "time": "2026-11-14T18:50:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-14 12:50 local"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 16.14,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "calendar": [
+    "Run club"
+   ],
+   "calendar_times": [
+    [
+     "Run club",
+     "2026-11-14T08:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 16.3,
+    "precip_chance": 0.06
+   },
+   "spotify_plays": 39,
+   "wrist_temp_c": 36.28
+  },
+  {
+   "date": "2026-11-15",
+   "dow": "Sun",
+   "StepCount": 4610,
+   "AppleExerciseTime": 5,
+   "TimeInDaylight": 51,
+   "hrv_ms": 48.6,
+   "rhr": 66,
+   "sleep_h": 7.37,
+   "sleep_start": "02:14",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.58,
+     "valenceClassification": "pleasant",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 4,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 31.86,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.96,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "Uber Eats",
+     "amount": 32.34,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "H-E-B",
+     "amount": 61.79,
+     "time": "2026-11-15T17:30:00Z",
+     "category": "FOOD_AND_DRINK_GROCERIES",
+     "time_local": "2026-11-15 11:30 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 31.86,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.96,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "Uber Eats",
+     "amount": 32.34,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "H-E-B",
+     "amount": 61.79,
+     "time": "2026-11-15T17:30:00Z",
+     "category": "FOOD_AND_DRINK_GROCERIES",
+     "time_local": "2026-11-15 11:30 local"
+    }
+   ],
+   "calendar": [],
+   "calendar_times": [],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 22.2,
+    "precip_chance": 0.08
+   },
+   "spotify_plays": 49,
+   "wrist_temp_c": 36.19
+  },
+  {
+   "date": "2026-11-16",
+   "dow": "Mon",
+   "StepCount": 2802,
+   "AppleExerciseTime": 3,
+   "TimeInDaylight": 56,
+   "hrv_ms": 46.3,
+   "rhr": 69,
+   "sleep_h": 5.97,
+   "sleep_start": "01:30",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.03,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 36.21,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 36.21,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "1:1 with lead",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-16T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-16T14:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-16T16:00:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-16T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 17.9,
+    "precip_chance": 0.12
+   },
+   "spotify_plays": 47,
+   "wrist_temp_c": 36.22
+  },
+  {
+   "date": "2026-11-17",
+   "dow": "Tue",
+   "StepCount": 8278,
+   "AppleExerciseTime": 9,
+   "TimeInDaylight": 40,
+   "hrv_ms": 48.9,
+   "rhr": 69,
+   "sleep_h": 6.35,
+   "sleep_start": "01:16",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.02,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 33.69,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.71,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 33.69,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.71,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "User interview",
+    "Figma crit"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-17T10:00:00-06:00"
+    ],
+    [
+     "User interview",
+     "2026-11-17T14:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-17T15:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 22.3,
+    "precip_chance": 0.13
+   },
+   "spotify_plays": 56,
+   "wrist_temp_c": 36.15
+  },
+  {
+   "date": "2026-11-18",
+   "dow": "Wed",
+   "StepCount": 5233,
+   "AppleExerciseTime": 5,
+   "TimeInDaylight": 99,
+   "hrv_ms": 39.6,
+   "rhr": 66,
+   "sleep_h": 6.32,
+   "sleep_start": "01:45",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.03,
+     "valenceClassification": "neutral",
+     "labels": [
+      "calm",
+      "content"
+     ],
+     "associations": [
+      "friends"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 2,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 33.72,
+     "time": "2026-11-19T02:21:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-18 20:21 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.69,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 33.72,
+     "time": "2026-11-19T02:21:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-18 20:21 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.69,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "User interview",
+    "1:1 with lead",
+    "Therapy (telehealth)",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-18T10:00:00-06:00"
+    ],
+    [
+     "User interview",
+     "2026-11-18T11:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-18T14:00:00-06:00"
+    ],
+    [
+     "Therapy (telehealth)",
+     "2026-11-18T17:15:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-18T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "PartlyCloudy",
+    "temp_max_c": 22.2,
+    "precip_chance": 0.0
+   },
+   "spotify_plays": 39,
+   "wrist_temp_c": 36.03
+  },
+  {
+   "date": "2026-11-19",
+   "dow": "Thu",
+   "StepCount": 6521,
+   "AppleExerciseTime": 7,
+   "TimeInDaylight": 30,
+   "hrv_ms": 36.0,
+   "rhr": 66,
+   "sleep_h": 5.93,
+   "sleep_start": "01:24",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [],
+   "checkin_mood": null,
+   "checkin_energy": null,
+   "cravings": null,
+   "purchases": [
+    {
+     "merchant": "McDonald's",
+     "amount": 23.82,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "McDonald's",
+     "amount": 19.12,
+     "time": "2026-11-20T05:29:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-19 23:29 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "McDonald's",
+     "amount": 23.82,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "McDonald's",
+     "amount": 19.12,
+     "time": "2026-11-20T05:29:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-19 23:29 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Design review",
+    "Pilates"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-19T10:00:00-06:00"
+    ],
+    [
+     "Design review",
+     "2026-11-19T14:00:00-06:00"
+    ],
+    [
+     "Pilates",
+     "2026-11-19T07:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 20.5,
+    "precip_chance": 0.07
+   },
+   "spotify_plays": 57,
+   "wrist_temp_c": 36.03
+  },
+  {
+   "date": "2026-11-20",
+   "dow": "Fri",
+   "StepCount": 1500,
+   "AppleExerciseTime": 1,
+   "TimeInDaylight": 69,
+   "hrv_ms": 38.1,
+   "rhr": 69,
+   "sleep_h": 5.82,
+   "sleep_start": "02:12",
+   "health_symptoms": [
+    "Bloating=mild",
+    "MoodChanges=mild"
+   ],
+   "workouts": [],
+   "state_of_mind": [],
+   "checkin_mood": null,
+   "checkin_energy": null,
+   "cravings": null,
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 32.06,
+     "time": "2026-11-21T05:02:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-20 23:02 local"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 9.93,
+     "time": "2026-11-21T05:19:00Z",
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES",
+     "time_local": "2026-11-20 23:19 local"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 13.4,
+     "time": "2026-11-21T05:08:00Z",
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES",
+     "time_local": "2026-11-20 23:08 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 32.06,
+     "time": "2026-11-21T05:02:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-20 23:02 local"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 9.93,
+     "time": "2026-11-21T05:19:00Z",
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES",
+     "time_local": "2026-11-20 23:19 local"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 13.4,
+     "time": "2026-11-21T05:08:00Z",
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES",
+     "time_local": "2026-11-20 23:08 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Design review",
+    "Sprint demo (deadline)",
+    "User interview"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-20T10:00:00-06:00"
+    ],
+    [
+     "Design review",
+     "2026-11-20T14:00:00-06:00"
+    ],
+    [
+     "Sprint demo (deadline)",
+     "2026-11-20T15:00:00-06:00"
+    ],
+    [
+     "User interview",
+     "2026-11-20T16:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "PartlyCloudy",
+    "temp_max_c": 17.2,
+    "precip_chance": 0.12
+   },
+   "spotify_plays": 30,
+   "wrist_temp_c": 36.36
+  },
+  {
+   "date": "2026-11-21",
+   "dow": "Sat",
+   "StepCount": 4163,
+   "AppleExerciseTime": 4,
+   "TimeInDaylight": 20,
+   "hrv_ms": 25.8,
+   "rhr": 70,
+   "sleep_h": 6.23,
+   "sleep_start": "02:33",
+   "health_symptoms": [
+    "BreastPain=moderate",
+    "MoodChanges=mild"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.45,
+     "valenceClassification": "slightlyUnpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 2,
+   "checkin_energy": 1,
+   "cravings": [
+    "salty"
+   ],
+   "purchases": [
+    {
+     "merchant": "Whataburger",
+     "amount": 20.23,
+     "time": "2026-11-21T18:31:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-21 12:31 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.16,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "Whataburger",
+     "amount": 20.23,
+     "time": "2026-11-21T18:31:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-21 12:31 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.16,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Run club",
+    "Trivia night"
+   ],
+   "calendar_times": [
+    [
+     "Run club",
+     "2026-11-21T08:00:00-06:00"
+    ],
+    [
+     "Trivia night",
+     "2026-11-21T21:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Rain",
+    "temp_max_c": 18.6,
+    "precip_chance": 0.83
+   },
+   "spotify_plays": 33,
+   "wrist_temp_c": 36.18
+  },
+  {
+   "date": "2026-11-22",
+   "dow": "Sun",
+   "StepCount": 1736,
+   "AppleExerciseTime": 1,
+   "TimeInDaylight": 40,
+   "hrv_ms": 55.0,
+   "rhr": 68,
+   "sleep_h": 6.2,
+   "sleep_start": "03:20",
+   "health_symptoms": [
+    "BreastPain=moderate",
+    "MoodChanges=moderate"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.45,
+     "valenceClassification": "slightlyUnpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 2,
+   "checkin_energy": 3,
+   "cravings": [
+    "salty"
+   ],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 27.71,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.25,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 27.71,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 20.25,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [],
+   "calendar_times": [],
+   "weather": {
+    "condition": "PartlyCloudy",
+    "temp_max_c": 19.4,
+    "precip_chance": 0.1
+   },
+   "spotify_plays": 39,
+   "wrist_temp_c": 36.26
+  },
+  {
+   "date": "2026-11-23",
+   "dow": "Mon",
+   "StepCount": 3325,
+   "AppleExerciseTime": 3,
+   "TimeInDaylight": 30,
+   "hrv_ms": 45.3,
+   "rhr": 70,
+   "sleep_h": 5.07,
+   "sleep_start": "01:48",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.46,
+     "valenceClassification": "slightlyUnpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 2,
+   "checkin_energy": 1,
+   "cravings": [
+    "salty",
+    "sweet"
+   ],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 39.48,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 17.47,
+     "time": "2026-11-23T19:18:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-23 13:18 local"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 46.23,
+     "time": "2026-11-24T04:34:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-23 22:34 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 39.48,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 17.47,
+     "time": "2026-11-23T19:18:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-23 13:18 local"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 46.23,
+     "time": "2026-11-24T04:34:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-11-23 22:34 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "1:1 with lead",
+    "User interview",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-23T10:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-23T13:00:00-06:00"
+    ],
+    [
+     "User interview",
+     "2026-11-23T16:00:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-23T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 13.5,
+    "precip_chance": 0.09
+   },
+   "spotify_plays": 56,
+   "wrist_temp_c": 36.12
+  },
+  {
+   "date": "2026-11-24",
+   "dow": "Tue",
+   "StepCount": 4864,
+   "AppleExerciseTime": 5,
+   "TimeInDaylight": 65,
+   "hrv_ms": 37.6,
+   "rhr": 67,
+   "sleep_h": 5.3,
+   "sleep_start": "01:16",
+   "health_symptoms": [
+    "Bloating=mild",
+    "BreastPain=moderate",
+    "MoodChanges=mild"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.91,
+     "valenceClassification": "veryUnpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 1,
+   "checkin_energy": 2,
+   "cravings": [
+    "sweet",
+    "carbs"
+   ],
+   "purchases": [
+    {
+     "merchant": "Uber Eats",
+     "amount": 35.64,
+     "time": "2026-11-25T03:22:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-24 21:22 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 24.04,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 15.36,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "Uber Eats",
+     "amount": 35.64,
+     "time": "2026-11-25T03:22:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-24 21:22 local"
+    },
+    {
+     "merchant": "Whataburger",
+     "amount": 24.04,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 15.36,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "Figma crit",
+    "Book bus to San Antonio"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-24T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-24T14:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-24T15:00:00-06:00"
+    ],
+    [
+     "Book bus to San Antonio",
+     "2026-11-24T16:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 18.9,
+    "precip_chance": 0.11
+   },
+   "spotify_plays": 61,
+   "wrist_temp_c": 36.25
+  },
+  {
+   "date": "2026-11-25",
+   "dow": "Wed",
+   "StepCount": 1500,
+   "AppleExerciseTime": 1,
+   "TimeInDaylight": 32,
+   "hrv_ms": 45.5,
+   "rhr": 67,
+   "sleep_h": 5.93,
+   "sleep_start": "01:59",
+   "health_symptoms": [
+    "AbdominalCramps=moderate",
+    "Fatigue=moderate",
+    "MenstrualFlow=heavy"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.52,
+     "valenceClassification": "unpleasant",
+     "labels": [
+      "irritated",
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 2,
+   "checkin_energy": 1,
+   "cravings": [
+    "carbs"
+   ],
+   "purchases": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 12.54,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 12.54,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "1:1 with lead",
+    "Sprint planning",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-25T10:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-11-25T11:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-25T15:00:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-25T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 23.8,
+    "precip_chance": 0.11
+   },
+   "spotify_plays": 42,
+   "wrist_temp_c": 35.88
+  },
+  {
+   "date": "2026-11-26",
+   "dow": "Thu",
+   "StepCount": 4625,
+   "AppleExerciseTime": 5,
+   "TimeInDaylight": 59,
+   "hrv_ms": 38.0,
+   "rhr": 67,
+   "sleep_h": 5.87,
+   "sleep_start": "00:51",
+   "health_symptoms": [
+    "AbdominalCramps=moderate",
+    "Fatigue=moderate",
+    "MenstrualFlow=heavy"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.24,
+     "valenceClassification": "slightlyPleasant",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 1,
+   "cravings": [
+    "sweet"
+   ],
+   "purchases": [],
+   "food_delivery_or_snack_buys": [],
+   "calendar": [
+    "Pilates",
+    "Thanksgiving at Mom's (San Antonio)"
+   ],
+   "calendar_times": [
+    [
+     "Pilates",
+     "2026-11-26T07:30:00-06:00"
+    ],
+    [
+     "Thanksgiving at Mom's (San Antonio)",
+     "2026-11-26T14:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 18.5,
+    "precip_chance": 0.05
+   },
+   "spotify_plays": 53,
+   "wrist_temp_c": 35.87
+  },
+  {
+   "date": "2026-11-27",
+   "dow": "Fri",
+   "StepCount": 2348,
+   "AppleExerciseTime": 2,
+   "TimeInDaylight": 30,
+   "hrv_ms": 46.1,
+   "rhr": 67,
+   "sleep_h": 6.25,
+   "sleep_start": "02:11",
+   "health_symptoms": [
+    "AbdominalCramps=mild",
+    "MenstrualFlow=medium"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.09,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 4,
+   "cravings": [
+    "sweet"
+   ],
+   "purchases": [],
+   "food_delivery_or_snack_buys": [],
+   "calendar": [],
+   "calendar_times": [],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 19.5,
+    "precip_chance": 0.12
+   },
+   "spotify_plays": 39,
+   "wrist_temp_c": 35.71
+  },
+  {
+   "date": "2026-11-28",
+   "dow": "Sat",
+   "StepCount": 7772,
+   "AppleExerciseTime": 43,
+   "TimeInDaylight": 16,
+   "hrv_ms": 43.9,
+   "rhr": 66,
+   "sleep_h": 6.37,
+   "sleep_start": "02:26",
+   "health_symptoms": [
+    "MenstrualFlow=light"
+   ],
+   "workouts": [
+    "Running"
+   ],
+   "state_of_mind": [
+    {
+     "valence": 0.05,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 2,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 40.15,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "Uber Eats",
+     "amount": 31.42,
+     "time": "2026-11-29T04:08:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-28 22:08 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 40.15,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "Uber Eats",
+     "amount": 31.42,
+     "time": "2026-11-29T04:08:00Z",
+     "category": "FOOD_AND_DRINK_RESTAURANT",
+     "time_local": "2026-11-28 22:08 local"
+    }
+   ],
+   "calendar": [
+    "Run club",
+    "Drinks w/ friends"
+   ],
+   "calendar_times": [
+    [
+     "Run club",
+     "2026-11-28T08:00:00-06:00"
+    ],
+    [
+     "Drinks w/ friends",
+     "2026-11-28T20:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Rain",
+    "temp_max_c": 21.9,
+    "precip_chance": 0.64
+   },
+   "spotify_plays": 23,
+   "wrist_temp_c": 35.69
+  },
+  {
+   "date": "2026-11-29",
+   "dow": "Sun",
+   "StepCount": 2107,
+   "AppleExerciseTime": 2,
+   "TimeInDaylight": 34,
+   "hrv_ms": 55.2,
+   "rhr": 64,
+   "sleep_h": 7.92,
+   "sleep_start": "02:16",
+   "health_symptoms": [
+    "MenstrualFlow=light"
+   ],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.02,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 4,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "McDonald's",
+     "amount": 20.65,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "McDonald's",
+     "amount": 20.65,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [],
+   "calendar_times": [],
+   "weather": {
+    "condition": "Rain",
+    "temp_max_c": 21.7,
+    "precip_chance": 0.88
+   },
+   "spotify_plays": 48,
+   "wrist_temp_c": 35.83
+  },
+  {
+   "date": "2026-11-30",
+   "dow": "Mon",
+   "StepCount": 7373,
+   "AppleExerciseTime": 8,
+   "TimeInDaylight": 23,
+   "hrv_ms": 37.0,
+   "rhr": 63,
+   "sleep_h": 6.6,
+   "sleep_start": "00:57",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.05,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 11.52,
+     "time": "2026-12-01T05:47:00Z",
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES",
+     "time_local": "2026-11-30 23:47 local"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 38.77,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "7-Eleven",
+     "amount": 11.52,
+     "time": "2026-12-01T05:47:00Z",
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES",
+     "time_local": "2026-11-30 23:47 local"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 38.77,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "Sprint planning",
+    "Figma crit",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-11-30T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-30T13:00:00-06:00"
+    ],
+    [
+     "Sprint planning",
+     "2026-11-30T14:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-11-30T16:00:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-11-30T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 19.8,
+    "precip_chance": 0.13
+   },
+   "spotify_plays": 44,
+   "wrist_temp_c": 35.77
+  },
+  {
+   "date": "2026-12-01",
+   "dow": "Tue",
+   "StepCount": 9624,
+   "AppleExerciseTime": 10,
+   "TimeInDaylight": 67,
+   "hrv_ms": 54.6,
+   "rhr": 65,
+   "sleep_h": 6.17,
+   "sleep_start": "01:58",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.05,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 2,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 37.18,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 12.98,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    },
+    {
+     "merchant": "McDonald's",
+     "amount": 20.52,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 37.18,
+     "time": null,
+     "category": "FOOD_AND_DRINK_RESTAURANT"
+    },
+    {
+     "merchant": "7-Eleven",
+     "amount": 12.98,
+     "time": null,
+     "category": "GENERAL_MERCHANDISE_CONVENIENCE_STORES"
+    },
+    {
+     "merchant": "McDonald's",
+     "amount": 20.52,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Design review",
+    "1:1 with lead"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-12-01T10:00:00-06:00"
+    ],
+    [
+     "Design review",
+     "2026-12-01T11:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-12-01T13:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 23.2,
+    "precip_chance": 0.13
+   },
+   "spotify_plays": 61,
+   "wrist_temp_c": 35.89
+  },
+  {
+   "date": "2026-12-02",
+   "dow": "Wed",
+   "StepCount": 5992,
+   "AppleExerciseTime": 71,
+   "TimeInDaylight": 73,
+   "hrv_ms": 48.8,
+   "rhr": 64,
+   "sleep_h": 6.48,
+   "sleep_start": "01:49",
+   "health_symptoms": [],
+   "workouts": [
+    "Yoga"
+   ],
+   "state_of_mind": [
+    {
+     "valence": 0.05,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 45.08,
+     "time": "2026-12-03T05:01:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-12-02 23:01 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 45.08,
+     "time": "2026-12-03T05:01:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-12-02 23:01 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "Therapy (telehealth)",
+    "Hot yoga"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-12-02T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-12-02T13:00:00-06:00"
+    ],
+    [
+     "Therapy (telehealth)",
+     "2026-12-02T17:15:00-06:00"
+    ],
+    [
+     "Hot yoga",
+     "2026-12-02T18:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "Clear",
+    "temp_max_c": 18.9,
+    "precip_chance": 0.02
+   },
+   "spotify_plays": 36,
+   "wrist_temp_c": 35.73
+  },
+  {
+   "date": "2026-12-03",
+   "dow": "Thu",
+   "StepCount": 8645,
+   "AppleExerciseTime": 9,
+   "TimeInDaylight": 22,
+   "hrv_ms": 38.4,
+   "rhr": 68,
+   "sleep_h": 5.83,
+   "sleep_start": "00:17",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": 0.07,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 2,
+   "cravings": [
+    "sweet"
+   ],
+   "purchases": [
+    {
+     "merchant": "DoorDash",
+     "amount": 47.69,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 9.99,
+     "time": null,
+     "category": "GENERAL_SERVICES_OTHER_GENERAL_SERVICES"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "DoorDash",
+     "amount": 47.69,
+     "time": null,
+     "category": "FOOD_AND_DRINK_FAST_FOOD"
+    },
+    {
+     "merchant": "DoorDash",
+     "amount": 9.99,
+     "time": null,
+     "category": "GENERAL_SERVICES_OTHER_GENERAL_SERVICES"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "Figma crit",
+    "Pilates"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-12-03T10:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-12-03T11:00:00-06:00"
+    ],
+    [
+     "Pilates",
+     "2026-12-03T07:30:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "MostlyCloudy",
+    "temp_max_c": 17.7,
+    "precip_chance": 0.08
+   },
+   "spotify_plays": 58,
+   "wrist_temp_c": 35.76
+  },
+  {
+   "date": "2026-12-04",
+   "dow": "Fri",
+   "StepCount": 4021,
+   "AppleExerciseTime": 4,
+   "TimeInDaylight": 88,
+   "hrv_ms": 38.8,
+   "rhr": 69,
+   "sleep_h": 5.35,
+   "sleep_start": "01:51",
+   "health_symptoms": [],
+   "workouts": [],
+   "state_of_mind": [
+    {
+     "valence": -0.09,
+     "valenceClassification": "neutral",
+     "labels": [
+      "drained"
+     ],
+     "associations": [
+      "work"
+     ],
+     "kind": "dailyMood"
+    }
+   ],
+   "checkin_mood": 3,
+   "checkin_energy": 3,
+   "cravings": [],
+   "purchases": [
+    {
+     "merchant": "Whataburger",
+     "amount": 22.91,
+     "time": "2026-12-05T05:27:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-12-04 23:27 local"
+    }
+   ],
+   "food_delivery_or_snack_buys": [
+    {
+     "merchant": "Whataburger",
+     "amount": 22.91,
+     "time": "2026-12-05T05:27:00Z",
+     "category": "FOOD_AND_DRINK_FAST_FOOD",
+     "time_local": "2026-12-04 23:27 local"
+    }
+   ],
+   "calendar": [
+    "Design team standup",
+    "1:1 with lead",
+    "Figma crit",
+    "Sprint demo (deadline)"
+   ],
+   "calendar_times": [
+    [
+     "Design team standup",
+     "2026-12-04T10:00:00-06:00"
+    ],
+    [
+     "1:1 with lead",
+     "2026-12-04T11:00:00-06:00"
+    ],
+    [
+     "Figma crit",
+     "2026-12-04T15:00:00-06:00"
+    ],
+    [
+     "Sprint demo (deadline)",
+     "2026-12-04T15:00:00-06:00"
+    ]
+   ],
+   "weather": {
+    "condition": "PartlyCloudy",
+    "temp_max_c": 17.0,
+    "precip_chance": 0.12
+   },
+   "spotify_plays": 40,
+   "wrist_temp_c": 35.81
+  }
+ ],
+ "earlier_nudge_responses": [
+  {
+   "date": "2026-11-09",
+   "cycle_day": 13,
+   "phase": "ovulatory",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": true,
+   "helpful_response": "no",
+   "action_taken": false,
+   "free_text_feedback": "i'm not tired at 11:30",
+   "sent_at": "2026-11-09T22:45:00-06:00"
+  },
+  {
+   "date": "2026-11-10",
+   "cycle_day": 14,
+   "phase": "ovulatory",
+   "nudge_type": "movement_high_energy",
+   "text": "Energy usually peaks for you this week \u2728 run club Saturday?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-10T12:15:00-06:00"
+  },
+  {
+   "date": "2026-11-12",
+   "cycle_day": 16,
+   "phase": "luteal",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-12T22:45:00-06:00"
+  },
+  {
+   "date": "2026-11-14",
+   "cycle_day": 18,
+   "phase": "luteal",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": true,
+   "helpful_response": "no_answer",
+   "action_taken": true,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-14T22:45:00-06:00"
+  },
+  {
+   "date": "2026-11-16",
+   "cycle_day": 20,
+   "phase": "luteal",
+   "nudge_type": "social_planning",
+   "text": "Heads up: next week is usually your low-energy week. Maybe move Friday's late plan to brunch?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-16T12:05:00-06:00"
+  },
+  {
+   "date": "2026-11-18",
+   "cycle_day": 22,
+   "phase": "luteal",
+   "nudge_type": "social_planning",
+   "text": "Heads up: next week is usually your low-energy week. Maybe move Friday's late plan to brunch?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-18T12:15:00-06:00"
+  },
+  {
+   "date": "2026-11-19",
+   "cycle_day": 23,
+   "phase": "luteal",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": true,
+   "helpful_response": "yes",
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-19T22:45:00-06:00"
+  },
+  {
+   "date": "2026-11-21",
+   "cycle_day": 25,
+   "phase": "luteal",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-21T22:45:00-06:00"
+  },
+  {
+   "date": "2026-11-22",
+   "cycle_day": 26,
+   "phase": "luteal",
+   "nudge_type": "craving_swap",
+   "text": "Craving something sweet tonight? Totally normal this week. Dark chocolate + strawberries from H-E-B could hit the spot \ud83c\udf53",
+   "opened": true,
+   "helpful_response": "no",
+   "action_taken": false,
+   "free_text_feedback": "just let me have my cookies",
+   "sent_at": "2026-11-22T12:05:00-06:00"
+  },
+  {
+   "date": "2026-11-23",
+   "cycle_day": 27,
+   "phase": "luteal",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": true,
+   "helpful_response": "no",
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-23T22:45:00-06:00"
+  },
+  {
+   "date": "2026-11-25",
+   "cycle_day": 1,
+   "phase": "menstrual",
+   "nudge_type": "pain_relief",
+   "text": "Day 1: taking ibuprofen with food now, before cramps peak, tends to work better than waiting. Remind you again at 4?",
+   "opened": true,
+   "helpful_response": "yes",
+   "action_taken": true,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-25T17:45:00-06:00"
+  },
+  {
+   "date": "2026-11-26",
+   "cycle_day": 2,
+   "phase": "menstrual",
+   "nudge_type": "pain_relief",
+   "text": "Day 2: taking ibuprofen with food now, before cramps peak, tends to work better than waiting. Remind you again at 4?",
+   "opened": true,
+   "helpful_response": "yes",
+   "action_taken": true,
+   "free_text_feedback": "took it at 12 instead of 3, way better day",
+   "sent_at": "2026-11-26T18:20:00-06:00"
+  },
+  {
+   "date": "2026-11-27",
+   "cycle_day": 3,
+   "phase": "menstrual",
+   "nudge_type": "iron",
+   "text": "Period week = iron week. Your iron pills work best with something citrusy \ud83c\udf4a want a reminder at lunch?",
+   "opened": true,
+   "helpful_response": "yes",
+   "action_taken": true,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-27T17:45:00-06:00"
+  },
+  {
+   "date": "2026-11-28",
+   "cycle_day": 4,
+   "phase": "menstrual",
+   "nudge_type": "iron",
+   "text": "Period week = iron week. Your iron pills work best with something citrusy \ud83c\udf4a want a reminder at lunch?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-28T17:45:00-06:00"
+  },
+  {
+   "date": "2026-11-30",
+   "cycle_day": 6,
+   "phase": "follicular",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": false,
+   "helpful_response": null,
+   "action_taken": false,
+   "free_text_feedback": null,
+   "sent_at": "2026-11-30T22:45:00-06:00"
+  },
+  {
+   "date": "2026-12-01",
+   "cycle_day": 7,
+   "phase": "follicular",
+   "nudge_type": "sleep_winddown",
+   "text": "Your sleep has been shorter the last 3 nights. Want a 20-min wind-down playlist at 23:30?",
+   "opened": true,
+   "helpful_response": "no",
+   "action_taken": false,
+   "free_text_feedback": "i'm not tired at 11:30",
+   "sent_at": "2026-12-01T22:45:00-06:00"
+  }
+ ]
+}

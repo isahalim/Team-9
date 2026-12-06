@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "text": "heads up: sprint demo fri 12/18 lands in your pre-period week again (like oct 23). block 30 min thu for prep? 🗓️",
+    "when": "Once, 2 days ahead of a sprint-demo Friday that falls on cycle days 23-29. Next: Wed Dec 16 (estimated cycle day 22), 17:30-19:00. Assumes a ~29-day cycle from the Oct 28 period start; adjust when she logs her next period.",
+    "data_basis": "Sprint demo deadlines every second Friday (Oct 9, Oct 23 on calendar, so Dec 4, Dec 18 next). Oct 22-23 (cycle days 24-25) were her roughest work days: mood 'drained' tagged 'work' (score -0.04), check-in mood 3/5, sleep 6.2 h then 5.8 h, Uber Eats order on Oct 23. Design reviews with the VP and sprint deadlines are her known stressors."
+  },
+  {
+    "id": 2,
+    "text": "pre-period week is here. last time your mood sat ~3/5 for a few days. not a you problem, just the week. be extra nice to yourself 💛",
+    "when": "Once at the start of the pre-period stretch: cycle day 24 (next est. ~Dec 18), 11:45-12:30.",
+    "data_basis": "Check-in mood averaged 3.2/5 and energy 2.8/5 on cycle days 23-29 vs 4.1/5 and 4.0/5 in follicular days. State-of-mind score fell from ~0.5 to ~0.0-0.1 on Oct 20-27. Logged mood changes (moderate), bloating and breast pain on Oct 25-26. Persona: irritability and anxiety spikes premenstrually; mild anxiety (GAD-7 9)."
+  },
+  {
+    "id": 3,
+    "text": "10-min walk outside after lunch? on heavy meeting days it's the easiest reset, and you've been mostly indoors this week ☀️",
+    "when": "Cycle days 22-29 on office days (Tue/Thu) or days with 3+ meetings, if daylight is under 30 min by noon; 11:45-12:30.",
+    "data_basis": "Daily steps dropped from ~8,400 (follicular) to ~5,400 (cycle days 23-29); daylight was only 18-29 min on Oct 23, 25, 27. Days with 4+ meetings (Oct 19, 21, 26, 30) cluster in this window. Watch data: resting heart rate up to 65-67 bpm vs 62 baseline and wrist temp 36.1-36.4 C in the luteal phase."
+  },
+  {
+    "id": 4,
+    "text": "low-energy week = hot yoga might feel like a lot. gentle flow or a slow walk tonight still counts, no streak lost ✨",
+    "when": "Mon/Wed on cycle days 25 through period day 2 when hot yoga (18:30) is on the calendar; send 17:30.",
+    "data_basis": "Hot yoga was on the calendar Oct 26 and Oct 28 but no workout was recorded either day (she logged 6 of 9 scheduled sessions over the month). Only 2 workouts in 7 late-luteal days vs 5 in 12 follicular days. Persona: skips workouts when premenstrual, wants movement that fits her energy."
+  },
+  {
+    "id": 5,
+    "text": "your sleep dips to ~6 h before your period. phone on the charger by 12:30 tonight? i'll send one soft reminder 🌙",
+    "when": "Cycle days 22-29, on a night after sleep under 6.5 h; 18:30 (before her quiet hours, not at bedtime).",
+    "data_basis": "Sleep averaged 6.7 h on cycle days 23-29 (5.8-6.4 h on Oct 22, 23, 26, 27) vs 7.1 h in follicular days; her sleep need is 8 h. Bedtime mostly 00:45-01:45. The old 23:30 wind-down playlist nudge was opened 2 of 5 times and rated 'no', so this is a simpler, earlier cue."
+  },
+  {
+    "id": 6,
+    "text": "craving week is coming. want your fave treats (queso + cookies 🍪) in sunday's H-E-B order so they're already home?",
+    "when": "Sunday before the pre-period stretch (cycle day ~22-23; next est. Dec 13), 17:30-19:00. One-tap 'add to cart'.",
+    "data_basis": "3 Uber Eats orders in 4 days on cycle days 25-28 (Oct 23, 24, 26; ~$115) plus an $88 H-E-B order Oct 25, and a 00:23 Uber Eats order on Oct 15. Cravings logged sweet, salty, carbs, chocolate Oct 24-29. Earlier 'healthy swap' and calorie nudges got 'no' / ignored and feedback 'just let me have my cookies', so this plans treats instead of swapping them."
+  },
+  {
+    "id": 7,
+    "text": "period's likely tomorrow. put ibuprofen + iron by your bed tonight, so you can take them before cramps peak 💊",
+    "when": "Evening before the predicted period (cycle day 28-29; next est. ~Dec 24), 17:30-19:00. If she logs flow first, send on day 1 at 11:45.",
+    "data_basis": "Oct 28-30 (days 1-3): heavy flow, moderate cramps and fatigue, energy 2/5, only 1,500 steps on day 1. Persona: ibuprofen usually taken late after cramps peak; iron adherence ~40%. Iron nudges on Oct 31 and Nov 1 were rated 'yes' ('forgot i even had these, thx')."
+  },
+  {
+    "id": 8,
+    "text": "you're out of the dip: mood back to 4/5 ✨ run club's saturday. sign up while the energy's here?",
+    "when": "Cycle days 5-9 (next est. Nov 30-Dec 4, then ~Dec 28-Jan 1), 11:45-12:30, the week of a run club Saturday.",
+    "data_basis": "Mood was back to 4/5 with 'happy, confident' from Oct 30 on, and the HRV readings were mostly 60-90 ms on Nov 1-4. Follicular energy averaged 4/5. The Oct 7 'run club Saturday?' nudge got 'yes' and 'signed up!!'. Planning fun and exercise in good weeks gives her a buffer before the next stress window."
+  }
+]

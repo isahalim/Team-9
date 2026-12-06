@@ -1,0 +1,398 @@
+[
+ {
+  "anon": "T01",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "a",
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": "heat pad is already on lol thx"
+ },
+ {
+  "anon": "T02",
+  "opens": true,
+  "answer": "not_sure",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T03",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "a",
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T04",
+  "opens": true,
+  "answer": "no",
+  "picked_option": null,
+  "helpful": "not_helpful",
+  "acts": false,
+  "free_text": "i know i moved less, i'm bloated leave me alone"
+ },
+ {
+  "anon": "T05",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T06",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T07",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": "already on it 🏃‍♀️"
+ },
+ {
+  "anon": "T08",
+  "opens": true,
+  "answer": "not_sure",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T09",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T10",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T11",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "b",
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T12",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T13",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T14",
+  "opens": true,
+  "answer": "not_sure",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T15",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T16",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "a",
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T17",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T18",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": false,
+  "free_text": "lol thank u, needed that"
+ },
+ {
+  "anon": "T19",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "b",
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T20",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T21",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "a",
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T22",
+  "opens": true,
+  "answer": "no",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T23",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T24",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T25",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "not_helpful",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T26",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": "ok this is actually useful lol"
+ },
+ {
+  "anon": "T27",
+  "opens": true,
+  "answer": "no",
+  "picked_option": null,
+  "helpful": "not_helpful",
+  "acts": false,
+  "free_text": "it's sunday, let me live"
+ },
+ {
+  "anon": "T28",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T29",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T30",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": "finally an app that gets it 🍪"
+ },
+ {
+  "anon": "T31",
+  "opens": true,
+  "answer": "not_sure",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T32",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T33",
+  "opens": true,
+  "answer": "no",
+  "picked_option": null,
+  "helpful": "not_helpful",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T34",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T35",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": "a",
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T36",
+  "opens": true,
+  "answer": "not_sure",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T37",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T38",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "not_helpful",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T39",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": "setting them out now, smart"
+ },
+ {
+  "anon": "T40",
+  "opens": false,
+  "answer": "ignore",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T41",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": true,
+  "free_text": null
+ },
+ {
+  "anon": "T42",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "helpful",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T43",
+  "opens": true,
+  "answer": "no",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ },
+ {
+  "anon": "T44",
+  "opens": true,
+  "answer": "yes",
+  "picked_option": null,
+  "helpful": "neutral",
+  "acts": false,
+  "free_text": null
+ }
+]

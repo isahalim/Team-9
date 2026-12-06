@@ -1,0 +1,427 @@
+[
+ {
+  "date": "2026-10-07",
+  "rule": "know_10",
+  "answer": "yes",
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-08",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-10",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-11",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-12",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-14",
+  "rule": "know_16",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-17",
+  "rule": "know_16",
+  "answer": "no",
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-17",
+  "rule": "know_13",
+  "answer": null,
+  "tips": [
+   "tip_42",
+   "tip_40"
+  ],
+  "pick": null,
+  "helpful": "not_helpful",
+  "free_text": null,
+  "src": "p1_flowy_r2#1",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-19",
+  "rule": "know_03",
+  "answer": "not_sure",
+  "tips": [
+   "tip_04",
+   "tip_03"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r2#2",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-19",
+  "rule": "know_03",
+  "answer": "no",
+  "tips": [
+   "tip_03",
+   "tip_05"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r3#1",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-20",
+  "rule": "know_14",
+  "answer": null,
+  "tips": [
+   "tip_44",
+   "tip_45"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r1#2",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-21",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-21",
+  "rule": "know_10",
+  "answer": "yes",
+  "tips": [
+   "tip_36",
+   "tip_39"
+  ],
+  "pick": 0,
+  "helpful": "helpful",
+  "free_text": null,
+  "src": "p1_flowy_r3#2",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-21",
+  "rule": "know_03",
+  "answer": "no",
+  "tips": [
+   "tip_03",
+   "tip_04"
+  ],
+  "pick": null,
+  "helpful": "not_helpful",
+  "free_text": "i know i moved less, i'm bloated leave me alone",
+  "src": "p1_flowy_r1#4",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-21",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [
+   "tip_37",
+   "tip_39"
+  ],
+  "pick": null,
+  "helpful": "not_helpful",
+  "free_text": null,
+  "src": "p1_flowy_r2#3",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-22",
+  "rule": "know_10",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-22",
+  "rule": "know_10",
+  "answer": "not_sure",
+  "tips": [
+   "tip_36",
+   "tip_37"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r1#1",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-22",
+  "rule": "know_12",
+  "answer": "yes",
+  "tips": [
+   "tip_34",
+   "tip_35"
+  ],
+  "pick": 0,
+  "helpful": "helpful",
+  "free_text": null,
+  "src": "p1_flowy_r2#7",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-24",
+  "rule": "know_12",
+  "answer": null,
+  "tips": [
+   "tip_34",
+   "tip_35"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r3#3",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-24",
+  "rule": "know_14",
+  "answer": null,
+  "tips": [
+   "tip_44",
+   "tip_45"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r2#4",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-24",
+  "rule": "know_12",
+  "answer": null,
+  "tips": [
+   "tip_34",
+   "tip_35"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r1#3",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-25",
+  "rule": "know_01",
+  "answer": "no",
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-25",
+  "rule": "know_07",
+  "answer": "yes",
+  "tips": [
+   "tip_14",
+   "tip_16"
+  ],
+  "pick": 1,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r2#5",
+  "route": "pc_answer",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-26",
+  "rule": "know_16",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-26",
+  "rule": "know_20",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r1#5",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-26",
+  "rule": "know_07",
+  "answer": null,
+  "tips": [
+   "tip_16",
+   "tip_14"
+  ],
+  "pick": null,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r3#4",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-10-28",
+  "rule": "know_04",
+  "answer": "yes",
+  "tips": [
+   "tip_07",
+   "tip_08"
+  ],
+  "pick": 0,
+  "helpful": "helpful",
+  "free_text": "heat pad is already on lol thx",
+  "src": "p1_flowy_r3#5",
+  "route": "pc_answer",
+  "phase": "menses"
+ },
+ {
+  "date": "2026-10-28",
+  "rule": "know_04",
+  "answer": "yes",
+  "tips": [
+   "tip_08",
+   "tip_07"
+  ],
+  "pick": 1,
+  "helpful": "helpful",
+  "free_text": null,
+  "src": "p1_flowy_r1#6",
+  "route": "pc_answer",
+  "phase": "menses"
+ },
+ {
+  "date": "2026-10-29",
+  "rule": "know_04",
+  "answer": "yes",
+  "tips": [
+   "tip_07",
+   "tip_08"
+  ],
+  "pick": 0,
+  "helpful": "helpful",
+  "free_text": null,
+  "src": "p1_flowy_r2#6",
+  "route": "pc_answer",
+  "phase": "menses"
+ },
+ {
+  "date": "2026-10-31",
+  "rule": "know_07",
+  "answer": "yes",
+  "tips": [
+   "tip_17",
+   "tip_16"
+  ],
+  "pick": 0,
+  "helpful": "neutral",
+  "free_text": null,
+  "src": "p1_flowy_r1#7",
+  "route": "pc_answer",
+  "phase": "menses"
+ },
+ {
+  "date": "2026-11-02",
+  "rule": "know_16",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ },
+ {
+  "date": "2026-11-04",
+  "rule": "know_16",
+  "answer": null,
+  "tips": [],
+  "pick": null,
+  "helpful": null,
+  "src": "earlier app nudges in the data",
+  "route": "nothing",
+  "phase": "unknown"
+ }
+]

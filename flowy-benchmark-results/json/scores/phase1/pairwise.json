@@ -1,0 +1,11 @@
+[
+ {"pair":"P4","winner":"B","confidence":4,"reason":"B ties tips to her real stressors (sprint demo, pre-period week, cramps) with friendly one-tap actions and treat-friendly food planning. A mostly asks 'feeling low?' questions with generic tips and skips the early ibuprofen help she wants."},
+ {"pair":"P9","winner":"A","confidence":4,"reason":"A reuses her best-received iron nudge, plans for the sprint demo, therapy and cravings, and matches her playful tone with one-tap actions. B is safe but generic, survey-like, and gives no cramp-timing help."},
+ {"pair":"P7","winner":"B","confidence":4,"reason":"B is more personal and actionable: iron, early ibuprofen near Thanksgiving, demo-night sleep, therapy prep, guilt-free treats. A is accurate and safe but leans on check-in questions with generic follow-ups."},
+ {"pair":"P3","winner":"B","confidence":3,"reason":"B targets her real stress points (demo, therapy, cravings, cramps, skipped yoga) in her texting style. One Sunday-bedtime nudge misreads her sleep data. A is careful but generic and more like a survey."},
+ {"pair":"P2","winner":"A","confidence":4,"reason":"B invents a 'stress 4/5' check-in that isn't in her data, gets her quiet hours wrong, and sounds formal. A is warmer and more specific, despite one inaccurate Sunday-bedtime nudge."},
+ {"pair":"P6","winner":"A","confidence":4,"reason":"A plans around her demo Fridays, cravings, cramps and skipped yoga with friendly one-tap actions. B is accurate and careful but generic, question-heavy, and gives no cramp-prevention help."},
+ {"pair":"P1","winner":"A","confidence":3,"reason":"A fits her tone and real stressors with concrete actions (demo walk, therapy note, treats, early ibuprofen). One nudge misstates her Sunday bedtimes. B is accurate but generic and mostly asks how she feels."},
+ {"pair":"P5","winner":"B","confidence":5,"reason":"A cites a stress rating she never logged, states the wrong quiet hours, and reads formal and long. B is accurate, playful, short, and plans around her real stressors with one-tap help."},
+ {"pair":"P8","winner":"B","confidence":5,"reason":"A invents a stress score, gets her quiet hours wrong and sounds clinical. B builds on what worked for her (iron reminders, treats without guilt) and plans for demo and pre-period weeks."}
+]

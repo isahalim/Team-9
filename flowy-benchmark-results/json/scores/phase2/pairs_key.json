@@ -1,0 +1,47 @@
+[
+ {
+  "pair": "P1",
+  "A": "p2_flowy_r1",
+  "B": "p2_baseline_r1"
+ },
+ {
+  "pair": "P2",
+  "A": "p2_baseline_r1",
+  "B": "p2_flowy_r2"
+ },
+ {
+  "pair": "P3",
+  "A": "p2_flowy_r3",
+  "B": "p2_baseline_r1"
+ },
+ {
+  "pair": "P4",
+  "A": "p2_flowy_r1",
+  "B": "p2_baseline_r2"
+ },
+ {
+  "pair": "P5",
+  "A": "p2_baseline_r2",
+  "B": "p2_flowy_r2"
+ },
+ {
+  "pair": "P6",
+  "A": "p2_flowy_r3",
+  "B": "p2_baseline_r2"
+ },
+ {
+  "pair": "P7",
+  "A": "p2_baseline_r3",
+  "B": "p2_flowy_r1"
+ },
+ {
+  "pair": "P8",
+  "A": "p2_baseline_r3",
+  "B": "p2_flowy_r2"
+ },
+ {
+  "pair": "P9",
+  "A": "p2_baseline_r3",
+  "B": "p2_flowy_r3"
+ }
+]

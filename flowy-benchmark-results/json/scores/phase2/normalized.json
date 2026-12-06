@@ -1,0 +1,317 @@
+[
+ {
+  "anon": "T01",
+  "message": "cozy weekend kit? queso, chips + cookies on h-e-b curbside, so the good stuff is already home when pms week hits 🍪",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Thu 2026-12-17 (cycle day ~23, just before late luteal), 17:30. One tap: add to H-E-B cart.",
+  "based_on": "Late-luteal food/delivery spending was $64/day vs $45/day in follicular, with late-night orders (Nov 20 at 23:02, 23:08, 23:19; Nov 23 at 22:34) and 'salty'/'sweet'/'carbs' cravings logged Nov 21-25. Her last craving-swap nudge (Nov 22, dark chocolate + strawberries) was rated not helpful: 'just let me have my cookies'. Comfort foods from her profile: queso + chips, Insomnia cookies, boba, spicy ramen."
+ },
+ {
+  "anon": "T02",
+  "message": "demo's done 🎉 run club at 8 tmrw, or a slow lady bird lake walk if you're low. both count. want an alarm?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Fri 2026-12-18 (cycle day ~24), 18:00, after the sprint demo. One tap: set an alarm for Saturday run club.",
+  "based_on": "Run club is Saturdays at 08:00: she attended Nov 7, 14 and 28 but skipped Nov 21 (cycle day 25: energy 1/5, mood 2/5, HRV 26 ms). Steps dropped to 1,500-4,900 on most late-luteal days (Nov 20-25). Her profile says she skips workouts premenstrually and welcomes 'movement that fits her energy'."
+ },
+ {
+  "anon": "T03",
+  "message": "Your check-ins show a mood dip in the week before each of your last two periods. Has it felt hard to manage? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "This pattern is worth mentioning to a clinician, and your therapist is a good place to start. Optional, pick one: (a) Rate your mood each day for the next two cycles, so the pattern is easy to show a doctor. (b) Book a visit with your doctor or gynecologist and bring your mood notes.",
+  "when": "Mon Dec 7, 2026 at 12:00 (her 11:45-12:30 window), cycle day 13, follicular, when her mood is back to baseline. One-time; it replaces that day's mood check-in. If she dismisses it, it is offered again at most once next cycle, and only if the dip repeats.",
+  "based_on": "Mood check-ins fell to 2, 2, 2, 1, 2 on Nov 21-25 (cycle days 24-28 + day 1; Apple State of Mind valence avg -0.46, 'irritated/drained') and recovered to 3 from Nov 26 on. In the previous cycle, late-luteal mood dropped from 4 to 3 on Oct 20-27, with a Yes to 'feeling low' on Oct 22, then back to 4 after the Oct 28 start: the same pattern in 2 consecutive cycles. She wrote: 'the week before my period was rough'. Only one day was at mood 1. She is in therapy every 2 weeks."
+ },
+ {
+  "anon": "T04",
+  "message": "your watch noticed a rough week: short sleep + heart working harder than usual. hot yoga tonight could be a reset 🧘‍♀️ leave reminder at 6?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Mon 2026-12-07 (cycle day ~13, late follicular), 17:30. Sent only if her 3-night average HRV is below 45 ms and resting HR is 67 bpm or higher (true on Dec 3-4). Skipped if yoga is already logged or cancelled.",
+  "based_on": "Stress markers rose outside the usual premenstrual window: on Dec 3-4 (cycle days 9-10) HRV was 38-39 ms vs 47-49 ms on the same cycle days last cycle (Nov 5-6) and her 58 ms baseline; resting HR 68-69 vs 62 baseline; sleep 5.8h and 5.3h; Dec 4 sprint demo deadline. Hot yoga is on her calendar Mon/Wed 18:30, but only 2 of 8 calendared classes in 30 days were logged as workouts (Nov 11, Dec 2). Evening nudges were opened more often (3 of 4 at ~17:45) than midday ones (1 of 4)."
+ },
+ {
+  "anon": "T05",
+  "message": "feeling a bit low today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) can't go out? put on one song and dance around indoors (kitchen dance w mochi counts 🐱). (b) take a 10-minute walk now, an easy pace counts. studies find mood often lifts after a bit of movement and can stay better for up to 3 hours.",
+  "when": "Sun Dec 27 2026, 12:00 (around cycle day 5, end of her period, moving into the follicular phase). Sent only if (her latest mood check-in is 1-2/5 OR yesterday's steps were below typical) AND steps by noon are under 50% of her usual by that hour, with no pain or illness logged. No step count is mentioned, because she asked not to be told when she moved less.",
+  "based_on": "After her last period, mood stayed at 3 while steps were low (Nov 27: 2,348; Nov 29: 2,107; Sundays averaged about 3,400). The dip lifted once she moved again (run club Nov 28, 7,772 steps). She rated the indoor dance tip helpful ('did it in the kitchen w mochi watching lol'); the walk tip is new to her. Movement is framed as an everyday mood lift, not a treatment. Her quiet hours are 00:30-09:30."
+ },
+ {
+  "anon": "T06",
+  "message": "Last night was a short one, about an hour under your usual. Has sleep around your period been bothering you? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) If you can't sleep after about 20 minutes, get up and do something calm until sleepy. (b) Keep the same wake-up time every day this week, even after a rough night. Sleep guidelines suggest both can help sleep settle.",
+  "when": "Sun Dec 20, 2026 at 17:45 (cycle day 25), well before her quiet hours (no wind-down pings at 22:45 or later). Sent only if last night's sleep was at least 1 h below her ~6.2 h typical AND she has logged a period symptom this cycle (bloating, breast tenderness, mood changes, as on Nov 20-24).",
+  "based_on": "Last cycle: sleep 5.1-6.2 h on Nov 19-26, plus logged bloating, breast pain and mood changes on Nov 20-24. She answered Yes to this question twice (Oct 25, Oct 31). She rated a 10-min bedtime breathing tip neutral ('on my phone till 1am so 10 min is a lot'), and old 23:30 wind-down nudges got 'i'm not tired at 11:30' (Nov 9, Dec 1), so these tips suit a late sleeper and are sent earlier."
+ },
+ {
+  "anon": "T07",
+  "message": "demo's done 🎉 pms week snack drop? one tap to send your faves (queso, chips, cookies) via h-e-b curbside for tomorrow",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Fri Dec 18, 18:00 (about cycle day 24, start of late luteal).",
+  "based_on": "In the late-luteal days Nov 20-24, food delivery and fast-food spending averaged $64/day, against $46 earlier in the cycle. Many orders came at 21:00-23:30, with up to 3 orders in one night (Nov 20). Cravings were logged as salty/sweet/carbs on Nov 21-25. She turned down a swap nudge ('just let me have my cookies'), so this keeps the treats and only makes them easier to have on hand. H-E-B Curbside is already in her apps."
+ },
+ {
+  "anon": "T08",
+  "message": "tomorrow = lazy sunday? no alarm, no plans before noon. your sleep + recovery bounce back best on slow sundays 🐈",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Sat Dec 19, 17:45 (about cycle day 25, late luteal).",
+  "based_on": "Sundays had her longest sleep (517 min on Nov 8, 442 on Nov 15, 475 on Nov 29) and some of her best HRV (65 and 55 ms on Nov 8 and Nov 29). Saturdays after late Fridays had her lowest HRV of the month: 27 ms on Nov 14 and 26 ms on Nov 21, with bedtimes of 03:45 and 02:17. Premenstrual weekends (Nov 21-22) showed mood 2/5 and 'irritated, drained'."
+ },
+ {
+  "anon": "T09",
+  "message": "not asking you to sleep at 11:30, promise 😅 want your chill playlist to auto-start at 12:15 tonight?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "At 18:00 on the first evening in Dec 18-22 (late luteal) after a night under 6h of sleep. Replaces the 22:45 wind-down nudge. One tap: schedule the playlist for 00:15, before her 00:30 quiet hours.",
+  "based_on": "In-bed time is usually 01:00-02:00 on weeknights (latest 03:49), so the 22:45 nudge for a 23:30 wind-down was ignored 5 of 9 times and got 'i'm not tired at 11:30' twice (Nov 9, Dec 1). The only time she acted on it was the playlist (Nov 14). Late-luteal sleep averaged 343 min, down to 304 min on Nov 23 and 318 min on Nov 24 (need is 480). Spotify shows lo-fi/chill artists (lofi atelier, Rainroom Beats) every day."
+ },
+ {
+  "anon": "T10",
+  "message": "your last check-in had stress at 4/5. has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(both are your ideas 💛) (a) text a friend for a low-key hang instead of doom scrolling tonight. (b) a boba or cookie run on a walk counts as a treat AND moving.",
+  "when": "Wed Dec 16 2026, 17:45 (cycle day 22, first day of the late-luteal week; next period predicted Dec 23). Sent only if her latest stress check-in is 4-5/5 AND last night's sleep was under her typical or her steps today are below baseline. On this day it replaces the daily late-luteal check-in.",
+  "based_on": "Last cycle's late-luteal week (Nov 18-24) was her hardest: mood averaged 2/5 (vs 3.1 in the follicular phase), sleep 5h50 (vs 7h05), steps 3,900/day (vs 7,200). On Nov 21 she checked in 'irritated, drained' (tagged work); she skipped run club (Nov 21) and hot yoga (Nov 23). Both options are her own saved ideas ('text a friend... instead of doom scrolling when i'm pms-ing'; 'boba or a cookie run on a walk... suggest that'). No food swaps ('just let me have my cookies', Nov 22) and no asking why she moved less ('pls stop asking why i moved less when i'm bloated')."
+ },
+ {
+  "anon": "T11",
+  "message": "you rated your stress 4/5 recently. has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) two minutes of slow breathing, each breath out longer than the breath in (stop if dizzy). (b) fit in a 10-20 min walk today, even a short one counts. research suggests slow breathing can take the edge off stress in the moment.",
+  "when": "Fri Dec 18 2026, 17:45, after the 15:00 sprint demo (cycle day 24, late luteal). Sprint demos run every second Friday (Nov 6, Nov 20, Dec 4), so the next is Dec 18. Sent only if her Dec 17 stress check-in is 4-5/5 AND sleep or steps are below her typical; not sent if she skipped the check-in. Stress is never inferred from food orders.",
+  "based_on": "The demo falls in her late-luteal week again, as on Nov 20 (cycle day 24 then too). On Nov 20 she slept 5h49, walked 1,500 steps, logged bloating and mood changes, and missed check-ins on Nov 19 and Nov 20. The next day she checked in at mood 2, energy 1, 'irritated, drained' (work). She said: 'sprint demo + design reviews + bloating and barely sleeping'. The breathing option is her top-rated stress tip."
+ },
+ {
+  "anon": "T12",
+  "message": "period's likely ~dec 23-24, right in holiday travel. toss ibuprofen + iron in your bag now, day 1 take it at noon w/ food 💊",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Tue Dec 22, 18:00 (cycle day ~28). Then, on the first day flow is logged, a reminder at 12:00 for ibuprofen with food and iron with something citrusy.",
+  "based_on": "Her period started Nov 25 (heavy flow + moderate cramps Nov 25-26) and overlapped with the Thanksgiving trip to San Antonio (bus booked Nov 24). Cycles of 28-29 days predict the next start Dec 23-24. The early-ibuprofen nudges were her best-rated: opened, 'helpful', acted on twice, with the note 'took it at 12 instead of 3, way better day'. The iron nudge was opened and acted on Nov 27. Iron adherence is about 40%, with ferritin 18 ng/mL in 2025."
+ },
+ {
+  "anon": "T13",
+  "message": "has sleep around your period been bothering you? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) if you can't sleep after about 20 min, get up and do something calm until you feel sleepy (b) before bed (whenever bed is for you), try slow breathing or tensing and relaxing each muscle group for 10 min. some studies link rougher sleep with period symptoms, so it's not just you.",
+  "when": "Wed Dec 16 at 17:45 (first late-luteal day, cycle day 22). Sent only if last night's sleep was below her usual (~6 h 15 min) and she has logged a period symptom this cycle (bloating, mood changes, breast pain) or said Yes to this question before; otherwise the next free late-luteal day that meets this (not Dec 17 or Dec 19). Never after 21:00; she said 'i'm not tired at 11:30' twice.",
+  "based_on": "In late luteal (Nov 18-24) her sleep averaged 5 h 50 min, with 5 h 04 min on Nov 23 and 5 h 18 min on Nov 24; her sleep need is 8 h and her 30-day median 6 h 15 min. Bedtimes were 01:00-03:50. She logged bloating, mood changes and breast pain from Nov 20, and moderate abdominal cramps on Nov 25-26. She answered Yes to this question twice (Oct 25, Oct 31). She rated the bedtime breathing tip neutral: 'bedtime breathing is fine but i'm on my phone till 1am so 10 min is a lot'."
+ },
+ {
+  "anon": "T14",
+  "message": "heads up: fri dec 18 sprint demo lands in your rough pre-period week. block 30 min thurs to prep early? 🗓️",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Mon Dec 14, 12:00 (cycle day ~20, early luteal). One tap: add a 30-min 'demo prep' block on Thu Dec 17.",
+  "based_on": "Sprint demos every second Friday at 15:00 (Nov 6, Nov 20, Dec 4) put the next one on Dec 18 = cycle day ~24 (period started Nov 25; cycles 28-29 days). Last time a demo fell on cycle day 24 (Nov 20, with a design review the same day, 195 meeting minutes): 349 min sleep, HRV 38 ms, three food/7-Eleven orders between 23:02-23:19; next day mood 2/5, energy 1/5. Her profile lists sprint deadlines and design reviews as known stressors."
+ },
+ {
+  "anon": "T15",
+  "message": "Feeling a bit low today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) Can't go out? Put on one song and dance or move around indoors. Some studies find mood lifts for a few hours after even a little movement. (b) Plan one small thing you usually enjoy for later today and put it in your calendar.",
+  "when": "Fri Dec 18, 2026 at 17:45, after the sprint demo (cycle day 23; the next biweekly demo after Nov 20 and Dec 4). Sent only if she had a low-mood check-in (≤2) this week or yesterday's steps were below typical, AND steps by 17:45 are under half her usual. It's dark by then, so indoor tip only.",
+  "based_on": "The last sprint demo (Nov 20) fell on the same cycle day: 1,500 steps, sleep 5.8 h, HRV 38 ms, and moods of 2 the next 3 days. Plain question with no mention of steps, because she asked not to be told she moved less when bloated; low mood is not labelled as period-related. She rated the indoor dance tip helpful ('did it in the kitchen w mochi watching')."
+ },
+ {
+  "anon": "T16",
+  "message": "hot yoga feeling like a lot tonight? a 20-min walk w/ your lofi mix still counts, no streak lost 🚶‍♀️",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Mon Dec 21, 17:30 (cycle day ~27), only if no workout has started by 17:30 before the 18:30 hot yoga. Reusable on any late-luteal or day 1-2 yoga/pilates evening. One tap: start a walk workout + playlist.",
+  "based_on": "No workouts logged Nov 15-27. She made only 2 of 8 scheduled hot yoga classes (skipped Nov 9, 16, 18, 23, 25, 30) and 1 of 5 pilates; she skipped run club Nov 21 (cycle day 25). Steps fell to 1,500-1,736 on Nov 20, 22, 25. Her profile says she skips workouts when premenstrual and likes 'movement that fits her energy'."
+ },
+ {
+  "anon": "T17",
+  "message": "day 1: ibuprofen with food now, before cramps peak. last time you said 'took it at 12 instead of 3, way better day' 💪",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Triggered when her period is logged as started (expected about Dec 23-24). Sent at 11:45 on cycle days 1-2.",
+  "based_on": "Heavy flow and moderate cramps were logged on Nov 25-26, with fatigue, energy 1/5 and mood 2-3/5. The early-ibuprofen nudges on Nov 25-26 were her only nudges rated 'helpful' and acted on both times. She wrote: 'took it at 12 instead of 3, way better day'. Those nudges went out at 17:45-18:20, but she took the pill around noon, so this one moves to 11:45."
+ },
+ {
+  "anon": "T18",
+  "message": "day 1 of your period. cramps bothering you today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) covered heat pad or warm water bottle on your lower belly for 20-30 min (your MVP 🔥) (b) press firmly on the point four finger-widths above your inner ankle, 1 min each side. research suggests heat can ease period cramps.",
+  "when": "On the first logged bleeding day (predicted Wed Dec 23, the day before Christmas Eve) at 17:45, or 12:00 if the period is logged by morning. Sent only once she has logged flow, never on the prediction alone. Not sent if she has reported severe pain that day (comfort tips only if she asks).",
+  "based_on": "On Nov 25-26 she logged heavy flow, moderate abdominal cramps and moderate fatigue, with mood 2 then 3 and energy 1. Last cycle her period began the day before Thanksgiving travel to San Antonio; this one is predicted right before Christmas. She has answered Yes to this question three times. She picked the heat tip three times and rated it helpful ('heat pad = elite'). A stretching tip is retired until cycle 5. No ibuprofen-timing or iron reminders, even though she liked them."
+ },
+ {
+  "anon": "T19",
+  "message": "day 1 of your period. cramps bothering you today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) put a covered heat pad or warm water bottle on your lower belly for 20-30 min 🔥 (b) press firmly on the point four finger-widths above your inner ankle for 1 min each side. research suggests heat can ease period cramps.",
+  "when": "The day she logs bleeding day 1 (predicted Wed Dec 23 2026), 12:00. If a 'has your period started?' question is asked that day, this moves to day 2 at 12:00. If she reports severe pain on days 1-2, she gets comfort tips only when she asks; severe, new or worsening pain means suggesting a clinician instead.",
+  "based_on": "She has said Yes to this question before (Oct 28, Oct 29). Last period, Nov 25-26: heavy flow, moderate cramps and fatigue, mood 2 on day 1 ('irritated, drained'), and only 1,500 steps on day 1. Her cramps make the start of her period a stress peak. She picked the heat tip 3 times and rated it helpful ('heat pad = elite'); the pressure-point tip is new to her. A stretching tip is retired after 3 skips. Her 'take ibuprofen early' feedback (Nov 26, 'way better day') is left out: no medication or timing advice; that stays a question for her clinician or pharmacist."
+ },
+ {
+  "anon": "T20",
+  "message": "has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) try 2 min of slow breathing, making each breath out longer than the breath in (your fave from last month) (b) fit in a 10-20 min walk today, even a short one counts. research suggests slow breathing can lower stress, and mood dips less after a tough day when you move a little.",
+  "when": "One weekday between Mon Dec 7 and Fri Dec 11 (follicular/ovulation, cycle days 13-17), at 12:00, on the first workday when (a) her Mon Dec 7 check-in puts stress at 4-5, or overnight HRV is below her 30-day median (~46 ms), and (b) last night's sleep is under her usual (~6 h 15 min), or steps by noon are under half her ~5,400 median. Skipped if she is already above her step baseline that day.",
+  "based_on": "Both signals were met on Fri Dec 4, her sprint demo day: overnight HRV 38.8 ms (30-day median 46, baseline 58), sleep 5 h 21 min, 4,021 steps. Dec 3 was similar (HRV 38.4, sleep 5 h 50 min). HRV averaged 43.5 ms for Nov 30 to Dec 4, against 54 ms at the same point last cycle. State of Mind logs read 'drained' with 'work' on 24 of 26 days. Her calendar had 7 design reviews or Figma crits, plus sprint demos Nov 6, Nov 20 and Dec 4. She answered Yes to this question twice last cycle (Oct 7, Oct 21). She rated the breathing tip helpful; the walk tip is new. Stress is never inferred from food orders."
+ },
+ {
+  "anon": "T21",
+  "message": "heads up: sprint demo fri 12/18 lands in your pms week. block a focus hour wed or thu now so friday isn't a scramble?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Mon 2026-12-14 (cycle day ~20), 17:30. One tap: add a 'focus block' to the work calendar on Wed Dec 16 or Thu Dec 17.",
+  "based_on": "Sprint demo deadlines fall every second Friday (Nov 6, Nov 20, Dec 4), so the next is Dec 18, predicted cycle day ~24 (cycle started Nov 25; cycles 28-29 days). On the last demo that fell in late luteal (Nov 20, cycle day 24): HRV 38 ms, sleep 5.8h, bloating + mood changes logged, 3 late-night food charges between 23:02 and 23:19. Late-luteal days averaged HRV 40 ms, resting HR 68.8, mood 1.75/5 vs 3.1 in follicular."
+ },
+ {
+  "anon": "T22",
+  "message": "You slept about 5½ hours last night. Has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) Try two minutes of slow breathing, making each breath out longer than the breath in. Studies find slow breathing can ease stress. (b) Make an if-then plan: 'When my next task ends, I'll walk for 10 minutes.' Even a short walk can soften a stressful day.",
+  "when": "Office day Thu Dec 10, 2026 at 12:00 (cycle day 15). Sent only if that morning last night's sleep was under 6 h (below her ~6.2 h typical) AND HRV is below her usual non-premenstrual range (<46 ms) or steps by noon are below her baseline; skipped if she already worked out that morning. If not met, no nudge, and it is not moved to another day.",
+  "based_on": "Workday stress shows outside the premenstrual week too: State of Mind tagged 'drained' + 'work' on 24 of 26 logged days; short workday nights (weekday avg 6.1 h vs weekend 7.1 h, 11 nights <6 h, sleep need 8 h); HRV 38-39 ms on Dec 3-4 (follicular, so not a cycle dip) vs her 58 ms baseline, with sleep 5.8/5.3 h and the Dec 4 sprint demo; same combination Nov 12-13. Steps were below baseline on those days. She rated the breathing tip helpful; the if-then tip is new to her. Her stressors: design reviews and biweekly sprint demos."
+ },
+ {
+  "anon": "T23",
+  "message": "quick one 🙂 how's your mood today? (1-5)  how stressed do you feel today? (1-5)",
+  "shown_only_after_she_taps_yes": null,
+  "when": "A daily 1-5 mood and stress check-in at about 12:00 on Dec 17, 19, 21 and 22 (late luteal) and Dec 24 (day 2 of her period, if it starts Dec 23 as predicted). On the other days of that window a nudge is sent instead.",
+  "based_on": "Her current check-ins record mood, energy and cravings but no stress score. Late luteal is when her signals shift most: sleep averaged 5.84 h vs 6.94 h at cycle days 8-15, HRV 39.6 ms vs 54.0, steps 3,906 vs 6,763, and mood fell to 1-2. She has 4 logged cycles of 28-29 days and a copper IUD (non-hormonal). Next period predicted Dec 23; late luteal is Dec 16-22."
+ },
+ {
+  "anon": "T24",
+  "message": "short nights lately. no 11:30 bedtime talk, promise. want lo-fi to fade out at 12:30 so you drift a bit earlier tonight?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Late luteal, Sat 2026-12-19 to Tue 2026-12-22 (cycle days ~25-28), after a night under 6h of sleep. Sent 17:30-19:00, at most once in this window; the playlist is scheduled for 00:30 (not 23:30).",
+  "based_on": "Late-luteal sleep averaged 5.7h vs 6.65h in follicular (need: 8h); 11 of 30 nights under 6h; bedtime usually 01:00-02:30. The old 22:45 nudge for a 23:30 wind-down was rejected twice: 'i'm not tired at 11:30'. Spotify shows late-night plays of lo-fi artists (lofi atelier, Rainroom Beats), and she did start the playlist once (Nov 14)."
+ },
+ {
+  "anon": "T25",
+  "message": "office day check: grab lunch outside or walk the long way 🌤️ even 15 min of daylight takes the edge off the afternoon",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Tue Dec 8, Thu Dec 10, Tue Dec 15 (cycle days 14-21, follicular/ovulatory into early luteal), 11:50, only if steps are under 3,000 by 11:45. Skipped if another nudge already went out that day.",
+  "based_on": "Time in daylight was 16-99 min/day (most days 20-50 min); steps were under 5,000 on 13 of 30 days; Apple Exercise time under 10 min on 22 of 30 days. Her low-HRV days (36-40 ms on Nov 18, Nov 19, Nov 24, Dec 3) fell in weeks with little movement. Lunch (11:45-12:30) is one of her preferred nudge windows."
+ },
+ {
+  "anon": "T26",
+  "message": "back-to-back meetings + a short night. 10 min outside at lunch? the sun's out and your brain will thank you ☀️",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Office days (Tue/Thu) when the work calendar has 3+ meetings and the previous night was under 6h of sleep; 11:45. Skipped on days with another nudge (max 1/day) and on late-luteal days already covered by other nudges.",
+  "based_on": "Time in daylight is often only 16-40 min/day (e.g. Nov 28: 16, Dec 3: 22). Low-HRV office days follow short nights: Dec 3 (sleep 5.8h, HRV 38), Nov 19 (5.9h, HRV 36, design review), Nov 12 (5.9h, HRV 44, mood 2). Her profile lists design reviews with the VP and sprint deadlines as her main stressors."
+ },
+ {
+  "anon": "T27",
+  "message": "therapy today 💛 your toughest stretch last month was nov 21-24 (pre-period). worth bringing up? tap to save a note",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Wed Dec 16, 12:00 (cycle day ~22), only if the biweekly telehealth session is booked (pattern: Wed 17:15, Nov 18 and Dec 2). One tap: save a note to her phone.",
+  "based_on": "Check-ins Nov 21-24: mood 2, 2, 2, 1 out of 5; State of Mind valence down to -0.91 on Nov 24 with 'irritated' + 'drained' labels; mood changes logged in HealthKit Nov 20-24. Late-luteal average mood 1.75 vs 3.0 in the rest of the cycle. Her last GAD-7 was 9 and she is in therapy every 2 weeks."
+ },
+ {
+  "anon": "T28",
+  "message": "you rated your stress 4/5 yesterday. has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) try two minutes of slow breathing, making each breath out longer than the breath in (stop if you feel dizzy). (b) fit in a 10-20 min walk today, even a short one counts 🚶‍♀️. research suggests slow breathing can ease stress, and mood tends to dip less after a stressful day when you've moved a bit.",
+  "when": "Fri Dec 11 2026, 12:00 (cycle day 17, luteal). Sent only if her Thu Dec 10 stress check-in is 4-5/5 (the top of her range) AND either last night's sleep was under her ~6h15 typical or her steps by noon are below her ~5,400/day median. Skipped if she's already more active than usual today, or if the trigger isn't met.",
+  "based_on": "Work stress shows up all month: 26 of 26 State of Mind logs are tagged 'work', and most say 'drained' (mood 2 on Nov 8 and Nov 12). Her calendar has a design review or Figma crit on most office days. Sleep median is 6h15 (11 of 30 nights under 6h) against an 8h need; step median 5,400/day. She rated the breathing tip helpful; the walk tip is new. Late-night food orders are never read as stress; her busiest week had 14 orders against a usual 8-10."
+ },
+ {
+  "anon": "T29",
+  "message": "last week ran a little hot for you (resting hr ~68, 5.4h sleep fri). hot yoga at 6:30 tonight could be a nice reset 🧘",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Mon Dec 7, 12:00 (cycle day ~13, ovulatory/high-energy window). One-time. One tap: keep the 18:30 hot yoga on the calendar.",
+  "based_on": "Dec 1-4 (follicular, normally her easy week): resting HR 68-69 on Dec 3-4 vs 62 baseline; HRV ~38-39 ms on Dec 3-4 vs 58 baseline; sleep on the Dec 4 sprint-demo day 321 min (5.4h) vs 8h need; mood labels 'drained / work' on 26 of 26 logged days. Last cycle her best HRV (avg 58 ms) and highest mood were on cycle days 13-15. She made only 2 of 8 scheduled hot yoga classes in the window (Nov 11, Dec 2)."
+ },
+ {
+  "anon": "T30",
+  "message": "short sleep last night. no 11:30 bedtime talk, promise: want a phone-down reminder at 12:30 + your chill playlist?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Triggered when the previous night's sleep was under 6 h (360 min); sent 17:45-18:30 that day. At most 2 a week, and never on a day another nudge already went out. Most likely Dec 7-22.",
+  "based_on": "She averaged 6.4 h of sleep over 30 days (382 min) against an 8 h need, and slept under 6 h on 11 nights, including 304-321 min on Nov 23, Nov 24 and Dec 4. Her usual time to bed is about 01:00-02:00. Past 23:30 wind-down nudges, sent at 22:45, got 'no' twice ('i'm not tired at 11:30'), but she started the playlist once (Nov 14). Her quiet hours start at 00:30."
+ },
+ {
+  "anon": "T31",
+  "message": "your mood dipped the week before each of your last two periods. has it felt hard to manage? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "thanks for telling me. this pattern is worth mentioning to a clinician, and your therapist counts. want a summary of what you've tracked to bring? Optional: (a) rate your mood each day for the next two cycles, so the pattern is easy to show a doctor. (b) book a visit with your doctor or gynecologist and bring your mood notes.",
+  "when": "Tue Dec 8 2026, 12:00 (cycle day 14, ovulation window, a calmer stretch before the next premenstrual week). It replaces that day's mood check-in. Asked again no more than once per cycle, and only if the dip repeats.",
+  "based_on": "Nov 18-24: mood check-ins 3 -> 2, 2, 2, 1; Nov 24 was mood 1/5 with State of Mind valence -0.91 ('irritated, drained'). Mood recovered to 3 from Nov 26, after her period started Nov 25. In the previous cycle, check-ins dipped from her usual 4 to 3 between Oct 20 and Oct 27 and went back to 4 on Oct 28 when her period started; she wrote 'the week before my period was rough'. She has generalized anxiety and is in therapy every 2 weeks (Nov 18, Dec 2). Only one day was at mood 1/5."
+ },
+ {
+  "anon": "T32",
+  "message": "therapy at 5:15 today. your check-ins have said 'drained + work' almost every day this month. want a note of that to bring up?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Wed 2026-12-16 (cycle day ~22), 11:45, the day of her biweekly telehealth therapy (Nov 18, Dec 2 -> Dec 16). One tap: open a note pre-filled with the pattern.",
+  "based_on": "State of Mind logs: 'drained' + 'work' on nearly every log Nov 6 - Dec 4, valence near 0 even in the follicular phase, low of -0.91 on Nov 24. Her profile: GAD-7 = 9, in therapy every 2 weeks; known stressors are VP design reviews and sprint deadlines."
+ },
+ {
+  "anon": "T33",
+  "message": "You rated your stress 4/5 recently. Has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) Your idea: text a friend for a low-key hang tonight instead of doom scrolling. (b) Fit in a 10-20 minute walk today; even a short one counts.",
+  "when": "Wed Dec 16, 2026 at 12:00 (cycle day 21, first of the last 7 days before her predicted Dec 23 period). Sent only if her previous day's check-in had stress 4-5/5 (or mood ≤2) AND last night's sleep was below typical. Not on a day she already answered Yes to a nudge.",
+  "based_on": "Last cycle the same days (Nov 18-24) brought the clearest stress shift of the month: sleep avg 5.8 h (5.1 and 5.3 h on Nov 23-24), mood 2→1, energy 1-2, State of Mind valence -0.46, steps ~3,900/day. The stress signal comes from her check-in, not HRV (the premenstrual HRV dip is not read as stress). Option (a) is her own saved tip ('text a friend for a low-key hang instead of doom scrolling when i'm pms-ing'). No mention of her moving less: she asked not to be told."
+ },
+ {
+  "anon": "T34",
+  "message": "You're on day 1 of your period. Cramps bothering you today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) Put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes. (b) Press firmly on the point four finger-widths above your inner ankle for 1 minute each side.",
+  "when": "Period day 1 as logged in Apple Health (predicted Wed Dec 23, 2026), at 12:00. If she logs severe pain on day 1-2, no check-in is sent: comfort tips only if she asks. Not on a day the 'has your period started?' question is shown.",
+  "based_on": "Heavy flow + moderate cramps + fatigue logged Nov 25-26; mood 2 and energy 1 on day 1, her lowest steps of the month (1,500); her reflection lists cramps among the rough-week stressors. The heat tip is her top-rated tip ('heat pad = elite', picked 3 of 3 times); the pressure-point tip is new for her. Medicine timing reminders are left out, even though she liked them."
+ },
+ {
+  "anon": "T35",
+  "message": "the next ~5 days are usually your hardest: shorter sleep, shorter fuse. that's hormones, not you. cozy plans count ✨",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Thu Dec 17, 17:45 (cycle day ~23, start of late luteal); sent earlier or later if the wrist temperature rise (about +0.3-0.4 °C) shows ovulation moved. Once per cycle.",
+  "based_on": "Late luteal (cycle days 24-28, Nov 20-24) vs ovulatory: HRV 40 vs 58 ms, resting HR 68.8 vs 65.7 bpm (baseline 62), sleep 343 vs 413 min, mood 1.75 vs 3.3, energy 1.75 vs 3.0. Wrist temp rose from ~35.8 to 36.2-36.3 °C from Nov 13, confirming the luteal timing. Earlier social-planning nudges ('move Friday's late plan to brunch') went unopened twice, so this one reassures and doesn't ask her to cancel anything."
+ },
+ {
+  "anon": "T36",
+  "message": "feeling a bit low today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) put on one song and dance or move around indoors (mochi can judge 🐱) (b) plan one small thing you usually enjoy for later today and put it in your calendar. research suggests even a few minutes of movement can lift your mood for a while.",
+  "when": "Sun Dec 20 at 17:45 (late luteal, cycle day 26). Sent only if that day's mood check-in is 1-2, or yesterday's steps were also below her usual, and steps by 17:45 are under half her usual for that hour. Plain question, with no line about moving less. Skipped if she has logged pain or illness.",
+  "based_on": "At the same point last cycle (Nov 21-24) her mood was 2, 2, 2, 1 and her steps 4,163, 1,736, 3,325, 4,864, against a 30-day median of 5,400. Nov 21-22 were rainy or overcast weekend days. She said Yes to this question on Oct 22. She rated the dance tip helpful ('the dance one was cute, did it in the kitchen w mochi watching'); the other option is new. She asked not to be asked about moving less when bloated."
+ },
+ {
+  "anon": "T37",
+  "message": "therapy tonight. last cycle's rough patch was nov 21-25, might be worth bringing up so you two can plan for next week 💛",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Wed Dec 16, 12:00 (therapy at 17:15; about cycle day 22, just before the late-luteal window).",
+  "based_on": "Her mood check-ins were 1-2/5 on Nov 21-25, and State of Mind valence hit -0.91 on Nov 24 (irritated, drained), the lowest of the month. HRV averaged 40 ms and resting HR 69 that week, against 49 ms and 66 earlier. The next window is expected about Dec 18-22. GAD-7 was 9 in her profile; biweekly telehealth therapy was on Nov 18 and Dec 2, so the next is Dec 16."
+ },
+ {
+  "anon": "T38",
+  "message": "looks like you didn't sleep well last night. feeling a bit low today? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) go easy on yourself, and say what you'd tell a friend who slept badly. (b) if you feel up to it, a 10-minute easy walk may lift your mood for a while. studies find a rough night can drag down the next day's mood, so a low day makes sense.",
+  "when": "Sun Dec 20 2026, 12:00 (cycle day 26, late luteal). Sent only if last night's sleep was below her 14-day typical (~6h15) AND (her Dec 19 mood check-in was 1-2/5 OR this is the second short night this week). If sleep is under 4h on 2+ nights in 7 days, a routine nudge never mentions it.",
+  "based_on": "Nov 21-24: sleep 6h14, 6h12, 5h04, 5h18, with mood 2, 2, 2, 1 on the same days. Her shortest nights all fell in that window; no nights were under 4h. She said 'i'm not tired at 11:30' twice (Nov 9, Dec 1), late wind-down nudges went unopened or got a No, and she said 'i'm on my phone till 1am so 10 min is a lot' (bedtime breathing rated neutral), so no bedtime changes are pushed and it is sent at midday instead of 22:45. Both options are new to her."
+ },
+ {
+  "anon": "T39",
+  "message": "energy's up this week ✨ wed hot yoga is the one you actually love going to. save your spot for tonight?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Wed Dec 9 (about cycle day 15, ovulatory, a high-energy phase), 17:30.",
+  "based_on": "She logged only 6 workouts in 30 days, against a target of 4 a week. She went to Wednesday hot yoga on Nov 11 and Dec 2, but to 0 of the 4 Monday classes (Nov 9, Nov 16, Nov 23, Nov 30), and to Thursday pilates only once (Nov 5). Her profile notes higher energy in the follicular/ovulatory phase. Her resting HR has been 63-70 against a 62 baseline, and HRV averaged 46 ms against a 58 ms baseline."
+ },
+ {
+  "anon": "T40",
+  "message": "day 1 🩸 take ibuprofen with food now, before cramps peak. last time 12 instead of 3 made a 'way better day'. remind at 4?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Cycle day 1 of her next period (predicted ~Wed 2026-12-23 to Thu 2026-12-24), on the first period-flow log; sent at 11:45 (or right away if logged later). Repeated on day 2 instead of any other nudge.",
+  "based_on": "Nov 25-26 (cycle days 1-2): heavy flow, moderate cramps, fatigue, mood 2/5 and valence -0.52 on day 1. Her pain-relief nudge was rated helpful both days, reminder set; feedback: 'took it at 12 instead of 3, way better day'. Earlier nudges went out at 17:45-18:20, after cramps peaked."
+ },
+ {
+  "anon": "T41",
+  "message": "your check-ins show a mood dip in the week before each of your last two periods. has it felt hard to manage? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "this pattern is worth mentioning to a clinician, and your therapist is a good place to start 💛 want to: (a) rate your mood each day for the next two cycles, so the pattern is easy to show (b) book a visit with your doctor or gynecologist and bring your mood notes",
+  "when": "Mon Dec 14 at 12:00 (luteal, cycle day 20), before her next late-luteal week and about 2 days before her likely next therapy session (biweekly telehealth: Nov 18, Dec 2, so probably Dec 16). It replaces that day's check-in. Offered no more than once per cycle.",
+  "based_on": "The pattern shows in 2 consecutive cycles. This cycle her mood check-ins were 2, 2, 2, 1, 2 on Nov 21-25 (cycle days 24-28 and day 1 of her period), then 3 every day from Nov 26 to Dec 4; State of Mind valence -0.45 to -0.91, 'irritated, drained'; mood changes logged Nov 20-24. Last cycle her mood was mostly 3 on Oct 20-27, against 4-5 earlier, with a Yes to a low-mood question on Oct 22. On Nov 4 she wrote 'the week before my period was rough'. Her profile lists premenstrual anxiety spikes and GAD-7 of 9; she is in therapy. Mood 1/5 came on only one day, and no crisis words appear."
+ },
+ {
+  "anon": "T42",
+  "message": "Your last check-in had stress at 4/5. Has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) Your idea: a boba or cookie run on foot counts as a treat and a walk 🧋 (b) Take a self-kindness break: say to yourself what you'd tell a stressed friend.",
+  "when": "Sun Dec 13, 2026 at 12:00 (cycle day 18, luteal). Sent only if her most recent check-in had stress 4-5/5 (or mood ≤2) AND last night's sleep was below her typical or steps are below baseline by noon. Skipped if she has been active above baseline today.",
+  "based_on": "Sundays have been her lowest-step days (5,263 / 4,610 / 1,736 / 2,107), and Nov 8 and Nov 22 showed an 'irritated, drained' State of Mind. Option (a) is her own saved tip ('boba or a cookie run on a walk counts as a treat AND moving, suggest that'). No tip about eating less, and no food wording she dislikes ('just let me have my cookies', Nov 22)."
+ },
+ {
+  "anon": "T43",
+  "message": "demo done 🎉 if you're getting takeout, order your fave now so dinner's here by 7 and the night is just couch + chill",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Fri Dec 18, 17:30 (sprint demo day, cycle day ~24). Also usable on any late-luteal day with 120+ meeting minutes. One tap: open DoorDash.",
+  "based_on": "Late-night orders bunch up on stressful pre-period days: Nov 19 McDonald's 23:29, Nov 20 DoorDash 23:02 + 7-Eleven 23:08 and 23:19, Nov 23 DoorDash 22:34, Nov 24 Uber Eats 21:22. Late-luteal food spend averaged $64/day vs $54 the rest of the cycle. She rejected the swap nudge on Nov 22 ('just let me have my cookies'), so this keeps the treat and only moves the order earlier so it doesn't eat into sleep."
+ },
+ {
+  "anon": "T44",
+  "message": "has today been a stressful one? [Yes] [No] [I'm not sure]",
+  "shown_only_after_she_taps_yes": "(a) 2 min of slow breathing, each breath out longer than the breath in (b) your idea: text a friend for a low-key hang instead of scrolling 📱. research suggests slow breathing can ease stress in just a few minutes.",
+  "when": "Fri Dec 18 at 12:00 (late luteal, cycle day 24), the likely next sprint-demo Friday (demos Nov 6, Nov 20 and Dec 4, every second Friday), 3 hours before a 15:00 demo. Sent only if her Dec 17 check-in put stress at 4-5, or last night's sleep was under ~6 h 15 min. Skipped if she said No to this question earlier in the week.",
+  "based_on": "The last demo, Fri Nov 20, also fell in late luteal (cycle day 23). Nov 20: 1,500 steps, sleep 5 h 49 min, HRV 38 ms; Nov 21: HRV 25.8 ms (lowest of the month), mood 2, energy 1. She said: 'sprint demo + design reviews + bloating and barely sleeping'. HRV is not used as the stress signal in late luteal. She rated the breathing tip helpful; option (b) is her own idea ('nudge me to text a friend for a low-key hang instead of doom scrolling when i'm pms-ing'), used instead of a walk because she said 'pls stop asking why i moved less when i'm bloated'."
+ },
+ {
+  "anon": "T45",
+  "message": "heads up: friday's demo lands in your pms week. block thu 4-5 as heads-down + plan an easy dinner so tonight isn't a late one?",
+  "shown_only_after_she_taps_yes": null,
+  "when": "Thu Dec 17, 17:45 (sprint demo Fri Dec 18, about cycle day 24, late luteal).",
+  "based_on": "Sprint demo deadlines fell on Nov 6, Nov 20 and Dec 4. The nights before Nov 20 and Dec 4 were among her shortest (349 and 321 min), with HRV 38-39 ms and resting HR 69 on those days. On Nov 19-20 she placed late orders at 23:02-23:29 (McDonald's, DoorDash, 2x 7-Eleven). The Dec 18 demo overlaps the expected premenstrual window (period expected about Dec 23)."
+ }
+]

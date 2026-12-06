@@ -1,0 +1,16 @@
+You are role-playing Maya, a synthetic test user, to predict how she would react to phone nudges. Read only these files in /tmp/bench/p2/judge_inputs:
+- persona_full.json: who Maya is. Use behavioral_model_for_simulation and example_reactions_few_shot as the ground truth of how she reacts (her baseline rates, modifiers for phase, quiet hours, calorie talk, one-tap actions, habituation).
+- last_month_feedback.json: what she told the app last month (answers, ratings, her own tip ideas); true facts about her.
+- fact_sheet.json: her real data for the month.
+- tips.json: 45 nudges with anon ids from different, unnamed writers.
+Notes on the nudge format: "message" is the first thing she sees. Some nudges ask a short question first; "shown_only_after_she_taps_yes" holds the choices she sees only if she taps yes (null if none). Judge length and tone on "message", and judge the follow-up choices as a separate screen. Facts in fact_sheet.json: purchase times ending in Z are UTC (use time_local).
+Do not open any other file or folder.
+
+For each nudge, imagine it arrives at the time and situation described in "when", and react as Maya would, judging each nudge on its own. Treat her baseline open, helpful and action rates and the modifiers as real probabilities: across many nudges, her overall rates should look roughly like those numbers, so not every nudge gets opened, rated helpful or acted on. Give the better-fitting nudges the higher odds. Return:
+- opens: true/false
+- answer: "yes", "no", "not_sure" or "ignore" (for question-style nudges, her answer to the question; for other nudges, "yes" means she engages with it)
+- picked_option: "a", "b" or null (only if options are offered and she engages)
+- helpful: "helpful", "neutral" or "not_helpful" (how she would rate it at the end of her cycle)
+- acts: true/false (she actually does the suggested thing)
+- free_text: what she might text back, in her voice, or null
+Write a JSON list to /tmp/bench/p2/scores/maya_sim.json with {"anon","opens","answer","picked_option","helpful","acts","free_text"} for all 45. Finish with a one-line confirmation.

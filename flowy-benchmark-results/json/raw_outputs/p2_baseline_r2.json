@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "text": "office day check: grab lunch outside or walk the long way 🌤️ even 15 min of daylight takes the edge off the afternoon",
+    "when": "Tue Dec 8, Thu Dec 10, Tue Dec 15 (cycle days 14-21, follicular/ovulatory into early luteal), 11:50, only if steps < 3,000 by 11:45. Skip if another nudge already went out that day.",
+    "data_basis": "Time in daylight was 16-99 min/day (most days 20-50 min); steps were under 5,000 on 13 of 30 days; Apple Exercise time under 10 min on 22 of 30 days. Your low-HRV days (36-40 ms on 11/18, 11/19, 11/24, 12/3) fell in weeks with little movement. Lunch (11:45-12:30) is one of your preferred nudge windows."
+  },
+  {
+    "id": 2,
+    "text": "short sleep last night. no 11:30 bedtime talk, promise: want a phone-down reminder at 12:30 + your chill playlist?",
+    "when": "Trigger: previous night's sleep was under 6 h (360 min). Send 17:45-18:30 that day. At most 2 a week, and never on a day another nudge already went out. Most likely Dec 7-22.",
+    "data_basis": "You averaged 6.4 h of sleep over 30 days (382 min) against an 8 h need; you slept under 6 h on 11 nights, including 304-321 min on 11/23, 11/24 and 12/4. Your usual time to bed is about 01:00-02:00. Past wind-down nudges for 23:30, sent at 22:45, got 'no' twice ('i'm not tired at 11:30'), but you started the playlist once (11/14). 00:30 is when your quiet hours start."
+  },
+  {
+    "id": 3,
+    "text": "energy's up this week ✨ wed hot yoga is the one you actually love going to. save your spot for tonight?",
+    "when": "Wed Dec 9 (about cycle day 15, ovulatory, a high-energy phase), 17:30.",
+    "data_basis": "You logged only 6 workouts in 30 days, against a target of 4 a week. You went to Wednesday hot yoga on 11/11 and 12/2, but to 0 of the 4 Monday classes (11/9, 11/16, 11/23, 11/30), and to Thursday pilates only once (11/5). The persona notes higher energy in the follicular/ovulatory phase. Your resting HR has been 63-70 against a 62 baseline, and HRV averaged 46 ms against a 58 ms baseline."
+  },
+  {
+    "id": 4,
+    "text": "therapy tonight. last cycle's rough patch was nov 21-25, might be worth bringing up so you two can plan for next week 💛",
+    "when": "Wed Dec 16, 12:00 (therapy at 17:15; about cycle day 22, just before the late-luteal window).",
+    "data_basis": "Your mood check-ins were 1-2/5 on 11/21-11/25, and State of Mind valence hit -0.91 on 11/24 (irritated, drained), the lowest of the month. HRV averaged 40 ms and resting HR 69 that week, against 49 ms and 66 earlier. The next window is expected about Dec 18-22. GAD-7 was 9 in your profile; biweekly telehealth therapy was on 11/18 and 12/2, so the next is 12/16."
+  },
+  {
+    "id": 5,
+    "text": "heads up: friday's demo lands in your pms week. block thu 4-5 as heads-down + plan an easy dinner so tonight isn't a late one?",
+    "when": "Thu Dec 17, 17:45 (sprint demo Fri Dec 18, about cycle day 24, late luteal).",
+    "data_basis": "Sprint demo deadlines fell on 11/6, 11/20 and 12/4. The nights before 11/20 and 12/4 were among your shortest (349 and 321 min), with HRV 38-39 ms and resting HR 69 on those days. On 11/19-11/20 you placed late orders at 23:02-23:29 (McDonald's, DoorDash, 2x 7-Eleven). The 12/18 demo overlaps the expected premenstrual window (period expected about Dec 23)."
+  },
+  {
+    "id": 6,
+    "text": "demo's done 🎉 pms week snack drop? one tap to send your faves (queso, chips, cookies) via h-e-b curbside for tomorrow",
+    "when": "Fri Dec 18, 18:00 (about cycle day 24, start of late luteal).",
+    "data_basis": "In the late-luteal days 11/20-11/24, food delivery and fast-food spending averaged $64/day, against $46 earlier in the cycle. Many orders came at 21:00-23:30, with up to 3 orders in one night (11/20). Cravings were logged as salty/sweet/carbs on 11/21-11/25. You turned down a swap nudge ('just let me have my cookies'), so this keeps the treats and only makes them easier to have on hand. H-E-B Curbside is already in your apps."
+  },
+  {
+    "id": 7,
+    "text": "tomorrow = lazy sunday? no alarm, no plans before noon. your sleep + recovery bounce back best on slow sundays 🐈",
+    "when": "Sat Dec 19, 17:45 (about cycle day 25, late luteal).",
+    "data_basis": "Sundays had your longest sleep (517 min on 11/8, 442 on 11/15, 475 on 11/29) and some of your best HRV (65 and 55 ms on 11/8 and 11/29). Saturdays after late Fridays had your lowest HRV of the month: 27 ms on 11/14 and 26 ms on 11/21, with bedtimes of 03:45 and 02:17. Premenstrual weekends (11/21-11/22) showed mood 2/5 and 'irritated, drained'."
+  },
+  {
+    "id": 8,
+    "text": "day 1: ibuprofen with food now, before cramps peak. last time you said 'took it at 12 instead of 3, way better day' 💪",
+    "when": "Trigger: period logged as started (expected about Dec 23-24). Send 11:45 on cycle days 1-2.",
+    "data_basis": "Heavy flow and moderate cramps were logged on 11/25-11/26, with fatigue, energy 1/5 and mood 2-3/5. The early-ibuprofen nudges on 11/25-11/26 were your only nudges rated 'helpful' and acted on both times. You wrote: 'took it at 12 instead of 3, way better day'. Those nudges went out at 17:45-18:20, but you took the pill around noon, so this one moves to 11:45."
+  }
+]
