@@ -9,7 +9,7 @@ from reasoning_agent.demo import run
 from reasoning_agent.memory import InMemoryPersonalMemory, JsonFilePersonalMemory
 from reasoning_agent.reasoner import ClaudeReasoner, Decision, MockReasoner, ReasonerError
 from reasoning_agent.rules import CLINICIAN_LINE
-from reasoning_agent.streams import persona_streams
+from reasoning_agent.simulator import persona_streams
 
 MAYA_ONBOARDING = date(2026, 9, 29)
 

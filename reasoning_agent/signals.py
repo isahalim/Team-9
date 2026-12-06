@@ -162,7 +162,7 @@ def build_cycle(profile, flow_days, onboarding_start: Optional[date], today: dat
             save_onboarding(user, onboarding_start, None, profile.hormonal_contraception, today=today)
         except ValueError:
             pass
-        # One-time import of her old period app's history (persona: cycle_history_last_6).
+        # One-time import of her old period app's history (onboarding profile: prior cycle lengths).
         starts, s = [], onboarding_start
         for length in reversed(profile.prior_cycle_lengths):
             s = s - timedelta(days=length)

@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from reasoning_agent.streams import persona_streams
+from reasoning_agent.simulator import persona_streams
 
 
 class TestPersonaStreams(unittest.TestCase):

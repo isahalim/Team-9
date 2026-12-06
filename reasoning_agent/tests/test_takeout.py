@@ -50,13 +50,13 @@ class TestTakeout(unittest.TestCase):
         ids = {t["tip_id"] for t in fill_context(know_28_tips(), {})}
         self.assertEqual(ids, {"tip_63", "tip_64", "tip_65", "tip_66"})
 
-    def test_alcohol_items_never_used(self):
+    def test_drinks_are_never_her_usual_item(self):
         g = GmailReceipts([{"received_at": (DAY - timedelta(days=1)).isoformat() + "T19:00:00-05:00",
                             "merchant": "Taco Town", "kind": "takeout",
                             "items": ["margarita", "2 tacos", "chips and salsa"], "total_usd": 30}])
         p = g.fetch(DAY - timedelta(days=3), DAY)
         self.assertEqual(p[0].category, "takeout")
-        self.assertNotIn("margarita", p[0].items)
+        self.assertEqual(takeout_slots(p, DAY)["usual_item"], "2 tacos")
 
     def test_all_food_tips_are_adapted(self):
         for t in know_28_tips():

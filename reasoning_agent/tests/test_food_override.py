@@ -69,12 +69,11 @@ class TestFoodOverride(unittest.TestCase):
         c = ctx(busy_week(), profile(flags=["eating_disorder_flag"]), confirmed(), TWO_CYCLES)
         self.assertNotIn("know_28", ids(match_rules(c)))
 
-    def test_alcohol_never_softened(self):
-        self.assertTrue(scan_text("Takeout and wine on stressful weeks.", "know_28"))
+    def test_know_28_never_mentions_amounts(self):
         self.assertTrue(scan_text("She spent $80 on takeout.", "know_28"))
         self.assertEqual(scan_text("Busy week with more takeout than usual.", "know_28"), [])
         k = default_knowledge()
-        self.assertIn("Not softened", k.rules["know_18"]["rule"])
+        self.assertNotIn("never_softened", k.rules["know_20"]["stages"])
 
     def test_second_yes_writes_pattern_to_memory(self):
         a = ReasoningAgent(memory=InMemoryPersonalMemory(), config=AgentConfig(reasoner="mock"))

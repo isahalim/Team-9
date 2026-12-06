@@ -22,8 +22,9 @@ LIGHTER = ("salad", "grilled", "soup", "veggie", "vegetable", "broth", "steamed"
            "apple slices", "side greens")
 SWEET_DRINK = ("cola", "soda", "coke", "sprite", "lemonade", "milkshake", "shake", "sweet tea", "boba",
                "frappe", "fanta", "dr pepper")
-ALCOHOL = ("wine", "beer", "seltzer", "vodka", "tequila", "whiskey", "gin", "rum", "cocktail", "margarita",
-           "sake", "soju")
+# Drinks that are not a main dish (so never her "usual_item").
+DRINKS_NOT_MAINS = ("wine", "beer", "seltzer", "vodka", "tequila", "whiskey", "gin", "rum", "cocktail",
+                    "margarita", "sake", "soju", "water", "coffee", "tea")
 SIZE = re.compile(r"\blarge\b", re.I)
 
 
@@ -44,12 +45,11 @@ def takeout_slots(orders, day, lookback=LOOKBACK_DAYS):
     if not recent:
         return {}
     restaurant, n = Counter(o.merchant for o in recent).most_common(1)[0]
-    items = Counter(_clean(i) for o in recent if o.merchant == restaurant for i in o.items
-                    if not _has(i, ALCOHOL))
+    items = Counter(_clean(i) for o in recent if o.merchant == restaurant for i in o.items)
     if not items:
         return {}
     slots = {"restaurant": restaurant, "restaurant_orders_30d": n}
-    mains = [i for i, _ in items.most_common() if not _has(i, SWEET_DRINK + LIGHTER)]
+    mains = [i for i, _ in items.most_common() if not _has(i, SWEET_DRINK + LIGHTER + DRINKS_NOT_MAINS)]
     if mains:
         slots["usual_item"] = SIZE.sub("", mains[0]).strip()
     lighter = [i for i, _ in items.most_common() if _has(i, LIGHTER) and not SIZE.search(i)]

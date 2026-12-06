@@ -1,6 +1,6 @@
 {
   "name": "CycleTune tip library",
-  "version": "1.8-draft",
+  "version": "1.9-draft",
   "date": "2026-12-06",
   "evidence_tiers": {
     "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
@@ -12,7 +12,7 @@
     "adapted_literature": "The technique is studied (see evidence and adapted_from), but no study tested it for this exact situation, such as a takeout-heavy week the user herself confirmed as stressful. The app must not say 'research suggests' for this tip; it says it is based on her own pattern. Needs expert sign-off (expert_verified) before it ships."
   },
   "context_slots": {
-    "rule": "A tip with context_slots may name a restaurant or menu item only through these slots, and every slot comes from her own Gmail takeout receipts in the last 30 days. If a slot can't be filled, the tip is dropped for today. An item is only ever suggested if she has ordered it at that restaurant before, so it is on that menu. Alcohol items are never used.",
+    "rule": "A tip with context_slots may name a restaurant or menu item only through these slots, and every slot comes from her own Gmail takeout receipts in the last 30 days. If a slot can't be filled, the tip is dropped for today. An item is only ever suggested if she has ordered it at that restaurant before, so it is on that menu.",
     "slots": {
       "restaurant": "the restaurant she ordered from most in the last 30 days",
       "usual_item": "her most-ordered main there (size word removed)",

@@ -56,10 +56,13 @@ class RuleMatch:
     escalate: bool = False
     deliver_at: Optional[str] = None  # event-driven rules (know_11, know_16): right after the receipt
     cycle_specific: bool = False  # tied to a cycle phase (product choice: wins ties)
+    personal_first: bool = False  # learning phase 2: her own history ranks before literature confidence
 
     def rank_key(self):
-        return (0 if self.escalate else 1, CONFIDENCE_RANK.get(self.confidence, 9), 0 if self.boosted else 1,
-                -(self.yes_rate if self.yes_rate is not None else 0.5), 0 if self.deliver_at else 1,
+        conf = CONFIDENCE_RANK.get(self.confidence, 9)
+        mine = (0 if self.boosted else 1, -(self.yes_rate if self.yes_rate is not None else 0.5))
+        order = (*mine, conf) if self.personal_first else (conf, *mine)
+        return (0 if self.escalate else 1, *order, 0 if self.deliver_at else 1,
                 0 if self.cycle_specific else 1, self.rule_id)
 
 
@@ -69,6 +72,7 @@ class MatchResult:
     candidates: list = field(default_factory=list)  # ranked RuleMatch
     blocked: dict = field(default_factory=dict)  # rule_id -> why it did not fire (gates/memory only)
     background: list = field(default_factory=list)  # context notes from background rules
+    learning_phase: int = 1  # 1: first cycle, domain knowledge leads; 2: personal memory leads
 
 
 @dataclass
@@ -373,18 +377,24 @@ def t_know_16(ctx):
 
 
 # Stage 2 of the food / spending guardrail (global_policy.personal_override). Tunable.
-UNLOCK_MIN_STARTS = 2  # two logged period starts = one complete cycle of data
+UNLOCK_MIN_STARTS = 2  # two period starts logged while using the app = one complete cycle of data
 UNLOCK_NO_LOG_DAYS = 35  # if she does not log periods: about one cycle plus a week
 UNLOCK_MIN_YES = 2  # yes answers to the know_20 question, at least a week apart
 
 
+def learning_phase(ctx) -> int:
+    """1 during her first cycle in the app (domain knowledge leads), 2 after it (personal memory leads)."""
+    logged = _logged_starts(ctx)
+    if not logged:  # she doesn't log periods: fall back to days of data
+        return 2 if ctx.s.data_days >= UNLOCK_NO_LOG_DAYS else 1
+    first_day = ctx.day - timedelta(days=ctx.s.data_days)
+    in_app = [st for st in logged if st >= first_day]  # an imported period-app history doesn't count
+    return 2 if len(in_app) >= UNLOCK_MIN_STARTS else 1
+
+
 def food_stress_unlocked(ctx) -> bool:
-    """Stage 2: one full cycle of data, and she confirmed the pattern herself twice."""
-    starts = _logged_starts(ctx)
-    if starts:
-        if len(starts) < UNLOCK_MIN_STARTS:
-            return False
-    elif ctx.s.data_days < UNLOCK_NO_LOG_DAYS:
+    """Stage 2: learning phase 2 (one full cycle of data), and she confirmed the pattern herself twice."""
+    if learning_phase(ctx) < 2:
         return False
     yes_days = sorted(a.day for a in ctx.memory.answers(ctx.user_id, "know_20") if a.answer == "yes")
     separate = [d for i, d in enumerate(yes_days) if i == 0 or (d - yes_days[i - 1]).days >= 7]
@@ -486,7 +496,7 @@ def background_notes(ctx: RuleContext) -> list:
 
 
 def match_rules(ctx: RuleContext) -> MatchResult:
-    out = MatchResult(background=background_notes(ctx))
+    out = MatchResult(background=background_notes(ctx), learning_phase=learning_phase(ctx))
     out.safety = check_safety(ctx)
     if out.safety:
         return out
@@ -514,6 +524,6 @@ def match_rules(ctx: RuleContext) -> MatchResult:
             boosted=any(p.rule_id == rule_id and p.kind == "boost" for p in pats),
             yes_rate=yes_rate, escalate=rule["type"] == "escalate",
             cycle_specific=not str(rule.get("cycle_phase") or "any").startswith("any"),
-            deliver_at=_deliver_at(ctx.s, rule_id)))
+            deliver_at=_deliver_at(ctx.s, rule_id), personal_first=out.learning_phase == 2))
     out.candidates.sort(key=RuleMatch.rank_key)
     return out

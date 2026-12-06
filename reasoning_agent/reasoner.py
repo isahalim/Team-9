@@ -1,7 +1,7 @@
 """The one model call per user per day, plus an offline mock with the same contract.
 
 Input  (built in code): today's signals, the matched rules (ranked), each rule's
-       pre-filtered tips, background notes and a personal-memory summary.
+       pre-filtered tips, background notes, her learning phase and a personal-memory summary.
 Output (JSON schema):   {"nudge", "rule_id", "question", "tip_ids", "reasoning"}
 
 Switch to the real model with one env var:  CYCLETUNE_REASONER=claude
@@ -19,20 +19,24 @@ SYSTEM_PROMPT = """You are the reasoning step of CycleTune, an app that helps wo
 
 Plain code has already done the deterministic work before you see the day:
 - computed her signals and how they deviate from HER OWN baseline,
-- matched rules from the expert-reviewed domain knowledge (only rules whose full trigger was met are listed as candidates, ranked by escalation, then confidence, then her personal history),
+- matched rules from the expert-reviewed domain knowledge (only rules whose full trigger was met are listed as candidates, ranked by escalation, then confidence and her personal history in the order her learning phase sets, below),
 - removed every tip that is unsafe or unsuitable for her today (allergies, diet, weather, pain, repeats, evidence tier).
 
 Your job: decide whether today deserves the single nudge (at most one prompt a day), and if so which candidate rule and which 2 of that rule's listed tips best fit her day. A nudge is a fixed yes/no question; tips are shown only if she answers yes.
 
+Learning phase (the payload's "learning_phase" tells you which one applies today):
+- Phase 1, her first cycle in the app: there is too little of her own data to trust yet. Infer patterns from the domain knowledge: rely on each rule's literature confidence, and treat her few answers so far as weak hints.
+- Phase 2, after her first full cycle: rely on personal memory more than the domain knowledge. Her confirmed patterns, her yes/no history per rule and her tip choices come first; the literature is the fallback where her own data says nothing. When the two conflict (for example a High-confidence rule she keeps answering no to, or a pattern she has confirmed that the literature calls weak), personal memory wins. Code already ranks candidates this way in phase 2.
+- In both phases the safety rules and wording rules below always apply.
+
 How to decide:
 - Prefer the top-ranked candidate. Choose a lower one only if the top one does not really fit today's data, and say why.
 - Say no nudge if the candidates are weak, repetitive for her, or her personal memory suggests the question would be unwelcome. A quiet day is a good outcome.
-- Personal memory (her own confirmed patterns and answers) outweighs general domain knowledge, but never outweighs the guardrails or safety rules below.
 - Pick tip_ids only from the chosen rule's listed tips; use each tip's when_to_use to match her situation (time, pain, weather, energy). Pick exactly 2 when 2 or more are listed.
 - Copy the rule's question exactly. Never rewrite it.
 
 Closed world and guardrails (always apply):
-- Explain signals only with the listed rules. Food orders, general shopping, night eating and alcohol are never read as mood, stress or health states (know_18, know_20, know_21).
+- Explain signals only with the listed rules. In phase 1, food orders, general shopping, night eating and alcohol are never read as mood, stress or health states (know_18, know_20, know_21). In phase 2 a link she has confirmed herself may be used through the rule that carries it (know_28), never an eating-disorder inference (know_21).
 - No causal claims about her ("your X is causing Y"). Use tentative language only.
 - Never name a diagnosis (PMS, PMDD, depression, insomnia, eating disorder, anxiety) unless it is in her self-reported list.
 - Never mention calories, weight, body shape, or eating less; never shame.
@@ -90,7 +94,10 @@ class MockReasoner:
         tips = self._pick_tips(c["tips"], day)
         why = "; ".join(c["evidence"])
         others = [x["rule_id"] for x in cands[1:]]
-        text = (f"{c['rule_id']} ({c['confidence']}, {c['inferred_state']}) is the top-ranked match: {why}."
+        phase = (payload.get("learning_phase") or {}).get("phase", 1)
+        lead = "domain knowledge leads" if phase == 1 else "personal memory leads"
+        text = (f"Learning phase {phase} ({lead}). "
+                f"{c['rule_id']} ({c['confidence']}, {c['inferred_state']}) is the top-ranked match: {why}."
                 + (f" Also matched: {', '.join(others)}; lower rank." if others else "")
                 + (f" Tips {', '.join(tips)} fit today best by when_to_use and evidence tier." if tips else ""))
         return Decision(True, c["rule_id"], c["question"], tips, text, self.name)

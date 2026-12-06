@@ -7,7 +7,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 KNOWLEDGE_PATH = REPO_ROOT / "Literature_Memory" / "reasoning_knowledge.json"
 TIPS_PATH = REPO_ROOT / "Literature_Memory" / "tips.json"
-PERSONA_DIR = REPO_ROOT / "Persona-data-to-ingest"
 
 MODEL = "claude-opus-5-5"
 

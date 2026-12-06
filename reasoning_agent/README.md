@@ -21,16 +21,17 @@ log. Set `CYCLETUNE_FALLBACK_TO_MOCK=0` to make failures raise instead.
 
 | File | What it does |
 |---|---|
-| `streams.py` | One adapter per data stream behind `fetch(start, end)`: HealthKit sleep, steps, symptoms and period flow; Plaid purchases; Gmail receipts (mock fixture); WeatherKit; the in-app check-in; and the onboarding profile. The demo reads the personas in `Persona-data-to-ingest/`. To connect a real API, replace one adapter. |
+| `streams.py` | The record types, the adapter interface `fetch(start, end)`, `UserStreams` (everything the agent can read for one user) and the parsed-receipt adapter. No persona code. To connect a real API, supply a live adapter. |
+| `simulator/` | The simulated users, used only by `demo.py` and the tests. `personas.py` has the adapters that read `Persona-data-to-ingest/` and `simulator/mock_data/` into a `UserStreams`, as if they were HealthKit, Plaid, Gmail and WeatherKit. `user.py` plays the user: what she types at onboarding and how she taps on a nudge (from the persona's hidden ground truth). The agent never imports this package, and a test checks that. |
 | `signals.py` | Today's signals and how they compare with her own baseline: last night's sleep vs her 14-night median, yesterday's steps vs her 28-day median, the 7-day step mean without bleeding days, recent check-ins, symptoms, food-order counts, and weather. It also rebuilds her period log with `tools/cycle_log.py` and her phase with `tools/cycle_phase.py`. |
-| `rules.py` | Code before the model. It runs GR-SAFETY first, then the hard gates (opt-outs, eating-disorder flag, phase reliability, baseline data), then personal memory (mute, two recent "no" answers, cooldown), then each rule's two-signal trigger. Matches are ranked: escalation, then confidence, then personal memory, then cycle-specific rules. |
+| `rules.py` | Code before the model. It runs GR-SAFETY first, then the hard gates (opt-outs, eating-disorder flag, phase reliability, baseline data), then personal memory (mute, two recent "no" answers, cooldown), then each rule's two-signal trigger. Matches are ranked: escalation first. In learning phase 1 (her first cycle in the app), literature confidence comes next, then personal memory; in phase 2, personal memory comes before confidence. |
 | `reasoner.py` | The single model call (`claude-opus-5-5`, adaptive thinking, JSON-schema output, server-side refusal fallback), plus `MockReasoner`, which has the same contract and runs offline. |
 | `observations.py` | Nudge wording. Each nudge opens with a short observation of her own data ("You slept about 1 hour less than usual last night."), then the fixed yes/no ask. Code fills `observation_variants` from the knowledge file with rounded numbers. Variants rotate per user, so a repeated nudge is worded differently. If no variant can be filled, the plain question is used. |
 | `takeout.py` | Her takeout context from Gmail receipts (restaurant, usual item, a lighter item, a sweet drink, a large size she has ordered) and the slot filling for food tips. A tip that needs a slot she has no data for is dropped. |
 | `guardrails.py` | Code after the model. The rule must be one of today's matches, the question is always the fixed one, and the tips must belong to the rule and have passed the filter. The reasoning trace is scanned for diagnoses, causal claims, weight or calorie talk, and food or alcohol read as mood or stress. If any check fails, the mock's decision is used. |
 | `memory.py` | Personal memory interface plus an in-memory stub and a JSON-file stub. A teammate owns the real version. |
 | `agent.py` | `ReasoningAgent.run_day()` and `.answer()`, which tie it all together. |
-| `demo.py` | Simulates a persona day by day and prints each prompt, her tap and the reasoning. |
+| `demo.py` | Runs a simulated user day by day: builds her streams with `simulator/`, hands them to the agent, plays her tap and prints each prompt and the reasoning. |
 
 ## How a day flows
 
@@ -46,9 +47,9 @@ Cost: the model is called only on days with a matched rule and a free slot, abou
 
 ## What is mocked
 
-* **Data:** all streams come from the synthetic persona files. The agent never reads `latent_ground_truth`. Only the demo's answer simulator uses it, to fake her taps.
+* **Data:** all streams come from the synthetic persona files, read only by `simulator/`. The agent sees them only through `UserStreams`, as it would see live APIs. The hidden ground truth (`latent_ground_truth`, `cycle_ground_truth`) is read only by `simulator/user.py`, to play her.
 * **Onboarding:** her last period start is the persona's first ground-truth cycle start, and her older history comes from the persona's `cycle_history_last_6` (treated as an imported period-app export).
-* **Gmail receipts:** a small hand-made fixture, `mock_data/gmail_receipts.json` (coffee runs, a bakery cookie, a chocolate shop). Receipts have times and items, which Plaid lacks, so know_11 (sweet purchase) and know_16 (afternoon caffeine after a short night) can fire. They are event-driven: the nudge goes out 10 minutes after the receipt. In production the receipt webhook would trigger that run.
+* **Gmail receipts:** a small hand-made fixture, `simulator/mock_data/gmail_receipts.json` (coffee runs, a bakery cookie, a chocolate shop). Receipts have times and items, which Plaid lacks, so know_11 (sweet purchase) and know_16 (afternoon caffeine after a short night) can fire. They are event-driven: the nudge goes out 10 minutes after the receipt. In production the receipt webhook would trigger that run.
 * **Personal memory:** an in-memory stub.
 * **Reasoner:** `MockReasoner` by default. It picks the top-ranked rule and the 2 tips that best fit `when_to_use`.
 
@@ -61,16 +62,16 @@ Cost: the model is called only on days with a matched rule and a free slot, abou
 - **Medium-confidence rules need a second signal**, such as a check-in or her own history. That includes know_13.
 - **know_11 and know_16 use Gmail receipts,** which have times and items. Plaid has neither. The nudge goes out shortly after the receipt.
 - **Food and spending, two stages.** Stage 1 (default): food orders and spending are never read as stress; know_20 only asks a neutral question. Stage 2: after one full cycle of data (2 logged period starts, or 35 days if she doesn't log periods) and 2 yes answers to know_20 at least a week apart, her confirmed pattern goes into personal memory, know_28 nudges on it directly, and know_20 is no longer asked.
-- **Never softened:** alcohol purchases (know_18) are never used for nudges, questions or tip choice, and the eating-disorder block (know_21) and GR-SAFETY always win.
+- **Learning phases.** Phase 1 is her first cycle in the app (fewer than 2 period starts logged in the app, or under 35 days if she doesn't log periods): patterns are inferred from the domain knowledge. Phase 2 is after that: personal memory leads, and when it conflicts with the domain knowledge, personal memory wins. GR-SAFETY, the eating-disorder block (know_21) and the wording rules apply in both phases. The model is told the phase in every call.
 - **Tip evidence basis:** each tip in `tips.json` has `evidence_basis`. `direct_literature` means a cited study tested this kind of tip for the rule's situation. `adapted_literature` (all know_28 tips, each with `adapted_from`) means the technique is studied but not for her exact pattern, so the app presents it as based on her own pattern, never as "research suggests", and it needs expert sign-off before release.
-- **Food tips use only her own orders.** Tips with `context_slots` (tip_67 to tip_72) fill in her most-ordered restaurant and items she has actually ordered there, from Gmail takeout receipts in the last 30 days. Naming only items she has bought there keeps the tip true to her and to that menu, with no menu lookup. If a slot can't be filled, the tip is dropped. Alcohol items are never kept. Preview: `python -m reasoning_agent.demo --persona maya --food-tips`.
+- **Food tips use only her own orders.** Tips with `context_slots` (tip_67 to tip_72) fill in her most-ordered restaurant and items she has actually ordered there, from Gmail takeout receipts in the last 30 days. Naming only items she has bought there keeps the tip true to her and to that menu, with no menu lookup. If a slot can't be filled, the tip is dropped. Drinks are never used as her usual item. Preview: `python -m reasoning_agent.demo --persona maya --food-tips`.
 
 ## Receipt and menu pipeline (production plan)
 
 There is still one reasoning agent and one Claude call per user per day. The receipt work runs as background jobs that prepare data before that call, the same way the other data streams do.
 
-1. **Receipt parsing, one small call per new order email.** When a takeout email arrives, it becomes `{restaurant, items, time, total}` plus item tags (lighter, sweet drink, large size). Most takeout email comes from a few senders (DoorDash, Uber Eats, Grubhub, restaurant ordering systems), so a template parser per sender handles most of it. A small model such as Haiku, with a fixed output schema, handles the rest and does the item tagging. Alcohol items are dropped here.
+1. **Receipt parsing, one small call per new order email.** When a takeout email arrives, it becomes `{restaurant, items, time, total}` plus item tags (lighter, sweet drink, large size). Most takeout email comes from a few senders (DoorDash, Uber Eats, Grubhub, restaurant ordering systems), so a template parser per sender handles most of it. A small model such as Haiku, with a fixed output schema, handles the rest and does the item tagging.
 2. **Menu lookup, later and only if needed.** One call with web search (or a menu API) per new restaurant, cached and shared by every user who orders there. It tags menu items the same way as step 1. This is needed only to suggest items she has never ordered.
 3. **Tip matching stays in code.** Food tips have `{restaurant}`, `{usual_item}`, `{lighter_item}`, `{sweet_drink}` and `{large_item}` slots. Code fills them from her parsed receipts (and the cached menu, once it exists). A tip whose slots can't be filled is dropped for the day. The model never writes the food suggestion itself.
 
-**Demo:** the mock receipts in `mock_data/gmail_receipts.json` are already structured, so step 1 is skipped. Step 2 is replaced by her own order history: a tip only names an item she has already ordered at that restaurant, so it is on that menu.
+**Demo:** the mock receipts in `simulator/mock_data/gmail_receipts.json` are already structured, so step 1 is skipped. Step 2 is replaced by her own order history: a tip only names an item she has already ordered at that restaurant, so it is on that menu.

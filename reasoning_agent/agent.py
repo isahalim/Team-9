@@ -186,7 +186,8 @@ class ReasoningAgent:
                                       [n.get("variant") for n in log
                                        if n["rule_id"] == c.rule_id and n.get("variant") is not None])
                     for c in kept}
-        payload = self.build_payload(ctx, kept, filtered, m.background, {k: v[0] for k, v in rendered.items()})
+        payload = self.build_payload(ctx, kept, filtered, m.background, {k: v[0] for k, v in rendered.items()},
+                                     m.learning_phase)
         decision = self._call(payload)
         plan.post_check += [f"live call failed, used mock: {n}" for n in decision.notes]
         cands = {c.rule_id: c for c in kept}
@@ -225,7 +226,7 @@ class ReasoningAgent:
             d.notes.append(str(e))
             return d
 
-    def build_payload(self, ctx, candidates, filtered, background, questions=None):
+    def build_payload(self, ctx, candidates, filtered, background, questions=None, learning_phase=1):
         s, p = ctx.s, ctx.profile
         rules = self.knowledge.rules
         cands = []
@@ -249,6 +250,13 @@ class ReasoningAgent:
             "today": s.summary(),
             "candidates": cands,
             "background_notes": background,
+            "learning_phase": {
+                "phase": learning_phase,
+                "meaning": ("phase 1: her first cycle in the app; infer patterns from the domain knowledge"
+                            if learning_phase == 1 else
+                            "phase 2: at least one full cycle of her own data; personal memory leads, and wins "
+                            "over the domain knowledge when they conflict (safety rules still apply)"),
+            },
             "personal_memory": {
                 "confirmed_patterns": [{"rule_id": x.rule_id, "kind": x.kind, "note": x.note}
                                        for x in self.memory.confirmed_patterns(ctx.user_id, s.day)],
