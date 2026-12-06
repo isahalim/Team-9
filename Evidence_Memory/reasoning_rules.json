@@ -47,7 +47,7 @@
       ]
     }
   },
-  "rules": [
+  "reasoning_rules": [
     {
       "id": "R01",
       "type": "nudge",
