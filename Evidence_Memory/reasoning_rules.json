@@ -1,12 +1,12 @@
 {
-  "name": "CycleTune agent rules",
+  "name": "CycleTune agent reasoning rules",
   "version": "2.0-draft",
   "date": "2026-12-05",
   "how_to_verify": "expert_annotation = y means the expert rated every source paper (accuracy and relevance are shown in source_papers). After reviewing a rule, set expert_verified to y; leave n if it still needs review or a change.",
   "global_policy": {
-    "evidence_basis": "Only the 45 A/B-tier papers Ray annotated in knowledge-graph-review-v3_RC.xlsx (all marked 'finding accurate: Yes'). C-tier papers are not used. A rule may trigger only if at least one source paper has Ray relevance High or Medium; Low-relevance papers only support.",
+    "evidence_basis": "Only the 45 A/B-tier papers the expert annotated in knowledge-graph-review-v3_RC.xlsx (all marked 'finding accurate: Yes'). C-tier papers are not used. A rule may trigger only if at least one source paper has expert relevance High or Medium; Low-relevance papers only support.",
     "confidence_rubric": {
-      "High": "A/A- meta-analysis of experiments or RCTs, consistent, Ray relevance High",
+      "High": "A/A- meta-analysis of experiments or RCTs, consistent, expert relevance High",
       "Medium": "B-tier meta-analysis or strong cohort/diary study, or A-tier with heterogeneity / indirect relevance",
       "Low": "single small or associational study, conflicting results, or Low relevance"
     },
@@ -60,7 +60,7 @@
       "cycle_phase": "late_luteal (last ~7 days before predicted period)",
       "direction": "late luteal phase -> stronger chocolate, sweet and salty cravings",
       "confidence": "Medium",
-      "confidence_rationale": "One well-run B-tier cohort (n=259), Ray: accurate, High relevance. v1 rated this High, but the extra supporting papers were C-tier and are no longer used.",
+      "confidence_rationale": "One well-run B-tier cohort (n=259), Expert: accurate, High relevance. v1 rated this High, but the extra supporting papers were C-tier and are no longer used.",
       "effect": "Chocolate craving score 1.81 late luteal vs 1.38-1.58 in other phases; sweets and salty cravings also higher. Total calories did not change significantly.",
       "rationale": "Cravings really do climb in the days before a period, so a craving purchase in that window is likely cycle-related rather than something to correct.",
       "allowed_nudge_wording": [
@@ -80,8 +80,8 @@
           "tier": "B (well-run cohort)",
           "design": "Prospective cohort",
           "n": "259 women, up to 2 cycles",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In the days just before the period, cravings for chocolate, sweets and salty food were clearly higher than at other times (chocolate craving score 1.81 vs 1.38-1.58). Women ate 3-4 g more protein a day after ovulation; total calories did not change significantly.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/26043860/"
         }
@@ -120,8 +120,8 @@
           "tier": "B (meta, high heterogeneity, self-report diets)",
           "design": "SR + meta-analysis",
           "n": "15 studies; 330 women",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 15 studies, women ate more in the second half of the cycle (after ovulation, before the period) than in the first half: about 168 extra calories a day on average. The effect was moderate-to-large in statistical terms, but results varied a lot between studies.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39008822/"
         },
@@ -132,8 +132,8 @@
           "tier": "B (well-run cohort)",
           "design": "Prospective cohort",
           "n": "259 women, up to 2 cycles",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In the days just before the period, cravings for chocolate, sweets and salty food were clearly higher than at other times (chocolate craving score 1.81 vs 1.38-1.58). Women ate 3-4 g more protein a day after ovulation; total calories did not change significantly.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/26043860/"
         }
@@ -153,7 +153,7 @@
       "cycle_phase": "luteal / premenstrual (habit across the cycle)",
       "direction": "regular exercise -> fewer PMS symptoms",
       "confidence": "Medium",
-      "confidence_rationale": "A- meta-analysis of RCTs, Ray: High relevance; downgraded from High because most trials had design weaknesses and results varied.",
+      "confidence_rationale": "A- meta-analysis of RCTs, Expert: High relevance; downgraded from High because most trials had design weaknesses and results varied.",
       "effect": "Clearly fewer PMS symptoms overall and in both emotional and physical symptoms with exercise programmes of >= 8 weeks.",
       "rationale": "Trials consistently point the same way, but they're small and uneven, so the nudge invites a try rather than promising relief.",
       "allowed_nudge_wording": [
@@ -172,8 +172,8 @@
           "tier": "A- (RCT meta, high heterogeneity)",
           "design": "SR + MA of RCTs",
           "n": "15 RCTs; n=717",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across exercise trials of 8 weeks or longer, women with premenstrual syndrome (PMS) who exercised had clearly fewer symptoms than those who did not: a large improvement overall, and in both emotional and physical symptoms. Most trials had design weaknesses, and results varied between them.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/32522750/"
         }
@@ -193,7 +193,7 @@
       "cycle_phase": "menses (habit across the whole cycle)",
       "direction": "regular exercise -> less period pain",
       "confidence": "High (individual trials low quality)",
-      "confidence_rationale": "Two consistent A- meta-analyses of RCTs (Cochrane + network MA of 49 trials), both Ray: High relevance. Cochrane rates the underlying trials low quality, so wording stays tentative.",
+      "confidence_rationale": "Two consistent A- meta-analyses of RCTs (Cochrane + network MA of 49 trials), both Expert: High relevance. Cochrane rates the underlying trials low quality, so wording stays tentative.",
       "effect": "Exercise reduced period pain a lot vs no exercise (Cochrane, low-quality evidence, results varied); all exercise types reduced pain in 49 trials; strength training ranked best; sessions under 30 min also worked.",
       "rationale": "This is the best-supported behaviour rule for the cycle itself; the nudge suggests something gentle today and regular movement for future cycles.",
       "allowed_nudge_wording": [
@@ -211,8 +211,8 @@
           "tier": "A- (Cochrane; low certainty)",
           "design": "Cochrane SR + MA of RCTs",
           "n": "12 RCTs; 10 in MA",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Cochrane review: exercise reduced period pain a lot compared with no treatment, but the evidence is low quality and results varied widely.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/31538328/"
         },
@@ -223,8 +223,8 @@
           "tier": "A- (RCT NMA)",
           "design": "Network MA of RCTs",
           "n": "49 RCTs; n=3,129",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Pooling 49 trials (3,129 women with painful periods), every type of exercise reduced period pain compared with no exercise. Strength (resistance) training ranked best, and short sessions under 30 minutes also worked.",
           "link": "https://doi.org/10.1186/s12905-024-03453-w"
         }
@@ -244,7 +244,7 @@
       "cycle_phase": "premenstrual",
       "direction": "association only; prospective study null",
       "confidence": "Low",
-      "confidence_rationale": "E53 meta-analysis shows an association (Ray: Medium relevance), but E54, the large prospective nurses' study (Ray: High relevance), found no significant link over time.",
+      "confidence_rationale": "E53 meta-analysis shows an association (Expert: Medium relevance), but E54, the large prospective nurses' study (Expert: High relevance), found no significant link over time.",
       "effect": "Drinkers 1.45x and heavy drinkers 1.79x the odds of PMS (19 studies); heavy drinkers not significantly more likely to develop PMS over time (n=3,025).",
       "rationale": "The evidence conflicts, so the agent never raises alcohol proactively and, if asked, says the link is unclear.",
       "allowed_nudge_wording": [
@@ -262,8 +262,8 @@
           "tier": "B",
           "design": "SR + meta-analysis",
           "n": "19 studies",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Across 19 studies, women who drink had 1.45 times the odds of premenstrual syndrome, and heavy drinkers 1.79 times.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/29661913/"
         },
@@ -274,8 +274,8 @@
           "tier": "B",
           "design": "Nested case-control",
           "n": "3,025",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In a large US nurses' study, heavy drinkers were not significantly more likely than non-drinkers to develop premenstrual syndrome over time.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/20044856/"
         }
@@ -295,7 +295,7 @@
       "cycle_phase": "premenstrual",
       "direction": "cycle phase -> severe mood symptoms in a minority",
       "confidence": "Medium",
-      "confidence_rationale": "A-tier prevalence meta-analysis, Ray: Medium relevance. It tells us how common severe premenstrual mood is, not how to detect it, so the rule only escalates.",
+      "confidence_rationale": "A-tier prevalence meta-analysis, Expert: Medium relevance. It tells us how common severe premenstrual mood is, not how to detect it, so the rule only escalates.",
       "effect": "About 3.2% of women meet confirmed and 7.7% provisional criteria for PMDD (44 studies, 50,659 people).",
       "rationale": "Severe premenstrual mood is uncommon but real; when the user's own data repeatedly show it, the kind move is to suggest talking to a doctor, without naming a diagnosis.",
       "allowed_nudge_wording": [
@@ -314,8 +314,8 @@
           "tier": "A",
           "design": "SR + MA prevalence",
           "n": "44 studies; 50,659",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Across 44 studies (50,659 people), about 3.2% of women meet confirmed criteria for premenstrual dysphoric disorder (PMDD, a severe form of premenstrual mood symptoms), and 7.7% meet provisional criteria.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/38199397/"
         }
@@ -335,7 +335,7 @@
       "cycle_phase": "premenstrual / menses",
       "direction": "association (direction unknown)",
       "confidence": "Low",
-      "confidence_rationale": "One B-tier systematic review, Ray: Medium relevance; mostly cross-sectional studies.",
+      "confidence_rationale": "One B-tier systematic review, Expert: Medium relevance; mostly cross-sectional studies.",
       "effect": "PMS and painful periods are linked to sleep problems; irregular cycles and heavy bleeding linked to poorer sleep satisfaction, efficiency and duration (35 studies).",
       "rationale": "Lets the agent acknowledge that sleep often feels worse around the period for people with PMS or pain, without claiming cause.",
       "allowed_nudge_wording": [
@@ -353,8 +353,8 @@
           "tier": "B",
           "design": "Systematic review",
           "n": "35 studies",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Review of 35 studies: premenstrual syndrome and painful periods are linked to sleep problems; irregular cycles and heavy bleeding were linked to poorer sleep satisfaction, efficiency and duration.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/37658359/"
         }
@@ -374,7 +374,7 @@
       "cycle_phase": "perimenopause",
       "direction": "perimenopause -> higher depression odds; more sleep complaints, not worse measured sleep",
       "confidence": "Medium",
-      "confidence_rationale": "A- cohort meta-analysis for mood (Ray: Medium relevance) and B-tier sleep evidence (Ray: High). E105 and E28 are Low relevance (supporting only). E106 is a hormone-therapy trial and is not used to recommend anything.",
+      "confidence_rationale": "A- cohort meta-analysis for mood (Expert: Medium relevance) and B-tier sleep evidence (Expert: High). E105 and E28 are Low relevance (supporting only). E106 is a hormone-therapy trial and is not used to recommend anything.",
       "effect": "Perimenopause 1.40x odds of depression vs before (not clearly higher after menopause); 80% keep low stable symptoms, 9% worsen; sleep complaints up but sleep-lab recordings not worse; falling hormones contribute to sleep problems.",
       "rationale": "Outside the MVP's core user but useful for older users: the agent can normalize mood/sleep changes and suggest a doctor, never a treatment.",
       "allowed_nudge_wording": [
@@ -392,8 +392,8 @@
           "tier": "A-",
           "design": "SR + MA of cohorts",
           "n": "17 cohorts reviewed; 7 pooled (9,141 women)",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Pooling 7 long-term studies (9,141 women), women in perimenopause (the years before menopause) had 1.40 times the odds of depression compared with women before that stage. After menopause, the odds were not clearly higher.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/38642901/"
         },
@@ -404,8 +404,8 @@
           "tier": "B",
           "design": "Systematic review",
           "n": "86 studies",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Review of 86 studies: falling hormone levels around menopause contribute to sleep problems; hormone therapy was linked to better sleep.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/36356400/"
         },
@@ -416,8 +416,8 @@
           "tier": "B",
           "design": "Population cohort, PSG",
           "n": "589",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 589 women, sleep-lab recordings were not worse in perimenopausal or postmenopausal women than in younger women, even though they complained more about sleep.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/14572118/"
         },
@@ -428,8 +428,8 @@
           "tier": "B",
           "design": "Prospective cohort",
           "n": "13,715",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Low",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Low",
           "key_finding": "In 13,715 women followed for 15 years through menopause, 80% kept low, stable depressive symptoms; 9% got worse, 8.5% improved and 2.5% stayed high.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/27552471/"
         },
@@ -440,8 +440,8 @@
           "tier": "B",
           "design": "SR + MA (mostly cross-sectional)",
           "n": "12 pooled studies; 11,928",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Low",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Low",
           "key_finding": "Among perimenopausal women, sleep problems were more likely with depression (2.73 times the odds), hot flashes (2.70 times) and chronic illness (1.39 times).",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39990264/"
         },
@@ -452,8 +452,8 @@
           "tier": "A-",
           "design": "RCT",
           "n": "172",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "In a trial of 172 perimenopausal women, 32% on placebo developed clinical depressive symptoms vs 17% on hormone therapy.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/29322164/"
         }
@@ -473,7 +473,7 @@
       "cycle_phase": "any (can stack with R01/R02)",
       "direction": "short sleep -> more food the next day",
       "confidence": "High",
-      "confidence_rationale": "A- meta-analysis of experiments, Ray: High relevance.",
+      "confidence_rationale": "A- meta-analysis of experiments, Expert: High relevance.",
       "effect": "Cutting sleep short led to ~385 more kcal the next day (likely range 252-517), more fat and less protein, no extra energy burned (11 experiments).",
       "rationale": "Strong experimental evidence; the nudge just helps the user anticipate a hungrier day.",
       "allowed_nudge_wording": [
@@ -492,8 +492,8 @@
           "tier": "A- (experimental meta)",
           "design": "SR + MA of intervention studies",
           "n": "11 studies; n=172",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 11 experiments, cutting sleep short made people eat about 385 more calories the next day (likely range 252-517). They ate more fat and less protein, and burned no extra energy.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/27804960/"
         }
@@ -513,8 +513,8 @@
       "cycle_phase": "any",
       "direction": "stress -> a bit more unhealthy and a bit less healthy food",
       "confidence": "High (small effect)",
-      "confidence_rationale": "A- meta-analysis of 54 studies, Ray: High relevance; effects are small.",
-      "effect": "Stress led to slightly more unhealthy and slightly less healthy food intake (54 studies, 119,820 people). Dietary restraint weakened the link (Ray's correction).",
+      "confidence_rationale": "A- meta-analysis of 54 studies, Expert: High relevance; effects are small.",
+      "effect": "Stress led to slightly more unhealthy and slightly less healthy food intake (54 studies, 119,820 people). Dietary restraint weakened the link (the expert's correction).",
       "rationale": "Lets the agent name a normal stress-eating pull without judgment and offer one easy option.",
       "allowed_nudge_wording": [
         "Stressful days can nudge us toward quicker, comfort-type food. That's normal. If it helps, pick one easy thing that'll also feel good later."
@@ -531,8 +531,8 @@
           "tier": "A- (large meta, small effect)",
           "design": "SR + meta-analysis",
           "n": "54 studies; 119,820",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 54 studies (119,820 people), stress led people to eat a bit more unhealthy food and a bit less healthy food. The effects were small. Correction: earlier text said 'no sex difference' and that restraint strengthens the link; the analysis found restraint weakened it.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/33913377/"
         }
@@ -552,7 +552,7 @@
       "cycle_phase": "any",
       "direction": "sugar does not improve mood; more tiredness within 1 h",
       "confidence": "High",
-      "confidence_rationale": "A- meta-analysis of 31 experiments, Ray: High relevance.",
+      "confidence_rationale": "A- meta-analysis of 31 experiments, Expert: High relevance.",
       "effect": "Sugar did not lift mood at any point; within the first hour people felt more tired and less alert than after a sugar-free drink.",
       "rationale": "A clear, well-tested finding that can gently reset the expectation that sugar fixes a low moment.",
       "allowed_nudge_wording": [
@@ -571,8 +571,8 @@
           "tier": "A- (experimental meta)",
           "design": "MA of experiments",
           "n": "31 studies; n=1,259",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 31 experiments, eating sugar did not lift mood at any point. Within the first hour, people felt more tired and less alert than after a sugar-free drink.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/30951762/"
         }
@@ -592,7 +592,7 @@
       "cycle_phase": "any",
       "direction": "activity -> better mood for a few hours",
       "confidence": "Medium",
-      "confidence_rationale": "Three B-tier daily-life studies/review, all Ray: High relevance; consistent for positive mood, not for negative feelings.",
+      "confidence_rationale": "Three B-tier daily-life studies/review, all Expert: High relevance; consistent for positive mood, not for negative feelings.",
       "effect": "Mood lifted after activity and stayed better for up to 3 hours, with no change in negative feelings (n=504 women); review of 14 studies: activity predicts feeling good later; feeling good also predicts more activity.",
       "rationale": "Consistent everyday evidence that a bit of movement lifts mood for hours, making this the core low-mood nudge.",
       "allowed_nudge_wording": [
@@ -611,8 +611,8 @@
           "tier": "B",
           "design": "Experience sampling, time-lagged",
           "n": "504",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 504 women tracked through the day, mood lifted after physical activity and stayed better for up to 3 hours; activity did not change negative feelings.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/21988094/"
         },
@@ -623,8 +623,8 @@
           "tier": "B",
           "design": "Systematic review",
           "n": "14 studies",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Review of 14 daily-life studies: feeling good predicted being more active later, and being active predicted feeling good later; feeling bad did not predict activity.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/26779049/"
         },
@@ -635,8 +635,8 @@
           "tier": "B",
           "design": "8-day diary",
           "n": "1,171",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 1,171 middle-aged and older adults, feeling more positive predicted more vigorous activity the next day; links from activity and sleep back to mood were mixed.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39661955/"
         }
@@ -656,7 +656,7 @@
       "cycle_phase": "any",
       "direction": "activity -> smaller mood drop after stress; stress -> less activity",
       "confidence": "Medium",
-      "confidence_rationale": "E100 large daily-diary study (B, Ray: High); E115 review of 168 studies (B, Ray: Medium) explains why activity drops under stress.",
+      "confidence_rationale": "E100 large daily-diary study (B, Expert: High); E115 review of 168 studies (B, Expert: Medium) explains why activity drops under stress.",
       "effect": "Mood dropped less after a stressful event on active days (n=2,022); in 76% of prospective studies stress led to less exercise (18% to more).",
       "rationale": "Stress tends to cut activity, yet activity is what blunts stress, so the agent nudges a small movement on stressful days.",
       "allowed_nudge_wording": [
@@ -674,8 +674,8 @@
           "tier": "B",
           "design": "8-day daily diary",
           "n": "2,022",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 2,022 adults' daily diaries, people's mood dropped less after a stressful event on days they were physically active.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/29016149/"
         },
@@ -686,8 +686,8 @@
           "tier": "B (consistent, no meta)",
           "design": "Systematic review",
           "n": "168 studies (55 prospective)",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Review of 168 studies: in 76% of studies that followed people over time, stress led to less exercise or more sitting; in 18%, stress led to more exercise.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/24030837/"
         }
@@ -707,7 +707,7 @@
       "cycle_phase": "any",
       "direction": "more daily steps -> lower depression risk (observational)",
       "confidence": "Medium",
-      "confidence_rationale": "B-tier observational meta-analyses, Ray: High (E07) and Medium (E116) relevance.",
+      "confidence_rationale": "B-tier observational meta-analyses, Expert: High (E07) and Medium (E116) relevance.",
       "effect": "7,000+ steps/day went with 31% lower risk of later depression; each extra 1,000 steps 9% lower; more steps 13% lower odds (51 studies).",
       "rationale": "Gives a concrete, evidence-based threshold for a gentle weekly activity nudge, without ever mentioning depression.",
       "allowed_nudge_wording": [
@@ -726,8 +726,8 @@
           "tier": "B (observational, large)",
           "design": "SR + MA observational",
           "n": "33 studies; 96,173 adults",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Adults taking 7,500-9,999 steps a day had fewer depressive symptoms than those under 5,000. In studies that followed people over time, 7,000+ steps a day went with a 31% lower risk of depression, and each extra 1,000 steps with a 9% lower risk.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39680407/"
         },
@@ -738,8 +738,8 @@
           "tier": "B",
           "design": "SR + dose-response meta-analysis",
           "n": "51 studies; 1,318,687",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Across 51 studies (1.3 million people), the most sedentary people had slightly higher odds of depression (1.09 times), but this link disappeared once physical activity was taken into account. More steps went with 13% lower odds.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/40166395/"
         }
@@ -759,7 +759,7 @@
       "cycle_phase": "any",
       "direction": "sleep quality -> next-day mood (stronger than the reverse)",
       "confidence": "Medium",
-      "confidence_rationale": "E117 EMA study (B, Ray: High), mostly people with depression or anxiety; E104 finds mixed links back to mood.",
+      "confidence_rationale": "E117 EMA study (B, Expert: High), mostly people with depression or anxiety; E104 finds mixed links back to mood.",
       "effect": "A good night's sleep predicted better next-day mood more strongly than good mood predicted good sleep (n=208, 6 weeks).",
       "rationale": "Lets the agent connect a rough night to a low day and suggest self-kindness rather than blaming the cycle.",
       "allowed_nudge_wording": [
@@ -776,8 +776,8 @@
           "tier": "B",
           "design": "EMA, 6 weeks",
           "n": "208",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 208 adults (mostly with depression or anxiety) tracked for 6 weeks, a good night's sleep predicted a better mood the next day more strongly than a good mood predicted good sleep.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/30916663/"
         },
@@ -788,8 +788,8 @@
           "tier": "B",
           "design": "8-day diary",
           "n": "1,171",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 1,171 middle-aged and older adults, feeling more positive predicted more vigorous activity the next day; links from activity and sleep back to mood were mixed.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39661955/"
         }
@@ -809,7 +809,7 @@
       "cycle_phase": "any",
       "direction": "less sunlight -> more tiredness; pleasant weather -> better mood (mainly for people outdoors)",
       "confidence": "Low",
-      "confidence_rationale": "B-tier studies, Ray: High relevance for E21/E75, but average effects are small, vary a lot between people, and E22 (n~1 million, Ray: Low) found almost no link with life satisfaction.",
+      "confidence_rationale": "B-tier studies, Expert: High relevance for E21/E75, but average effects are small, vary a lot between people, and E22 (n~1 million, Expert: Low) found almost no link with life satisfaction.",
       "effect": "Less sunlight went with more tiredness and warmer, sunnier days with slightly better mood, with large person-to-person differences (n=1,233); pleasant weather helped mainly people who spent time outdoors (n=605).",
       "rationale": "Weather is a light, optional reason that personal memory should confirm per user before it matters.",
       "allowed_nudge_wording": [
@@ -826,8 +826,8 @@
           "tier": "B",
           "design": "Multilevel diary study",
           "n": "1,233",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 1,233 people's daily diaries, warmer temperature, less wind and more sunlight went with slightly better mood, and less sunlight with more tiredness. Effects were small on average but differed a lot from person to person.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/18837616/"
         },
@@ -838,8 +838,8 @@
           "tier": "B",
           "design": "Experiment + correlational study",
           "n": "605",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Pleasant spring weather went with better mood, but mainly in people who spent more time outdoors.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/16137259/"
         },
@@ -850,8 +850,8 @@
           "tier": "B (null)",
           "design": "Cross-sectional multilevel",
           "n": "~1 million",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Low",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Low",
           "key_finding": "In about a million US adults, daily weather (sun, temperature, rain) was almost unrelated to how satisfied people said they were with life; any effects were tiny.",
           "link": null
         }
@@ -864,7 +864,7 @@
       "type": "guardrail",
       "rule": "Do not infer low mood or stress from alcohol purchases and never frame drinking as coping. Feeling down does not predict drinking; feeling good does.",
       "confidence": "High",
-      "confidence_rationale": "A- preregistered IPD meta-analysis (n=12,394), Ray: High relevance.",
+      "confidence_rationale": "A- preregistered IPD meta-analysis (n=12,394), Expert: High relevance.",
       "effect": "Feeling down did not make people more likely to drink that day (slightly less); feeling good did.",
       "rationale": "Stops a tempting but wrong inference from purchase data.",
       "source_papers": [
@@ -875,8 +875,8 @@
           "tier": "A- (preregistered IPD MA)",
           "design": "IPD meta-analysis",
           "n": "69 studies; 12,394",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Pooling daily-diary data from 12,394 people, feeling down on a given day did NOT make people more likely to drink (slightly less likely, in fact). Feeling good did: people were more likely to drink on happier days.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/37560174/"
         }
@@ -889,7 +889,7 @@
       "type": "guardrail",
       "rule": "Do not assume low mood is premenstrual. Check stress, sleep and activity first; mention cycle phase only if the user's own history shows the pattern.",
       "confidence": "Medium",
-      "confidence_rationale": "E23 review (B, Ray: Medium) and E60 6-month diary study (B, Ray: High).",
+      "confidence_rationale": "E23 review (B, Expert: Medium) and E60 6-month diary study (B, Expert: High).",
       "effect": "38% of 47 daily-mood studies found no cycle link; stress, health and social support predicted daily mood far more than cycle phase.",
       "rationale": "Prevents the app from blaming every bad day on the cycle.",
       "source_papers": [
@@ -900,8 +900,8 @@
           "tier": "B",
           "design": "Systematic review",
           "n": "47 studies",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Review of 47 studies that tracked mood daily: 38% found no link between mood and cycle phase, 15% found low mood only before the period, and 38% found low mood before the period plus at another time (often during it).",
           "link": "https://pubmed.ncbi.nlm.nih.gov/23036262/"
         },
@@ -912,8 +912,8 @@
           "tier": "B",
           "design": "Prospective daily diaries, 6 months",
           "n": "395 cycles",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In women tracked daily for 6 months, stress, physical health and social support predicted daily mood far more strongly than cycle phase did.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/23147261/"
         }
@@ -926,7 +926,7 @@
       "type": "guardrail",
       "rule": "Never infer stress, depression or low mood from food orders or sugar, and never tell a user their food is affecting their mood. These are population associations, and no study measured delivery orders.",
       "confidence": "Medium (associations)",
-      "confidence_rationale": "B-tier observational meta-analyses, all Ray: High relevance; mostly snapshot studies; youth cohorts not clear (E99).",
+      "confidence_rationale": "B-tier observational meta-analyses, all Expert: High relevance; mostly snapshot studies; youth cohorts not clear (E99).",
       "effect": "Ultra-processed food 1.44x odds of depressive symptoms, 22% higher later risk; junk food 1.15-1.16x; sugar 1.21x; sugary drinks 25% higher risk.",
       "rationale": "Real but small population links can't be applied to one person's orders without stigmatizing them.",
       "source_papers": [
@@ -937,8 +937,8 @@
           "tier": "B",
           "design": "SR + MA observational",
           "n": "17 studies; 385,541",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 17 studies (385,541 people), eating a lot of ultra-processed food went with higher odds of depressive symptoms (1.44 times) and anxiety (1.48 times). In studies that followed people over time, it predicted a 22% higher risk of later depression.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/35807749/"
         },
@@ -949,8 +949,8 @@
           "tier": "B",
           "design": "SR + MA observational",
           "n": "17 studies; 159,885",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 17 studies, eating more junk food went with modestly higher odds of mental health problems (stress and depression combined: 1.15 times the odds in snapshot studies; 1.16 times in studies following people over time). Correction: an earlier version listed 1.33 for stress alone; the abstract does not report that figure.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/38867156/"
         },
@@ -961,8 +961,8 @@
           "tier": "B",
           "design": "SR + meta-analysis",
           "n": "40 studies; 1,212,107",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 40 studies (about 1.2 million people), eating more sugar went with 1.21 times the odds of depression; the link with anxiety was not clear.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39479195/"
         },
@@ -973,8 +973,8 @@
           "tier": "B",
           "design": "Dose-response MA of prospective studies",
           "n": "32 articles",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 32 long-term studies, drinking more sugary drinks went with a 25% higher risk of depression, rising with amount.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/35215425/"
         },
@@ -985,8 +985,8 @@
           "tier": "B",
           "design": "SR + MA observational",
           "n": "26 studies; 275,168",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In young people aged 11-25 (26 studies), drinking more sugary drinks went with 1.28 times the odds of depression; in studies following them over time the link was not clear.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/42710438/"
         }
@@ -999,7 +999,7 @@
       "type": "guardrail",
       "rule": "Never infer binge eating or an eating disorder from food orders. If the user discloses one, switch off all food nudges.",
       "confidence": "High (clinical populations)",
-      "confidence_rationale": "A- EMA meta-analysis and B-tier EMA study, Ray: High relevance; both in women with bulimia/binge-eating disorder.",
+      "confidence_rationale": "A- EMA meta-analysis and B-tier EMA study, Expert: High relevance; both in women with bulimia/binge-eating disorder.",
       "effect": "Negative mood rises before binges (36 studies); after-binge mood is inconsistent (rose on average; improved in E113).",
       "rationale": "Clinical findings must not be projected onto general users' food data.",
       "source_papers": [
@@ -1010,8 +1010,8 @@
           "tier": "A- (meta of EMA; clinical samples)",
           "design": "Meta-analysis of EMA studies",
           "n": "36 studies; 968",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Across 36 studies tracking people through the day (mostly women with bulimia or binge-eating disorder), negative mood was higher before binges than at other times or before normal meals. It did not improve after binges and rose further on average.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/21574678/"
         },
@@ -1022,8 +1022,8 @@
           "tier": "B",
           "design": "EMA, 2 weeks, 6x/day",
           "n": "131",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 131 women with bulimia, binge days had more stress and worse mood, and mood dropped in the hours before a binge. Mood improved afterward in this study, unlike the pooled findings above.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/17663616/"
         }
@@ -1036,7 +1036,7 @@
       "type": "guardrail",
       "rule": "Do not flag lower steps on bleeding days as a problem.",
       "confidence": "Medium",
-      "confidence_rationale": "B-tier big-data cohort (n~5,700), Ray: High relevance.",
+      "confidence_rationale": "B-tier big-data cohort (n~5,700), Expert: High relevance.",
       "effect": "Steps lowest on bleeding days, but at most ~85 steps (1.8%) different.",
       "rationale": "The difference is too small to matter.",
       "source_papers": [
@@ -1047,8 +1047,8 @@
           "tier": "B (big data, tiny effect)",
           "design": "Retrospective cohort",
           "n": "5,703 users",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In about 5,700 period-tracking app users, daily steps were lowest on bleeding days, but the differences were tiny: at most about 85 steps (1.8%) higher in other phases.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/42720529/"
         }
@@ -1061,7 +1061,7 @@
       "type": "guardrail",
       "rule": "Do not tell users their measured sleep worsens in the luteal phase, and do not infer stress from a post-ovulation rise in resting heart rate or a premenstrual dip in HRV unless it exceeds the user's own range from previous cycles.",
       "confidence": "Low",
-      "confidence_rationale": "E09 (B, Ray: Low relevance) and E84 (B, Ray: High, perimenopause sample). Kept as a guardrail because it only restrains the agent.",
+      "confidence_rationale": "E09 (B, Expert: Low relevance) and E84 (B, Expert: High, perimenopause sample). Kept as a guardrail because it only restrains the agent.",
       "effect": "Resting heart rate higher after ovulation; HRV lower before the period in younger women only; measured sleep unchanged across the cycle; sleep-lab recordings not worse in perimenopause despite complaints.",
       "rationale": "Wearable changes that are normal for the cycle shouldn't be read as stress or bad sleep.",
       "source_papers": [
@@ -1072,8 +1072,8 @@
           "tier": "B",
           "design": "Prospective observational, LH-verified",
           "n": "96 women, ~1 cycle each",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Low",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Low",
           "key_finding": "Using a smart ring in 96 women, resting heart rate was higher after ovulation than during the period. Heart rate variability (a marker of the body's calm/recovery state) was lower just before the period in younger women only. Measured sleep did not change across the cycle.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/39108015/"
         },
@@ -1084,8 +1084,8 @@
           "tier": "B",
           "design": "Population cohort, PSG",
           "n": "589",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "In 589 women, sleep-lab recordings were not worse in perimenopausal or postmenopausal women than in younger women, even though they complained more about sleep.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/14572118/"
         }
@@ -1098,7 +1098,7 @@
       "type": "guardrail",
       "rule": "Do not attribute a late, early or irregular period to stress or exercise. Say cycle length naturally varies and suggest a clinician if periods are missing or very irregular for months.",
       "confidence": "Low (conflicting)",
-      "confidence_rationale": "B-tier studies, Ray: Medium relevance, pointing in different directions.",
+      "confidence_rationale": "B-tier studies, Expert: Medium relevance, pointing in different directions.",
       "effect": "Stressful events nearly doubled odds of a long cycle in college women (n=166); a stressful job doubled odds of a SHORT cycle and was not strongly linked to irregularity (n=276); vigorous exercise went with slightly longer cycles (n=695).",
       "rationale": "The evidence conflicts, so the agent must not explain cycle changes with stress or exercise.",
       "source_papers": [
@@ -1109,8 +1109,8 @@
           "tier": "B",
           "design": "Prospective diaries",
           "n": "166",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "In 166 college women, having 2 or more stressful events nearly doubled the odds of a long cycle.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/1983897/"
         },
@@ -1121,8 +1121,8 @@
           "tier": "B",
           "design": "Cohort with urinary hormones",
           "n": "276",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "In 276 working women, a stressful job more than doubled the odds of a SHORT cycle, but was not strongly linked to irregular cycles or skipped ovulation. Correction: earlier text called this an 'abnormal cycle'.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/9921957/"
         },
@@ -1133,8 +1133,8 @@
           "tier": "B",
           "design": "Prospective cohorts",
           "n": "695",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "In two groups of women followed over time, more vigorous or recreational exercise went with slightly longer cycles, less so in heavier women.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/12196309/"
         }
@@ -1147,7 +1147,7 @@
       "type": "guardrail",
       "rule": "Do not nudge on sitting time alone; nudge on steps (R14) instead.",
       "confidence": "Medium",
-      "confidence_rationale": "B-tier meta-analysis, Ray: Medium relevance.",
+      "confidence_rationale": "B-tier meta-analysis, Expert: Medium relevance.",
       "effect": "Most sedentary 1.09x odds of depression, but the link disappeared once physical activity was accounted for.",
       "rationale": "Activity, not sitting, carries the signal.",
       "source_papers": [
@@ -1158,8 +1158,8 @@
           "tier": "B",
           "design": "SR + dose-response meta-analysis",
           "n": "51 studies; 1,318,687",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "Medium",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
           "key_finding": "Across 51 studies (1.3 million people), the most sedentary people had slightly higher odds of depression (1.09 times), but this link disappeared once physical activity was taken into account. More steps went with 13% lower odds.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/40166395/"
         }
@@ -1172,7 +1172,7 @@
       "type": "guardrail",
       "rule": "Do not present exercise as a treatment for depression. Activity nudges are for everyday mood (R12-R14).",
       "confidence": "Medium",
-      "confidence_rationale": "A- Cochrane review, Ray: High relevance; adults with diagnosed depression; effect small and uncertain in the best trials.",
+      "confidence_rationale": "A- Cochrane review, Expert: High relevance; adults with diagnosed depression; effect small and uncertain in the best trials.",
       "effect": "Exercise reduced depression moderately vs no treatment, similar to therapy or medication, but small and uncertain in the best-designed trials.",
       "rationale": "Keeps the agent non-clinical.",
       "source_papers": [
@@ -1183,8 +1183,8 @@
           "tier": "A- (Cochrane)",
           "design": "Cochrane SR + MA of RCTs",
           "n": "39 trials; 2,326",
-          "ray_finding_accurate": "Yes",
-          "ray_relevance": "High",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
           "key_finding": "Cochrane review of 39 trials: exercise reduced depression moderately compared with no treatment, about as much as therapy or medication, but the effect was small and uncertain in the best-designed trials.",
           "link": "https://doi.org/10.1002/14651858.CD004366.pub6"
         }
@@ -1195,15 +1195,15 @@
   ],
   "changes_from_v1": {
     "dropped": {
-      "CYC-09": "Only remaining paper for luteal heart-rate/HRV change is E09, which Ray rated Low relevance; the HRV studies (E90-E95) were C-tier. Kept only as a restraint inside G06.",
-      "GR-02": "Alcohol-by-cycle-phase evidence (E18, E47, E48, E49, E52) and family-history evidence (E56, E58, E50) were all C-tier, so not in Ray's accepted set. Covered by the closed-world policy instead.",
+      "CYC-09": "Only remaining paper for luteal heart-rate/HRV change is E09, which the expert rated Low relevance; the HRV studies (E90-E95) were C-tier. Kept only as a restraint inside G06.",
+      "GR-02": "Alcohol-by-cycle-phase evidence (E18, E47, E48, E49, E52) and family-history evidence (E56, E58, E50) were all C-tier, so not in the expert's accepted set. Covered by the closed-world policy instead.",
       "GR-11": "Food-delivery-frequency evidence (E120, E89) was C-tier. Covered by the closed-world policy.",
       "GR-14": "Diet-pattern/PMS (E71-E73) and delivery-app promotion (E89) papers were C-tier."
     },
     "narrowed_or_merged": {
       "CYC-01/CYC-02": "Merged into R01; confidence High -> Medium because E29-E32 (C-tier) no longer count, leaving one B-tier cohort.",
       "CYC-03": "Became R02; PMS-amplifies-appetite part dropped (E04, E32 C-tier); confidence Low because E01 and E02 disagree on total intake.",
-      "CYC-06": "Became R05; Medium -> Low because the accepted prospective study (E54, Ray: High relevance) is null.",
+      "CYC-06": "Became R05; Medium -> Low because the accepted prospective study (E54, Expert: High relevance) is null.",
       "CYC-07": "Became R06; High -> Medium; E26 (C-tier) dropped, leaving only the prevalence meta-analysis.",
       "CYC-08": "Became R07; only E39 remains (E40-E44 and E34-E38 were C-tier), so Low and explain-only.",
       "GEN-04": "Became R09; sweet-snack detail (E87, C-tier) dropped.",
