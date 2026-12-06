@@ -26,7 +26,7 @@ Team-9/
 ├── README.md
 ├── reasoning_agent/          # the reasoning agent: adapters, rule matching, daily Claude call, guardrails (placeholder)
 ├── Literature_Memory/        # domain knowledge memory: what the literature says
-│   ├── reasoning_knowledge.json   # nudge rules, background rules, guardrails, safety (know_01 to know_27)
+│   ├── reasoning_knowledge.json   # nudge rules, background rules, guardrails, safety (know_01 to know_28; know_18 and know_21 moved to GR)
 │   └── tips.json                  # tip library with evidence tiers and safety tags
 ├── (personal memory)         # TODO: a teammate's module; her own patterns and answers, which override domain knowledge
 ├── tools/                    # deterministic code the pipeline calls (no Claude call)
@@ -43,7 +43,7 @@ The split follows a standard agent layout. **Memory** holds what the agent knows
 
 | Path | Purpose |
 |---|---|
-| `Literature_Memory/reasoning_knowledge.json` | Domain knowledge: nudge rules, background rules, guardrails, nudge field categories and the phase glossary. Entries are numbered `know_01` to `know_27`; each keeps its old id (R01, G01, ...) in `previous_id`. |
+| `Literature_Memory/reasoning_knowledge.json` | Domain knowledge: nudge rules, background rules, guardrails, nudge field categories and the phase glossary. Entries are numbered `know_01` to `know_28`; each keeps its old id (R01, G01, ...) in `previous_id`. The food-order and alcohol guardrails (know_18, know_21) were removed; those safety rules now live in the Cycle Tune Guardrail Document (GR). |
 | `Literature_Memory/tips.json` | Tip library for the agent: evidence tiers, wording rules and the tips. Each tip carries an evidence tier, safety tags and an `expert_verified` flag. |
 | `tools/tip_filter.py` | Filters a rule's tips in code before the agent sees them: avoid_if flags, allergens and diet, outdoor tips in bad weather or dark, time available, expert verification (demo mode allowed), no repeats within 7 days, tier A over B over C, and the movement or food set for know_10. Holds the list of valid avoid_if flags. |
 | `tools/cycle_log.py` | Collects and stores period start dates. Each entry has a `source` tag (`onboarding`, `user_tap`, `healthkit` or another wearable name) so HealthKit or wearable imports plug in, with de-duplication across sources. |
