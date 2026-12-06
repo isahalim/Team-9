@@ -2,7 +2,7 @@
 
 The model's output is never trusted as-is:
   * rule_id must be one of today's matched candidates
-  * the question is always the rule's fixed question (copied from the knowledge file)
+  * the question is always the code-rendered one (observation + fixed ask, see observations.py)
   * every tip_id must exist, belong to that rule, and have passed tip_filter today;
     missing slots are filled from the filtered list, in tip_filter order
   * the reasoning trace is scanned for guardrail breaks (diagnoses, causal claims,
@@ -63,7 +63,8 @@ def scan_text(text, rule_id, self_reported=(), phase_pattern_known=False):
     return out
 
 
-def check_decision(decision, candidates_by_id, filtered_tips, knowledge, profile, phase_pattern_known=False):
+def check_decision(decision, candidates_by_id, filtered_tips, knowledge, profile, phase_pattern_known=False,
+                   questions=None):
     """Validate a Decision. Returns CheckResult; ok=False means 'use the fallback'."""
     notes = []
     if not decision.nudge or decision.rule_id == "none":
@@ -77,7 +78,7 @@ def check_decision(decision, candidates_by_id, filtered_tips, knowledge, profile
     if rid not in candidates_by_id:
         return CheckResult(False, decision, [f"{rid} did not match in code today"])
 
-    fixed = knowledge.question(rid)
+    fixed = (questions or {}).get(rid) or knowledge.question(rid)  # code-rendered wording
     if decision.question.strip() != fixed:
         notes.append("question replaced with the rule's fixed question")
         decision.question = fixed

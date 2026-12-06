@@ -29,6 +29,7 @@ from .config import AgentConfig
 from .guardrails import check_decision
 from .knowledge import default_knowledge
 from .memory import Answer, InMemoryPersonalMemory, Pattern
+from .observations import render, slots
 from .reasoner import MockReasoner, ReasonerError, make_reasoner
 from .rules import CLINICIAN_LINE, RuleContext, match_rules, safety_log_id
 from .signals import compute_signals
@@ -44,6 +45,7 @@ class DayPlan:
     slot: Optional[str]  # safety | period_question | nudge | checkin | None
     rule_id: Optional[str] = None
     question: Optional[str] = None
+    variant: Optional[int] = None  # which observation wording (rotates per user and rule)
     tip_ids: list = field(default_factory=list)
     tips: list = field(default_factory=list)  # tip dicts (with use_alternative)
     message: Optional[str] = None  # safety text
@@ -175,18 +177,26 @@ class ReasoningAgent:
         kept = kept[:MAX_CANDIDATES_TO_MODEL]
         if not kept:
             return
-        payload = self.build_payload(ctx, kept, filtered, m.background)
+        # The user-facing question is rendered in code: an observation of her data + the fixed ask.
+        sv = slots(s, self.memory, ctx.user_id)
+        log = self.memory.nudge_log(ctx.user_id)
+        rendered = {c.rule_id: render(self.knowledge.rules[c.rule_id], sv,
+                                      [n.get("variant") for n in log
+                                       if n["rule_id"] == c.rule_id and n.get("variant") is not None])
+                    for c in kept}
+        payload = self.build_payload(ctx, kept, filtered, m.background, {k: v[0] for k, v in rendered.items()})
         decision = self._call(payload)
         plan.post_check += [f"live call failed, used mock: {n}" for n in decision.notes]
         cands = {c.rule_id: c for c in kept}
         phase_known = any(p.kind == "boost" and p.rule_id == "know_06"
                           for p in self.memory.confirmed_patterns(ctx.user_id, s.day))
-        res = check_decision(decision, cands, filtered, self.knowledge, profile, phase_known)
+        qs = {k: v[0] for k, v in rendered.items()}
+        res = check_decision(decision, cands, filtered, self.knowledge, profile, phase_known, qs)
         if not res.ok and decision.source != "mock":
             plan.post_check = [f"rejected {decision.source} output: {n}" for n in res.notes]
             decision = self.fallback.decide(payload)
             decision.source = "mock-fallback"
-            res = check_decision(decision, cands, filtered, self.knowledge, profile, phase_known)
+            res = check_decision(decision, cands, filtered, self.knowledge, profile, phase_known, qs)
         plan.post_check += res.notes
         plan.reasoner = decision.source
         plan.reasoning = decision.reasoning
@@ -194,6 +204,7 @@ class ReasoningAgent:
             plan.deferred = kept
             return
         plan.slot, plan.rule_id, plan.question = "nudge", decision.rule_id, decision.question
+        plan.variant = rendered[decision.rule_id][1]
         if cands[decision.rule_id].deliver_at:
             plan.delivery_time = cands[decision.rule_id].deliver_at
         plan.tip_ids = decision.tip_ids
@@ -212,7 +223,7 @@ class ReasoningAgent:
             d.notes.append(str(e))
             return d
 
-    def build_payload(self, ctx, candidates, filtered, background):
+    def build_payload(self, ctx, candidates, filtered, background, questions=None):
         s, p = ctx.s, ctx.profile
         rules = self.knowledge.rules
         cands = []
@@ -221,7 +232,7 @@ class ReasoningAgent:
             cands.append({
                 "rule_id": c.rule_id, "type": r["type"], "confidence": c.confidence,
                 "inferred_state": r.get("inferred_state") or r.get("rule"), "nudge_field": r["nudge"]["nudge_field"],
-                "question": r["nudge"]["question"], "evidence": c.evidence, "rationale": r.get("rationale", ""),
+                "question": (questions or {}).get(c.rule_id) or r["nudge"]["question"], "evidence": c.evidence, "rationale": r.get("rationale", ""),
                 "do_not_fire_when": r.get("do_not_fire_when") or r.get("never") or [],
                 "her_yes_rate": c.yes_rate, "boosted_by_personal_memory": c.boosted,
                 "tips": [{"tip_id": t["tip_id"], "evidence_tier": t["evidence_tier"],
@@ -254,7 +265,7 @@ class ReasoningAgent:
             return AnswerResult([], {})
         uid, day, rid = plan.user_id, plan.day, plan.rule_id
         ans = answer if answer in ("yes", "no") else "none"
-        self.memory.record_nudge(uid, day, rid, ans)
+        self.memory.record_nudge(uid, day, rid, ans, plan.variant)
         self.memory.record_answer(uid, Answer(day, rid, ans, plan.question))
         shown = []
         if ans == "yes":

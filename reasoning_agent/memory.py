@@ -79,10 +79,11 @@ class PersonalMemory:
         raise NotImplementedError
 
     def nudge_log(self, user_id: str) -> list:
-        """[{'day': date, 'rule_id': ..., 'answer': ...}]"""
+        """[{'day': date, 'rule_id': ..., 'answer': ..., 'variant': int or None}]"""
         raise NotImplementedError
 
-    def record_nudge(self, user_id: str, day: date, rule_id: str, answer: str) -> None:
+    def record_nudge(self, user_id: str, day: date, rule_id: str, answer: str, variant: Optional[int] = None) -> None:
+        """variant: which observation_variants wording she saw (for rotation)."""
         raise NotImplementedError
 
 
@@ -129,8 +130,8 @@ class InMemoryPersonalMemory(PersonalMemory):
     def nudge_log(self, user_id):
         return list(self._u(user_id).nudges)
 
-    def record_nudge(self, user_id, day, rule_id, answer):
-        self._u(user_id).nudges.append({"day": day, "rule_id": rule_id, "answer": answer})
+    def record_nudge(self, user_id, day, rule_id, answer, variant=None):
+        self._u(user_id).nudges.append({"day": day, "rule_id": rule_id, "answer": answer, "variant": variant})
         self._save()
 
     def _save(self):

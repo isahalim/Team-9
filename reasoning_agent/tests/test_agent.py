@@ -210,7 +210,8 @@ class TestDemoRun(unittest.TestCase):
             self.assertLessEqual(calls, 60)  # at most one model call per day
             for e in log:
                 if e["slot"] == "nudge":
-                    self.assertEqual(e["question"], k.question(e["rule_id"]))
+                    n = k.rules[e["rule_id"]]["nudge"]
+                    self.assertTrue(e["question"] == n["question"] or e["question"].endswith(n["ask"]))
                     self.assertLessEqual(len(e["tip_ids"]), 2)
                     for t in e["tip_ids"]:
                         self.assertEqual(k.tips_by_id[t]["rule_id"], e["rule_id"])
