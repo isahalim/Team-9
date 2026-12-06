@@ -17,6 +17,8 @@ Filter rules, in order:
   5. Drop a tip that needs more minutes than she has, when that is known.
   6. Drop tips with expert_verified = 'n' in production; demo mode keeps them.
   7. Drop tips shown in the last 7 days.
+  7b. Drop tips she has retired (Personal_Memory PC: skipped 3 times or 2
+      thumbs-down; tools/personal_context.retired_tip_ids gives the list).
   8. Tier C tips are kept only when no A or B tip is left.
 Candidates are sorted by tier (A, B, C), then tips she chose before, then
 tip_id. If nothing is left, show no tip after the yes.
@@ -106,6 +108,7 @@ def filter_tips(tips, rule_id, user_profile=None, context=None, history=None, de
                     avoided_foods  e.g. ["coffee"]
                     diet           e.g. "vegan" (None = no special diet)
                     chosen_before  tip_ids she picked before
+                    retired        tip_ids retired in her personal context
     context       dict for today, all keys optional:
                     flags                 today's avoid_if flags, e.g. ["pain_checkin", "bad_weather"]
                     available_minutes     None when unknown
@@ -126,6 +129,7 @@ def filter_tips(tips, rule_id, user_profile=None, context=None, history=None, de
     diet = profile.get("diet")
     minutes = ctx.get("available_minutes")
     chosen_before = set(profile.get("chosen_before", []))
+    retired = set(profile.get("retired", []))
 
     recent = set()
     for h in history or []:
@@ -160,7 +164,7 @@ def filter_tips(tips, rule_id, user_profile=None, context=None, history=None, de
             continue
         if t["expert_verified"] != "y" and not demo:
             continue
-        if t["tip_id"] in recent:
+        if t["tip_id"] in recent or t["tip_id"] in retired:
             continue
         out.append(dict(t, use_alternative=use_alt))
 

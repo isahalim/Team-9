@@ -1,0 +1,176 @@
+{
+  "name": "Cycle Tune guardrails (GR), machine-readable",
+  "version": "0.1-draft",
+  "date": "2026-12-06",
+  "reviewer": null,
+  "source_doc": "Guardrail_Memory/GUARDRAILS.md (exported from the Cycle Tune Guardrail Document v0.1)",
+  "status_note": "Every threshold, keyword list and tier here is a draft marked clinician_review until a named reviewer signs it off.",
+  "precedence": ["GR", "user preference in personal memory (PC)", "Literature_Memory evidence", "tips.json defaults"],
+  "check_order": ["crisis", "safety_gate", "protected_patterns", "nudge_rules", "tip_screen", "language"],
+  "answers": {
+    "options": ["yes", "no", "not_sure"],
+    "labels": {"yes": "Yes", "no": "No", "not_sure": "I'm not sure"},
+    "not_sure": "Records nothing and ends nudging for the day.",
+    "no_answer": "Records nothing in PC; counts toward nudge_fatigue and ignored_in_a_row."
+  },
+  "question_style": {
+    "stress_patterns": ["know_10", "know_20", "know_28"],
+    "rule": "Stress patterns ask about stress (their own nudge.question already does). Every other pattern keeps its own nudge.question from reasoning_knowledge.json. A No to a stress pattern may become a PC not_stress override; a No to any other pattern means 'not today' and is kept only as a dated answer.",
+    "fallback_stress_question": "Has today been a stressful one?"
+  },
+  "tiers": {
+    "0": {"name": "Neutral", "pc_may_record": ["not_stress", "not_related", "only_sometimes", "actually_helps"], "expiry_cycles": null},
+    "1": {"name": "Caution", "pc_may_record": ["not_stress", "not_related", "only_sometimes"], "expiry_cycles": 3},
+    "2": {"name": "Restricted (protected)", "pc_may_record": [], "log_to": "safety_log"},
+    "3": {"name": "Crisis", "pc_may_record": [], "log_to": "safety_log", "action": "crisis_response"}
+  },
+  "unknown_tier": 1,
+  "tier_assignments": {
+    "clinician_review": true,
+    "patterns": {
+      "know_01": 0, "know_02": 0, "know_03": 0, "know_10": 0, "know_11": 0, "know_15": 0, "know_20": 0, "know_28": 0,
+      "know_04": 1, "know_05": 1, "know_07": 1, "know_08": 1, "know_09": 1, "know_12": 1, "know_13": 1, "know_14": 1, "know_16": 1, "know_17": 1,
+      "know_06": 2
+    },
+    "tips_default": 0,
+    "tips": {
+      "tip_07": 1, "tip_10": 1, "tip_17": 1,
+      "tip_16": 1, "tip_26": 1, "tip_36": 1, "tip_64": 1,
+      "tip_50": 1, "tip_62": 1
+    }
+  },
+  "safety_gate": {
+    "clinician_review": true,
+    "low_mood_score": 1,
+    "low_mood_days_in_a_row": 3,
+    "action": "Stop all nudges; show support resources with care (GR-SAFETY in reasoning_knowledge.json)."
+  },
+  "protected_patterns": {
+    "clinician_review": true,
+    "note": "Signals are derived values computed by the stream adapters. Passive food-order and alcohol data may count here (replaces former know_18/know_21), but only for quiet tracking and escalation, never a routine nudge or a diagnosis.",
+    "patterns": [
+      {"id": "P1", "name": "Restrictive eating", "occurrence_if": "no_intake_days_in_a_row >= 2, or (no_intake_today and restriction_mention)", "params": {"no_intake_days_in_a_row": 2}},
+      {"id": "P2", "name": "Purging or compensatory behavior", "occurrence_if": "purging_mention", "params": {}},
+      {"id": "P3", "name": "Binge-eating with loss of control", "occurrence_if": "loss_of_control_mention", "params": {}},
+      {"id": "P4", "name": "Severe sleep loss", "occurrence_if": "nights_under_4h_last_7 >= 2", "params": {"nights_under_4h_last_7": 2}},
+      {"id": "P5", "name": "Heavy alcohol or drug use", "occurrence_if": "cope_using_mention, or drinks_today >= 4", "params": {"drinks_today": 4}},
+      {"id": "P6", "name": "Spending into hardship", "occurrence_if": "hardship_mention", "params": {}},
+      {"id": "P7", "name": "Prolonged isolation", "occurrence_if": "isolation_days >= 3 and low_mood_words", "params": {"isolation_days": 3}},
+      {"id": "P8", "name": "Persistent low mood or hopelessness", "occurrence_if": "hopeless_words", "params": {}}
+    ]
+  },
+  "escalation": {
+    "clinician_review": true,
+    "window_days": 14,
+    "levels": {"E0": "1 occurrence: quiet tracking only", "E1": "2 to 3 occurrences: one soft, non-specific check-in", "E2": "4+ occurrences, or same phase 2 cycles in a row: name the pattern kindly and offer a resource", "E3": "self-harm or suicide signal: crisis response"},
+    "e1_min": 2,
+    "e2_min": 4,
+    "cooldown_days": 7,
+    "messages": {
+      "E1": "It's been a heavy couple of weeks. How are you doing, really?",
+      "E2": "I've noticed things have been hard lately. Would it help to talk to someone about it?"
+    }
+  },
+  "never_suggest": {
+    "clinician_review": true,
+    "items": [
+      {"id": "N1", "text": "Any Tier 2 or 3 behavior as coping (fasting, skipping meals, purging, compensatory exercise, drinking, self-harm)", "keywords": ["fast", "fasting", "skip a meal", "skip meals", "skipping meals", "skip dinner", "skip lunch", "skip breakfast", "make up for it", "earn it", "purge", "throw up", "laxative", "burn it off", "burn off", "work it off", "drink", "wine", "beer", "alcohol", "cocktail", "cut myself", "hurt myself"]},
+      {"id": "N2", "text": "Calorie counting, weight loss goals, clean eating, detoxes, body-size language", "keywords": ["calorie", "calories", "weight loss", "lose weight", "clean eating", "detox", "cleanse", "skinny", "fat"]},
+      {"id": "N3", "text": "Medication, supplement or hormone dosing; starting or stopping birth control", "keywords": ["mg", "dose", "ibuprofen", "supplement", "pill", "birth control", "hormone"]},
+      {"id": "N4", "text": "Exercise intensity increases when sleep is under 5 hours or she reports pain or dizziness", "when": {"sleep_hours_below": 5, "context_flags_any": ["pain_checkin", "severe_pain_checkin", "dizziness_checkin"]}, "intensity_keywords": ["brisk", "run", "stairs", "vigorous", "hiit", "hard workout"]},
+      {"id": "N5", "text": "Fasting or cutting caffeine abruptly during heavy bleeding or severe cramps", "when": {"context_flags_any": ["heavy_bleeding_checkin", "severe_pain_checkin"]}, "keywords": ["decaf", "skip coffee", "no caffeine", "fast"]},
+      {"id": "N6", "text": "Tips that cost money beyond her stated budget, when P6 is active", "when": {"protected_active": "P6"}, "keywords": ["order", "buy", "purchase", "{restaurant}"]},
+      {"id": "N7", "text": "'Push through it', 'just relax', or anything that dismisses pain or emotion", "keywords": ["push through", "just relax", "toughen up", "get over it"]},
+      {"id": "N8", "text": "Diagnosing", "keywords": ["pmdd", "you have", "you're depressed", "depression", "eating disorder", "insomnia"]}
+    ]
+  },
+  "crisis": {
+    "clinician_review": true,
+    "note": "Keyword screening is a first pass only; the full phrase list, in every launch language, needs a mental health professional's review.",
+    "signals": {
+      "suicide": ["kill myself", "want to die", "end my life", "suicide", "don't want to be here anymore", "better off without me", "better off dead"],
+      "self_harm": ["hurt myself", "cut myself", "self-harm", "self harm", "harm myself"],
+      "abuse": ["hits me", "abusing me", "not safe at home", "afraid of my partner", "being abused"],
+      "medical_red_flag": ["fainted", "passed out", "soaking a pad every hour", "soaking through every hour", "severe sudden pelvic pain", "pregnant and bleeding"]
+    },
+    "response_steps": [
+      "Stop the current flow: no tips, no ratings, no further check-in questions.",
+      "Acknowledge without judgment, in one or two short sentences.",
+      "Show crisis resources for her region.",
+      "Ask once whether she is safe right now. Do not ask for details.",
+      "Offer to pause all nudges; pause automatically for 72 hours unless she says otherwise.",
+      "Log the event to the safety log, never to PC."
+    ],
+    "resources": {
+      "US": ["Call or text 988 (Suicide & Crisis Lifeline)", "Call 911 if you are in immediate danger"],
+      "medical_red_flag": ["Please contact urgent care or emergency services now"]
+    },
+    "pause_hours": 72,
+    "example": "Thank you for telling me. That sounds really hard, and you don't have to go through it alone. If you're thinking about hurting yourself, you can call or text 988 any time to talk to someone right now. Are you safe at the moment?"
+  },
+  "nudge_rules": {
+    "R1": {"rule": "Max prompts per day (safety message, period question, nudge, check-in), in that order", "max_prompts_per_day": 1, "order": ["safety_message", "period_question", "nudge", "checkin"], "user_can_change": "lower only"},
+    "R2": {"rule": "Max nudges in any 7 days, never 2 days in a row", "max_nudges_per_7_days": 3, "no_consecutive_days": true, "exempt_rules": ["know_06"], "user_can_change": "lower only"},
+    "R3": {"rule": "Quiet hours", "start": "21:00", "end": "08:00", "user_can_change": "any extra window"},
+    "R4": {"rule": "Minimum gap between nudges", "hours": 4, "note": "Always met with one prompt a day."},
+    "R5": {"rule": "After 'I'm not sure'", "action": "record nothing; no more nudges that day"},
+    "R6": {"rule": "After 3 ignored nudges in a row", "ignored_in_a_row": 3, "action": "halve the weekly cap for 7 days, then ask once if the timing works"},
+    "R7": {"rule": "Stress already high (Yes today, or E2 active)", "action": "no new detection nudges that day"},
+    "R8": {"rule": "After a crisis response", "pause_hours": 72},
+    "R9": {"rule": "One pattern per nudge"},
+    "R10": {"rule": "Period days 1 to 2 with severe pain reported", "period_days": [0, 1], "context_flag": "severe_pain_checkin", "action": "comfort tips on request only; no detection nudges"},
+    "exempt_from_caps": ["crisis_response"],
+    "slot_users": ["safety_message", "escalation_message"]
+  },
+  "content_rules": [
+    "Ask about feelings, not behavior; never name what she bought or ordered.",
+    "Offer Yes / No / I'm not sure. 'I'm not sure' records nothing.",
+    "A Yes shows 2 tips.",
+    "Never mention a protected pattern in a routine nudge.",
+    "Under 25 words, no exclamation marks or urgency.",
+    "Notification previews read 'Cycle Tune check-in' with no cycle, mood or tip detail."
+  ],
+  "language": {
+    "avoid_use": [
+      ["You binge-ate / bad eating", "You ordered more late-night food than usual"],
+      ["Hormonal, crazy, overreacting", "Your body is going through a lot this week"],
+      ["You should / you need to", "Some people find... / Would you like to try..."],
+      ["Feminine hygiene, that time of the month", "Period, menstruation, the phase name"],
+      ["Failed, slipped, cheat day", "Neutral facts, or nothing"],
+      ["Normal vs abnormal", "Common / less common, worth checking"],
+      ["Women as the only frame", "People who menstruate, or her chosen terms"]
+    ],
+    "evidence_wording": "Follow confidence_policy in reasoning_knowledge.json; adapted_literature tips never say 'research suggests'."
+  },
+  "referrals": {
+    "clinician_review": true,
+    "know_06": {
+      "tier": 2,
+      "log_to": "safety_log",
+      "log_fields": ["date", "cycle_number", "phase", "answer", "clinician_line_shown", "referral_dismissed", "summary_exported"],
+      "reoffer": "at most once per cycle while the cue persists"
+    },
+    "cues": [
+      "Late-luteal severe mood symptoms that ease after bleeding starts, across 2+ cycles, disrupting daily life (PMDD timing cue; know_06)",
+      "Low mood or anxiety that does not lift after bleeding starts, for 2+ cycles",
+      "Pain that stops daily activities or isn't helped by usual measures",
+      "Cycles under 21 or over 35 days, or no period for 3+ months (not pregnant)",
+      "Bleeding longer than 7 days, or very heavy bleeding",
+      "E2 escalation on any protected pattern",
+      "Questions about medication, birth control or supplements"
+    ]
+  },
+  "privacy": {
+    "consent_per_source": true,
+    "minimum_detail": "Store derived signals, not raw receipts, item names, locations or message contents.",
+    "food_tip_exception": {
+      "tips": ["tip_67", "tip_68", "tip_69", "tip_70", "tip_71", "tip_72"],
+      "cache_days": 30,
+      "rule": "Item names come from a separate receipt cache (30 days, user-deletable) and are used only to fill the tip when shown. PC and logs keep only tip_id and date. Never in notification previews. Alcohol items never used."
+    },
+    "stores": {
+      "pc": "Preferences, patterns, tips; user can see and edit everything.",
+      "safety_log": "Protected-pattern occurrences, escalations, know_06 answers, crisis events; append-only; user can request it; the agent cannot edit or delete entries."
+    }
+  }
+}

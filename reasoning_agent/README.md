@@ -6,14 +6,15 @@ Placeholder. The reasoning agent's code will live here once it's merged with the
 
 - **Stream adapters.** One small adapter per data stream: HealthKit (sleep, steps, symptoms, period flow), Plaid purchases, Gmail receipts, weather, the in-app check-in, and the onboarding profile. A real API replaces one adapter, and nothing else changes.
 - **Signals.** Today's data compared with her own baseline, plus her cycle phase from `tools/cycle_phase.py`.
-- **Rule matching (code, before the model).** Safety checks first, then gates (opt-outs, phase reliability, enough baseline data), then personal memory, then each rule's trigger from `Literature_Memory/reasoning_knowledge.json`. Tips are pre-filtered with `tools/tip_filter.py`.
+- **Rule matching (code, before the model).** Safety checks first (`tools/guardrail_check.py`: crisis, safety gate, protected patterns), then gates (opt-outs, phase reliability, enough baseline data), then personal memory (`tools/personal_context.filter_rules`), then each rule's trigger from `Literature_Memory/reasoning_knowledge.json`, then `guardrail_check.nudge_allowed`. Tips are pre-filtered with `tools/tip_filter.py`, screened with `guardrail_check.screen_tips`, and ranked with `personal_context.rank_tips`.
 - **One Claude call per user per day.** The model sees only the rules that matched and the tips that passed the filter. It picks one rule and 2 tips, or decides on no nudge, and returns structured JSON. An offline mock with the same contract runs the demo without an API key.
 - **Guardrail checks (code, after the model).** The rule must have matched, the question is always the fixed one, the tips must have passed the filter, and the reasoning is scanned for diagnoses, causal claims, calorie talk, and food or alcohol read as mood. If a check fails, the deterministic choice is used.
-- **Answer handling.** Yes shows 2 tips, no shows nothing, and the escalation (know_06) shows the clinician line. Every answer and tip choice is logged to personal memory.
+- **Answer handling.** Three answers: Yes / No / I'm not sure. Yes shows 2 tips, No shows nothing, "I'm not sure" records nothing, and the escalation (know_06) shows the clinician line. `personal_context.record_answer` writes each answer where GR allows: PC for Tier 0-1 patterns, the separate safety log for know_06, nowhere for "I'm not sure". Tip choices go through `record_tip_event`.
 
 ## Agreed behavior
 
-- **One prompt a day**, in this order: safety message, period question, nudge, check-in.
+- **One prompt a day**, in this order: safety message (including an E1/E2 escalation), period question, nudge, check-in. A crisis response ignores every cap.
+- **Quiet hours:** 21:00 to 08:00, or hers if stricter.
 - **Period question:** skipped when HealthKit or a wearable is already logging her periods; otherwise asked at most every 3 days.
 - **Nudge cap:** at most 3 nudges in any 7 days, and never 2 days in a row. The know_06 escalation is exempt.
 - **Severe-pain safety message:** shown once per pattern. After that, severe period pain gets cramp tips (tips tagged `severe_pain_checkin` stay filtered out).
