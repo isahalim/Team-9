@@ -47,7 +47,7 @@
       ]
     }
   },
-  "reasoning_rules": [
+  "Domain_knowledge": [
     {
       "id": "R01",
       "type": "nudge",
