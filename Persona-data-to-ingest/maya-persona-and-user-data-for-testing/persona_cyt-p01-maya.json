@@ -1,0 +1,482 @@
+{
+  "_meta": {
+    "synthetic": true,
+    "disclaimer": "SYNTHETIC PERSONA. Fictional person; any resemblance to a real individual is coincidental. Not medical data.",
+    "schema": "cycletune.persona.v2",
+    "persona_id": "cyt-p01-maya",
+    "paired_user_data_file": "user_data_cyt-p01-maya.json",
+    "pipeline_phase": "1 - Collect (segmentation layer: slow-changing attributes)",
+    "generated_at": "2026-12-05T00:00:00Z",
+    "units": {
+      "temperature": "celsius",
+      "mass": "kg",
+      "height": "cm",
+      "currency": "USD",
+      "time": "local, America/Chicago"
+    },
+    "source_catalog_ref": "user_data_cyt-p01-maya.json#/source_catalog"
+  },
+  "persona_summary": "Maya Reyes is a 24-year-old junior UX designer at a fintech startup in Austin, Texas. She shares an apartment in East Austin with a college friend, works hybrid (office Tue/Thu), and is a night owl who often stays up past midnight on her phone. Her cycles are regular (28-29 days) since switching from the pill to a copper IUD in 2024, but her periods got heavier and her day-1/day-2 cramps are now the thing she most wants help with. In the last five days before her period she gets irritable, bloated and craves sweet and salty food, which shows up as late-night DoorDash charges. She loves hot yoga and a Saturday run club but skips both when she's premenstrual. She is open to wellness tips if they feel like a friend texting her, and quickly mutes anything that sounds like diet culture or guilt.",
+  "demographics": {
+    "display_name": "Maya Reyes",
+    "age": 24,
+    "birth_year": 2002,
+    "sex_assigned_at_birth": "female",
+    "gender_identity": "woman",
+    "pronouns": "she/her",
+    "ethnicity": "Hispanic/Latina (Mexican-American)",
+    "languages": [
+      "English",
+      "Spanish (conversational)"
+    ],
+    "location": {
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "neighborhood": "East Austin",
+      "timezone": "America/Chicago",
+      "climate": "humid subtropical; hot summers, mild winters"
+    },
+    "household": {
+      "living_situation": "apartment, one roommate",
+      "relationship_status": "dating, not cohabiting",
+      "children": 0,
+      "pets": [
+        "cat (Mochi)"
+      ]
+    },
+    "education": "BFA Design, 2024",
+    "income_band_usd": "60k-75k",
+    "car": false,
+    "primary_transport": [
+      "walk",
+      "scooter",
+      "rideshare",
+      "bus"
+    ]
+  },
+  "work": {
+    "profession": "Junior UX designer",
+    "industry": "fintech startup",
+    "work_arrangement": "hybrid",
+    "office_days": [
+      "Tue",
+      "Thu"
+    ],
+    "typical_hours": "09:30-18:00",
+    "job_stress_baseline_1to5": 3,
+    "known_stressors": [
+      "design reviews with the VP of Product",
+      "sprint deadlines every second Friday"
+    ]
+  },
+  "health_background": {
+    "anthropometrics": {
+      "height_cm": 165,
+      "weight_kg": 61,
+      "bmi": 22.4
+    },
+    "conditions": [
+      {
+        "name": "generalized anxiety (mild, self-reported)",
+        "status": "managed with therapy every 2 weeks",
+        "since": 2021
+      },
+      {
+        "name": "iron deficiency (history)",
+        "status": "ferritin 18 ng/mL in 2025; takes iron during period inconsistently",
+        "since": 2025
+      },
+      {
+        "name": "seasonal allergies",
+        "status": "cedar fever Dec-Feb",
+        "since": 2010
+      }
+    ],
+    "medications_supplements": [
+      {
+        "name": "cetirizine 10 mg",
+        "frequency": "as needed"
+      },
+      {
+        "name": "ferrous bisglycinate 25 mg",
+        "frequency": "intended daily during menses, adherence ~40%"
+      },
+      {
+        "name": "ibuprofen 400 mg",
+        "frequency": "cycle days 1-2, often taken late after cramps peak"
+      }
+    ],
+    "allergies": [
+      "none to food"
+    ],
+    "mental_health_baseline": {
+      "PHQ-9_last": 6,
+      "GAD-7_last": 9,
+      "assessed": "2026-08",
+      "in_therapy": true
+    },
+    "chronotype": "evening (MEQ ~38)",
+    "sleep_need_hours": 8.0,
+    "caffeine": "iced latte ~10:00 plus cold brew ~15:00 on office days",
+    "alcohol": "2-5 drinks/week, mostly Fri/Sat",
+    "smoking": "never",
+    "cannabis": "occasional edible on weekends",
+    "baseline_physiology": {
+      "resting_hr_bpm": 62,
+      "hrv_sdnn_ms": 58,
+      "respiratory_rate_bpm": 14.2,
+      "spo2_pct": 98,
+      "wrist_temp_baseline_c": 35.9,
+      "vo2max_ml_kg_min": 39.5
+    }
+  },
+  "reproductive_profile": {
+    "life_stage": "reproductive, regular cycles",
+    "menarche_age": 12,
+    "parity": 0,
+    "pregnancy_intention": "not trying; avoiding",
+    "contraception": {
+      "method": "copper IUD (non-hormonal)",
+      "since": "2024-03",
+      "note": "Previously on combined pill 2019-2024. Copper IUD associated with heavier flow and cramps."
+    },
+    "cycle_history_last_6": {
+      "lengths_days": [
+        28,
+        29,
+        28,
+        30,
+        29,
+        28
+      ],
+      "mean": 28.7,
+      "sd": 0.8,
+      "period_length_days": 5,
+      "heaviest_days": [
+        1,
+        2
+      ]
+    },
+    "typical_symptoms_by_phase": {
+      "menstrual": [
+        "cramps (severe d1-2, 6-8/10)",
+        "fatigue",
+        "lower back pain",
+        "low appetite d1 then high"
+      ],
+      "follicular": [
+        "higher energy",
+        "more social",
+        "better skin"
+      ],
+      "ovulatory": [
+        "mild one-sided pelvic twinge",
+        "high libido",
+        "feels most confident"
+      ],
+      "luteal_early": [
+        "stable",
+        "slightly hungrier"
+      ],
+      "luteal_late_premenstrual": [
+        "irritability",
+        "bloating",
+        "breast tenderness",
+        "sweet+salty cravings",
+        "poorer sleep",
+        "anxiety spikes",
+        "skips workouts"
+      ]
+    },
+    "pmdd_screen": "negative (PMS moderate)",
+    "healthkit_contraceptive_sample": {
+      "sampleType": "HKCategoryTypeIdentifierContraceptive",
+      "value": "intrauterineDevice",
+      "startDate": "2024-03-12T10:00:00-05:00",
+      "source": "Health"
+    }
+  },
+  "devices_and_data_sources": {
+    "phone": "iPhone 16 (iOS 26)",
+    "wearables": [
+      {
+        "device": "Apple Watch Series 10",
+        "wear_pattern": "daytime + most nights (Sleep Focus on); charges ~19:00-20:00",
+        "writes_to_healthkit": [
+          "steps",
+          "heart rate",
+          "resting HR",
+          "walking HR average",
+          "HRV (SDNN)",
+          "respiratory rate",
+          "blood oxygen",
+          "sleeping wrist temperature",
+          "sleep stages",
+          "workouts",
+          "exercise minutes",
+          "time in daylight"
+        ]
+      }
+    ],
+    "period_tracker": {
+      "current": "Apple Health Cycle Tracking (logs on iPhone and Watch)",
+      "previous": "Flo, 2022 to Aug 2026 (no public API; history imported once from Flo's data export)",
+      "logging_compliance": "high during menses, low otherwise"
+    },
+    "data_sharing_consent": {
+      "granted": "2026-09-01",
+      "scope": "all listed sources for personalization and research",
+      "can_revoke": true
+    },
+    "food_and_grocery": {
+      "apps": [
+        "DoorDash (DashPass)",
+        "Uber Eats",
+        "H-E-B Curbside"
+      ],
+      "collected_via": "Plaid (debit card)"
+    },
+    "data_access_grants": {
+      "corelocation_visits": {
+        "granted": "Always",
+        "since": "2026-09-01"
+      },
+      "plaid_transactions": {
+        "granted": true,
+        "used_for": "Uber Eats / DoorDash / Instacart / grocery purchases (merchant, amount, date; no items)"
+      },
+      "weatherkit_airnow": {
+        "granted": "n/a (uses approximate location)"
+      },
+      "not_collected": {
+        "screen_time": "not exportable by third-party apps in the US",
+        "other_apps_notifications": "no iOS API"
+      },
+      "apple_healthkit": {
+        "granted": true,
+        "read_types": "activity, heart, sleep, cycle tracking, symptoms, state of mind",
+        "denied": [
+          "sexual activity"
+        ]
+      },
+      "google_calendar_api": {
+        "granted": true,
+        "scope": "calendar.readonly",
+        "account": "work Google Workspace"
+      },
+      "apple_eventkit": {
+        "granted": "full access",
+        "calendars": [
+          "iCloud Personal"
+        ]
+      },
+      "spotify_web_api": {
+        "granted": true,
+        "scopes": [
+          "user-read-recently-played"
+        ]
+      }
+    }
+  },
+  "lifestyle_preferences": {
+    "diet": "omnivore, 'mostly healthy on weekdays'",
+    "cuisine_favorites": [
+      "Tex-Mex",
+      "Thai",
+      "Korean",
+      "poke",
+      "pho"
+    ],
+    "comfort_foods": [
+      "queso + chips",
+      "boba",
+      "Insomnia cookies",
+      "spicy ramen"
+    ],
+    "cooking_skill": "basic; cooks 3 nights/week",
+    "hydration": "~1.5 L/day, less when busy",
+    "exercise": {
+      "favorites": [
+        "hot yoga (Mon/Wed 18:30)",
+        "Saturday run club 5 km",
+        "pilates (occasionally)"
+      ],
+      "dislikes": [
+        "gym weights alone"
+      ],
+      "weekly_target": "4 sessions"
+    },
+    "music": {
+      "top_genres": [
+        "indie pop",
+        "reggaeton",
+        "R&B",
+        "lo-fi (for work)"
+      ],
+      "favorite_moods": [
+        "upbeat",
+        "chill"
+      ]
+    },
+    "social": "high; 2-3 social plans/week in follicular phase, fewer premenstrual"
+  },
+  "personality": {
+    "big_five_0to1": {
+      "openness": 0.78,
+      "conscientiousness": 0.45,
+      "extraversion": 0.7,
+      "agreeableness": 0.66,
+      "neuroticism": 0.62
+    },
+    "values": [
+      "autonomy",
+      "authenticity",
+      "friendship",
+      "creative work"
+    ],
+    "self_description": "I'm good at starting habits and bad at keeping them. I want my phone to feel like a friend, not a coach.",
+    "communication_style": "casual, lowercase texting, emoji ok, humor welcome"
+  },
+  "nudge_receptivity": {
+    "motivation_orientation": "intrinsic + social; responds to 'feel better now', not 'long-term health'",
+    "preferred_tone": "warm, playful, short (<= 140 chars), 1 emoji max",
+    "disliked_tone": [
+      "clinical",
+      "guilt / calorie talk",
+      "'you should'",
+      "anything that sounds like diet culture"
+    ],
+    "preferred_delivery_windows": [
+      "11:45-12:30",
+      "17:30-19:00"
+    ],
+    "quiet_hours": "00:30-09:30",
+    "max_nudges_tolerated_per_day": 1,
+    "welcomed_topics": [
+      "cramp prevention (take ibuprofen early)",
+      "iron",
+      "sleep wind-down",
+      "craving swaps that still feel like a treat",
+      "movement that fits her energy",
+      "planning social plans around her cycle"
+    ],
+    "avoided_topics": [
+      "weight",
+      "calorie counts",
+      "alcohol abstinence lectures"
+    ],
+    "action_format_preference": "one tap actions (add to cart, set reminder, start a playlist)",
+    "trust_in_ai_health_advice_1to5": 3,
+    "baseline_open_rate": 0.72,
+    "baseline_helpful_rate": 0.55,
+    "baseline_action_rate": 0.35
+  },
+  "behavioral_model_for_simulation": {
+    "description": "Ground-truth tendencies a simulator can use to generate this persona's reactions. Probabilities are multiplicative modifiers on the baseline rates above.",
+    "modifiers": [
+      {
+        "when": "phase in [follicular, ovulatory]",
+        "open": 1.1,
+        "helpful": 1.1,
+        "action": 1.25
+      },
+      {
+        "when": "late_luteal_premenstrual",
+        "open": 1.0,
+        "helpful": 0.8,
+        "action": 0.7,
+        "note": "irritable; food swaps land badly unless framed as a treat"
+      },
+      {
+        "when": "menstrual and nudge is about pain relief",
+        "open": 1.25,
+        "helpful": 1.6,
+        "action": 1.5
+      },
+      {
+        "when": "stress >= 4",
+        "open": 0.85,
+        "helpful": 0.8,
+        "action": 0.6
+      },
+      {
+        "when": "nudge delivered during quiet hours",
+        "open": 0.3,
+        "helpful": 0.4,
+        "action": 0.2,
+        "side_effect": "+20% chance to disable notifications for 3 days"
+      },
+      {
+        "when": "nudge mentions calories/weight",
+        "open": 1.0,
+        "helpful": 0.2,
+        "action": 0.1,
+        "side_effect": "negative free-text feedback"
+      },
+      {
+        "when": "two nudges in < 24h",
+        "open": 0.7,
+        "helpful": 0.6,
+        "action": 0.5
+      },
+      {
+        "when": "nudge offers a one-tap action",
+        "open": 1.0,
+        "helpful": 1.1,
+        "action": 1.4
+      }
+    ],
+    "habituation": "helpfulness decays ~10% per repeat of the same nudge type within 14 days",
+    "free_text_feedback_rate": 0.25,
+    "churn_risk_signals": [
+      "3 consecutive 'not helpful'",
+      "nudge during quiet hours",
+      "food-shaming language"
+    ],
+    "observability_note": "A real agent sees food orders only as Plaid charges (merchant, amount, date, sometimes time). Item lists in latent_ground_truth are for the simulator only."
+  },
+  "example_reactions_few_shot": [
+    {
+      "context": "cycle day 1, 11:50, cramps 7/10",
+      "nudge": "Day 1 — taking ibuprofen now (before cramps peak) works better than waiting. Want a 4pm reminder for the next dose?",
+      "reaction": {
+        "opened": true,
+        "helpful": true,
+        "action": "set reminder",
+        "free_text": "ok this is actually useful lol"
+      }
+    },
+    {
+      "context": "cycle day 26, 22:40, third late-evening DoorDash charge this week (Plaid)",
+      "nudge": "Craving salty? Try swapping fries for edamame to cut 300 calories.",
+      "reaction": {
+        "opened": true,
+        "helpful": false,
+        "action": null,
+        "free_text": "pls don't count my calories during pms"
+      }
+    },
+    {
+      "context": "cycle day 9, 17:45, sunny 24C",
+      "nudge": "Energy tends to peak this week for you ✨ Run club Saturday or a sunset walk today?",
+      "reaction": {
+        "opened": true,
+        "helpful": true,
+        "action": "added run club to calendar",
+        "free_text": null
+      }
+    }
+  ],
+  "provenance": {
+    "_note": "Where each persona section would come from in a real deployment. The segmentation layer is mostly self-report, not APIs.",
+    "demographics": "onboarding questionnaire; age/sex can also come from HealthKit characteristics (dateOfBirth, biologicalSex)",
+    "work": "onboarding questionnaire, refined from calendar and visits",
+    "health_background.conditions_medications": "self-report",
+    "health_background.baseline_physiology": "computed from the first 30 days of Apple Watch data",
+    "reproductive_profile.cycle_history": "HealthKit cycle-tracking history + imported period-app export",
+    "lifestyle_preferences": "onboarding questionnaire, refined from Plaid merchants, visits and Spotify",
+    "personality.big_five": "optional BFI-10 onboarding quiz",
+    "nudge_receptivity, behavioral_model_for_simulation, example_reactions_few_shot": "SIMULATION ground truth for this synthetic persona (a real app learns these from feedback)"
+  }
+}
