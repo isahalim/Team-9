@@ -89,7 +89,7 @@ class TestFoodOverride(unittest.TestCase):
         from tools.tip_filter import filter_tips
         k = default_knowledge()
         all_ids = [t["tip_id"] for t in filter_tips(k.tips, "know_28", {}, {}, demo=True, today=DAY)]
-        self.assertEqual(sorted(all_ids), ["tip_63", "tip_64", "tip_65", "tip_66"])
+        self.assertEqual(sorted(all_ids), [f"tip_{i}" for i in range(63, 73)])
         opt_out = [t["tip_id"] for t in filter_tips(k.tips, "know_28", {"flags": ["food_opt_out"]}, {}, demo=True,
                                                      today=DAY)]
         self.assertEqual(sorted(opt_out), ["tip_65", "tip_66"])

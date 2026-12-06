@@ -18,6 +18,7 @@ here; only the demo's answer simulator uses it.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -50,6 +51,7 @@ class Purchase:
     category: str  # food_delivery | grocery | caffeine | alcohol | sweet | subscription | other
     time: Optional[datetime] = None  # often unknown (Plaid authorized_datetime is null)
     source: str = "plaid"
+    items: tuple = ()  # item names, when the source has them (Gmail receipts)
 
 
 @dataclass(frozen=True)
@@ -331,7 +333,8 @@ class GmailReceipts(StreamAdapter):
              "cake", "cupcake", "muffin", "cinnamon roll", "macaron", "gelato")
     CAFFEINE = ("latte", "coffee", "cold brew", "espresso", "americano", "cappuccino", "energy drink",
                 "matcha", "mocha")
-    ALCOHOL = ("wine", "beer", "seltzer", "vodka", "tequila", "whiskey", "gin", "rum", "cocktail")
+    ALCOHOL = ("wine", "beer", "seltzer", "vodka", "tequila", "whiskey", "gin", "rum", "cocktail", "margarita",
+               "sake", "soju", "sangria", "mimosa", "prosecco", "champagne", "lager", "ipa", "cider")
 
     def __init__(self, receipts=None):
         self.receipts = list(receipts or [])
@@ -346,17 +349,26 @@ class GmailReceipts(StreamAdapter):
 
     def classify(self, items):
         text = " ".join(items).lower()
+        # Whole words (plurals allowed), so "ginger" is not gin and "drumstick" is not rum.
         cats = [c for c, words in (("sweet", self.SWEET), ("caffeine", self.CAFFEINE), ("alcohol", self.ALCOHOL))
-                if any(w in text for w in words)]
+                if any(re.search(rf"\b{re.escape(w)}(e?s)?\b", text) for w in words)]
         return cats or ["other"]
 
     def fetch(self, start, end):
         out = []
         for r in self.receipts:
             t = datetime.fromisoformat(r["received_at"])
-            if start <= t.date() <= end:
-                for cat in self.classify(r["items"]):
-                    out.append(Purchase(t.date(), r["merchant"], float(r.get("total_usd", 0)), cat, t, "gmail"))
+            if not start <= t.date() <= end:
+                continue
+            if r.get("kind") == "takeout":
+                # Takeout receipts give restaurant + items for the know_28 tips. Not counted as an
+                # order here: Plaid already counts food_delivery, and alcohol items are never kept.
+                items = tuple(i for i in r["items"] if "alcohol" not in self.classify([i]))
+                out.append(Purchase(t.date(), r["merchant"], float(r.get("total_usd", 0)), "takeout", t, "gmail",
+                                    items))
+                continue
+            for cat in self.classify(r["items"]):
+                out.append(Purchase(t.date(), r["merchant"], float(r.get("total_usd", 0)), cat, t, "gmail"))
         return sorted(out, key=lambda p: p.time)
 
 

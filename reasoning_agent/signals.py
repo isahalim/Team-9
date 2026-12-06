@@ -23,6 +23,8 @@ from typing import Optional
 from tools.cycle_log import UserCycle, import_period_dates, save_onboarding
 from tools.cycle_phase import PhaseResult, get_phase
 
+from .takeout import takeout_slots
+
 SLEEP_BASELINE_NIGHTS = 14
 STEPS_BASELINE_DAYS = 28
 BELOW_TYPICAL_SLEEP_MIN = 30  # tunable: "below her typical" = 30+ min under her median
@@ -88,6 +90,7 @@ class DaySignals:
     sweet_buy_time: Optional[object] = None  # datetime of today's first sweet item, 08:00-21:00
     pm_caffeine_buy_time: Optional[object] = None  # today's caffeine receipt after 12:00
     pm_caffeine_usual_rate: Optional[float] = None  # share of her prior 14 days with one
+    takeout: dict = field(default_factory=dict)  # her own restaurant + items, for know_28 food tips
 
     weather: Optional[object] = None
     context_flags: list = field(default_factory=list)
@@ -285,6 +288,9 @@ def compute_signals(streams, day: date, history_start: date, onboarding_start: O
             n = len([b for b in food if b.day in set(foll_days)])
             s.food_orders_follicular_per3d = n / len(foll_days) * 3
     s.alcohol_this_cycle = any(b.category == "alcohol" and b.day >= cycle_start for b in buys)
+
+    s.takeout = takeout_slots([b for b in streams.fetch_purchases(day - timedelta(days=31), y)
+                               if b.category == "takeout"], day)
 
     # Timed receipts (Gmail): today's events, plus her usual afternoon caffeine pattern.
     timed = [b for b in streams.fetch_purchases(day - timedelta(days=14), day) if b.time is not None]

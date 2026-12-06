@@ -31,6 +31,7 @@ from .knowledge import default_knowledge
 from .memory import Answer, InMemoryPersonalMemory, Pattern
 from .observations import render, slots
 from .reasoner import MockReasoner, ReasonerError, make_reasoner
+from .takeout import fill_context
 from .rules import CLINICIAN_LINE, RuleContext, match_rules, safety_log_id
 from .signals import compute_signals
 
@@ -168,6 +169,7 @@ class ReasoningAgent:
                               "chosen_before": self.memory.chosen_tips(ctx.user_id)},
                 context={"flags": s.context_flags, "steps_below_baseline": s.steps_below_baseline},
                 history=self.memory.tip_history(ctx.user_id), demo=self.config.demo_tips, today=s.day)
+            tips = fill_context(tips, s.takeout)  # food tips name only her own restaurant and items
             # A yes must lead somewhere: skip rules with no tip left (know_06 shows the clinician line).
             if tips or c.escalate or c.rule_id == "know_20":
                 filtered[c.rule_id] = tips
@@ -236,7 +238,7 @@ class ReasoningAgent:
                 "do_not_fire_when": r.get("do_not_fire_when") or r.get("never") or [],
                 "her_yes_rate": c.yes_rate, "boosted_by_personal_memory": c.boosted,
                 "tips": [{"tip_id": t["tip_id"], "evidence_tier": t["evidence_tier"],
-                          "evidence_basis": t.get("evidence_basis", "literature"),
+                          "evidence_basis": t.get("evidence_basis", "direct_literature"),
                           "text": t["safety_tags"]["alternative"] if t.get("use_alternative") else t["text"],
                           "when_to_use": t["when_to_use"]} for t in filtered[c.rule_id]],
             })

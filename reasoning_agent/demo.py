@@ -147,6 +147,26 @@ def run(persona="maya", live=False, only_prompts=False, checkins="scheduled", da
     return log
 
 
+def food_tips_preview(persona="maya", day=None):
+    """Show the know_28 food tips filled from her own takeout receipts (as if stage 2 were unlocked)."""
+    from .knowledge import default_knowledge
+    from .takeout import fill_context, takeout_slots
+
+    streams, src = persona_streams(persona)
+    day = day or src.end
+    orders = [b for b in streams.fetch_purchases(day - timedelta(days=31), day - timedelta(days=1))
+              if b.category == "takeout"]
+    sv = takeout_slots(orders, day)
+    tips = [t for t in default_knowledge().tips if t["rule_id"] == "know_28"]
+    filled = {t["tip_id"]: t for t in fill_context(tips, sv)}
+    print(f"\nknow_28 food tips for {streams.profile.display_name} on {day} (preview; stage 2 not required)")
+    print(f"from her receipts, last 30 days: {sv or 'no takeout receipts'}")
+    for t in tips:
+        f = filled.get(t["tip_id"])
+        print(f"  {t['tip_id']} [{t['evidence_basis']}, from {t['adapted_from']}] "
+              + (f'"{f["text"]}"' if f else f"dropped: needs {', '.join(t['context_slots'])}"))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--persona", default="maya", help="maya or denise")
@@ -157,7 +177,10 @@ def main(argv=None):
     ap.add_argument("--days", type=int, default=None)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--json", dest="out", default=None)
+    ap.add_argument("--food-tips", action="store_true", help="preview know_28 food tips from her receipts")
     a = ap.parse_args(argv)
+    if a.food_tips:
+        return food_tips_preview(a.persona)
     run(a.persona, a.live, a.only_prompts, a.checkins, a.days, a.seed, a.out)
 
 
