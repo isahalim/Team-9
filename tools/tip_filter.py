@@ -172,7 +172,8 @@ def filter_tips(tips, rule_id, user_profile=None, context=None, history=None, de
 
 if __name__ == "__main__":
     import os
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Literature_Memory", "tips.json")
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    path = os.path.join(repo_root, "Literature_Memory", "tips.json")
     lib = load_tips(path)
     demo_ctx = {"flags": ["bad_weather"], "steps_below_baseline": True, "available_minutes": 15}
     for t in filter_tips(lib, "know_10", {"diet": "vegetarian"}, demo_ctx, demo=True):

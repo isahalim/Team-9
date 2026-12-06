@@ -37,7 +37,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from typing import Iterable, Optional, Union
 
-from cycle_phase import is_reliable, predict_next_start
+try:  # imported as tools.cycle_log
+    from .cycle_phase import is_reliable, predict_next_start
+except ImportError:  # run as a script from inside tools/
+    from cycle_phase import is_reliable, predict_next_start
 
 ASK_DAYS_BEFORE = 2  # start asking 2 days before the predicted period
 ASK_DAYS_AFTER = 10  # stop asking 10 days after; she can still log manually
@@ -204,7 +207,10 @@ def pick_prompt(today: date, user: UserCycle, nudge_asked_today: bool = False) -
 
     The period question goes first because every phase depends on it.
     """
-    from stress_mood_checkin import CycleData, should_show_checkin
+    try:
+        from .stress_mood_checkin import CycleData, should_show_checkin
+    except ImportError:
+        from stress_mood_checkin import CycleData, should_show_checkin
 
     if should_ask_period_started(today, user, nudge_asked_today):
         return "period_question"

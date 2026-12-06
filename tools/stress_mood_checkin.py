@@ -34,7 +34,10 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Iterable, Optional, Sequence
 
-from cycle_phase import Period, get_phase, is_reliable, predict_next_start
+try:  # imported as tools.stress_mood_checkin
+    from .cycle_phase import Period, get_phase, is_reliable, predict_next_start
+except ImportError:  # run as a script from inside tools/
+    from cycle_phase import Period, get_phase, is_reliable, predict_next_start
 
 # Twice-weekly days: Monday (0) and Thursday (3), 3-4 days apart.
 DEFAULT_WEEKLY_DAYS = (0, 3)
