@@ -18,7 +18,7 @@ Predicted phases are trusted only with at least 2 logged cycles, every cycle
 21-35 days long, at most 7 days variation, and no hormonal contraception.
 Otherwise ``reliable`` is False and only logged bleeding days get a phase
 (menses); every other day is "unknown". Rules that depend on predicted phases
-(R01, R02, R03) should stay off then; R04 and R06 can use logged menses.
+(know_01, know_02, know_03) should stay off then; know_04 and know_06 can use logged menses.
 
 ``logged_periods`` items are either a start date, or a (start, end) tuple when
 the last bleeding day is known.

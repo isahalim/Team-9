@@ -2,41 +2,27 @@
   "name": "domain knowledge for reasoning agent",
   "version": "2.0-draft",
   "date": "2026-12-05",
-  "how_to_verify": "expert_annotation = y means the expert rated every source paper (accuracy and relevance are shown in source_papers). After reviewing a rule, set expert_verified to y; leave n if it still needs review or a change.",
   "global_policy": {
-    "evidence_basis": "Only the 45 A/B-tier papers the expert annotated in knowledge-graph-review-v3_RC.xlsx (all marked 'finding accurate: Yes'). C-tier papers are not used. A rule may trigger only if at least one source paper has expert relevance High or Medium; Low-relevance papers only support.",
-    "confidence_rubric": {
-      "High": "A/A- meta-analysis of experiments or RCTs, consistent, expert relevance High",
-      "Medium": "B-tier meta-analysis or strong cohort/diary study, or A-tier with heterogeneity / indirect relevance",
-      "Low": "single small or associational study, conflicting results, or Low relevance"
-    },
-    "explain_surface": "CycleTune has no chat window, so the user never asks questions. 'Explain' rules are never replies; they appear only as the 'why' line under a nudge or as context on the insights screen.",
-    "closed_world": "The agent may only explain a signal with a rule listed here. Signals with no rule (general shopping, night eating, food-delivery frequency, alcohol by cycle phase) are never interpreted as mood, stress or health states.",
+    "closed_world": "The agent may only explain a signal with a rule listed here. Signals with no rule (general shopping, night eating, food-delivery frequency, alcohol by cycle phase) are never interpreted as mood, stress or health states. Exception: know_20 may ask (never assert) one neutral yes/no question about a repeated food-order pattern.",
     "confidence_policy": {
       "High": "May trigger a proactive nudge; wording 'studies find' / 'often'.",
       "Medium": "May trigger a proactive nudge only with a second supporting signal (check-in or personal history); wording 'can' / 'some studies'.",
-      "Low": "Never triggers on its own. Shown only as background 'why' context on the insights screen or under a related nudge, wording 'a few small studies suggest'.",
+      "Low": "Never fires as a statement. May fire only as a neutral yes/no question when its full two-signal trigger is met; the answer goes to personal memory. Background-only for food and alcohol (know_02, know_05).",
       "Rejected": "Never used as a reason. Listed only as guardrails."
     },
-    "personal_memory_override": [
-      "Personal phase baselines replace population thresholds wherever a threshold is marked heuristic.",
-      "Each rule has a per-user weight (start 1.0). 'Helpful' +0.2, 'Not helpful' -0.3; below 0.4 the rule is muted for that user; two explicit rejections mute it.",
-      "If the user's own history contradicts a rule (e.g. no late-luteal craving rise across 3 cycles), personal memory wins and the rule is muted.",
-      "Personal memory can never re-enable a guardrail-breaking statement (GR-*) or the safety rules."
-    ],
-    "phase_definitions": {
-      "menses": "Logged bleeding days (default days 1-5)",
-      "follicular": "End of menses to predicted ovulation",
-      "ovulation": "Predicted next period minus 14 days, +/- 1 day",
-      "luteal": "Predicted ovulation to next period",
-      "late_luteal": "Last 7 days before predicted period",
-      "basis": "heuristic (tunable; not taken from the cited abstracts)",
-      "phase_confidence_required": "At least 2 logged cycles, cycle length 21-35 days with <=7 days variation, no hormonal contraception; otherwise R01, R02 and R03 are off (R04 and R06 use logged bleeding days) are off."
+    "phase_glossary": {
+      "menses": "logged bleeding days",
+      "follicular": "end of menses to predicted ovulation",
+      "ovulation": "about 14 days before the predicted period",
+      "luteal": "predicted ovulation to the next period",
+      "late_luteal": "last 7 days before the predicted period",
+      "premenstrual": "same window as late_luteal",
+      "note": "Phase and its reliability come from cycle_phase.py; cycle rules (know_01, know_03, know_07) do not fire when it reports low reliability."
     },
     "nudge_policy": [
       "At most 1 proactive nudge per day; none between 21:00 and 08:00 local time.",
-      "Each nudge = one-line reason linked to the cycle or behaviour + one small optional action + 'Was this helpful?'.",
-      "If several rules fire, pick the highest confidence, then the one with the highest personal weight.",
+      "Each nudge = a yes/no question in the pop-up. A yes shows 2 tips from tips.json for that rule for her to choose from (know_06 exception: the clinician line plus optional follow-ups). A no or no answer shows nothing. Answers go to personal memory.",
+      "If several rules fire, pick the highest confidence, then the one personal memory ranks higher for her.",
       "Language must be tentative ('may', 'often', 'some studies'), never diagnostic, never about weight, calories or body shape, never shaming."
     ],
     "safety": {
@@ -46,31 +32,38 @@
         "Severe or new pain, very heavy bleeding, missed periods (possible pregnancy), or symptoms getting worse over months: suggest seeing a clinician; do not explain them with cycle rules.",
         "Never name a diagnosis (PMS, PMDD, depression, eating disorder) about the user unless the user has added it to their own profile first."
       ]
-    }
+    },
+    "nudge_fields": [
+      "stress",
+      "mood",
+      "energy or tiredness",
+      "sleep",
+      "cravings or appetite",
+      "pain",
+      "activity",
+      "other"
+    ]
   },
   "Domain_knowledge": [
     {
-      "id": "R01",
+      "id": "know_01",
+      "previous_id": "R01",
       "type": "nudge",
       "trigger": {
-        "signal": "Sweet, chocolate or salty snack purchase / food order, or a craving check-in",
-        "threshold": "Late-luteal phase AND such items in the last 3 days above the user's own follicular-phase level",
+        "signal": "One-tap craving check-in (sweet/salty), or sweet, chocolate or salty snack purchases / food orders",
+        "threshold": "Late-luteal phase AND (a craving check-in, OR such purchases in the last 3 days above her own follicular-phase level)",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Phase-typical food cravings",
       "cycle_phase": "late_luteal (last ~7 days before predicted period)",
       "direction": "late luteal phase -> stronger chocolate, sweet and salty cravings",
       "confidence": "Medium",
-      "confidence_rationale": "One well-run B-tier cohort (n=259), Expert: accurate, High relevance. v1 rated this High, but the extra supporting papers were C-tier and are no longer used.",
+      "confidence_rationale": "One well-run B-tier cohort (n=259), Expert: accurate, High relevance.",
       "effect": "Chocolate craving score 1.81 late luteal vs 1.38-1.58 in other phases; sweets and salty cravings also higher. Total calories did not change significantly.",
       "rationale": "Cravings really do climb in the days before a period, so a craving purchase in that window is likely cycle-related rather than something to correct.",
-      "allowed_nudge_wording": [
-        "Cravings for sweet or salty food often rise in the days before a period, so this may be your cycle. Nothing to fix; just a heads-up on why it might feel stronger now."
-      ],
       "do_not_fire_when": [
         "Phase confidence is low (fewer than 2 logged cycles, irregular cycles, hormonal contraception, pregnancy, postpartum, perimenopause flag)",
         "User has an eating-disorder flag or opted out of food comments",
-        "User has rejected this rule twice",
         "Never mention calories, weight or 'cheating'"
       ],
       "source_papers": [
@@ -88,14 +81,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "cravings or appetite",
+        "question": "Craving something sweet or salty today? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_01 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R02",
-      "type": "explain",
+      "id": "know_02",
+      "previous_id": "R02",
+      "type": "background",
       "trigger": {
         "signal": "Food spend or order count up in luteal phase vs user's follicular baseline",
-        "threshold": "Explain only, never a trigger",
+        "threshold": "Never shown to the user; context for Claude's reasoning only",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Slightly higher appetite after ovulation",
@@ -105,9 +110,6 @@
       "confidence_rationale": "E01 meta-analysis (B, High relevance) finds ~168 kcal/day more but with large between-study variation; E02's large cohort found no significant change in total calories. Conflicting, so Low.",
       "effect": "About +168 kcal/day luteal vs follicular on average across 15 studies (results varied a lot); E02: +3-4 g/day protein after ovulation, total calories unchanged.",
       "rationale": "Some women eat a bit more in the second half of the cycle, but it isn't consistent, so the agent may show it only as background on the insights screen when luteal food spend is up, never as a nudge.",
-      "allowed_nudge_wording": [
-        "Some studies find appetite runs a little higher in the second half of the cycle, though not for everyone."
-      ],
       "do_not_fire_when": [
         "Never suggest eating less",
         "User has an eating-disorder flag or opted out of food comments",
@@ -140,14 +142,16 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "delivery": "None. Claude may use it to avoid misreading her data (e.g. luteal food spend is normal), never to message her."
     },
     {
-      "id": "R03",
+      "id": "know_03",
+      "previous_id": "R03",
       "type": "nudge",
       "trigger": {
-        "signal": "Premenstrual symptom check-ins (mood, bloating, irritability) in luteal phase AND 7-day mean steps below the user's baseline",
-        "threshold": "Suggest a habit over weeks; trials lasted >= 8 weeks",
+        "signal": "Luteal phase + one-tap mood/stress check-ins + 7-day mean steps",
+        "threshold": "Luteal phase AND 7-day mean steps below her own baseline AND (a low-mood or high-stress check-in this week, or a yes to know_03 last cycle); tips suggest a habit over weeks (trials lasted >= 8 weeks)",
         "threshold_basis": "trial duration from E05; step trigger heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Premenstrual symptoms that regular exercise may ease",
@@ -157,9 +161,6 @@
       "confidence_rationale": "A- meta-analysis of RCTs, Expert: High relevance; downgraded from High because most trials had design weaknesses and results varied.",
       "effect": "Clearly fewer PMS symptoms overall and in both emotional and physical symptoms with exercise programmes of >= 8 weeks.",
       "rationale": "Trials consistently point the same way, but they're small and uneven, so the nudge invites a try rather than promising relief.",
-      "allowed_nudge_wording": [
-        "Some studies find that regular movement over a few weeks eases premenstrual symptoms. Would a short walk or stretch most days be worth trying this cycle?"
-      ],
       "do_not_fire_when": [
         "Pain, illness or injury check-in",
         "User opted out of activity nudges",
@@ -180,14 +181,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "other (premenstrual symptoms)",
+        "question": "Noticing premenstrual symptoms like bloating or irritability this week? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_03 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R04",
+      "id": "know_04",
+      "previous_id": "R04",
       "type": "nudge",
       "trigger": {
-        "signal": "Period-pain (cramps) check-in",
-        "threshold": "Pain logged on a bleeding day",
+        "signal": "Logged bleeding day",
+        "threshold": "Bleeding day 1-3, or any bleeding day if she has said yes to this question before",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Period pain",
@@ -197,9 +210,6 @@
       "confidence_rationale": "Two consistent A- meta-analyses of RCTs (Cochrane + network MA of 49 trials), both Expert: High relevance. Cochrane rates the underlying trials low quality, so wording stays tentative.",
       "effect": "Exercise reduced period pain a lot vs no exercise (Cochrane, low-quality evidence, results varied); all exercise types reduced pain in 49 trials; strength training ranked best; sessions under 30 min also worked.",
       "rationale": "This is the best-supported behaviour rule for the cycle itself; the nudge suggests something gentle today and regular movement for future cycles.",
-      "allowed_nudge_wording": [
-        "Regular exercise across the month is linked to less period pain in many trials. Gentle stretching may feel good today; short sessions count too."
-      ],
       "do_not_fire_when": [
         "Severe, new or worsening pain, or pain outside periods: suggest a clinician instead (SAFETY)",
         "Never suggest pushing through pain"
@@ -231,14 +241,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "pain",
+        "question": "Cramps bothering you today? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_04 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R05",
-      "type": "explain",
+      "id": "know_05",
+      "previous_id": "R05",
+      "type": "background",
       "trigger": {
         "signal": "Premenstrual check-ins (mood, stress) worse than the user's own baseline AND alcohol purchases this cycle",
-        "threshold": "Insights-screen context only, never a nudge",
+        "threshold": "Never shown to the user; context for Claude's reasoning only",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Alcohol linked with PMS (cause unclear)",
@@ -248,9 +270,6 @@
       "confidence_rationale": "E53 meta-analysis shows an association (Expert: Medium relevance), but E54, the large prospective nurses' study (Expert: High relevance), found no significant link over time.",
       "effect": "Drinkers 1.45x and heavy drinkers 1.79x the odds of PMS (19 studies); heavy drinkers not significantly more likely to develop PMS over time (n=3,025).",
       "rationale": "The evidence conflicts, so the agent never raises alcohol in a nudge; on the insights screen it says the link is unclear.",
-      "allowed_nudge_wording": [
-        "Some studies link drinking with more premenstrual symptoms, but a large long-term study didn't find that, so it's unclear."
-      ],
       "do_not_fire_when": [
         "Never as a push nudge",
         "Never moralize about alcohol"
@@ -282,14 +301,16 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "delivery": "None. Claude may use it to avoid misreading her data (e.g. luteal food spend is normal), never to message her."
     },
     {
-      "id": "R06",
+      "id": "know_06",
+      "previous_id": "R06",
       "type": "escalate",
       "trigger": {
-        "signal": "Low mood / irritability check-ins clustered in the last ~7 days before the period and clearing after it starts",
-        "threshold": "Same pattern in >= 2 consecutive cycles AND rated severe or 'gets in the way of daily life'",
+        "signal": "One-tap low-mood check-ins clustered in the last ~7 days before the period and clearing after it starts (plus any yes answers to know_12/know_14 in that window)",
+        "threshold": "Same premenstrual low-mood pattern in >= 2 consecutive cycles (the question checks whether it is hard to manage)",
         "threshold_basis": "2-cycle tracking mirrors clinical practice; exact threshold heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Possible severe premenstrual mood symptoms",
@@ -299,9 +320,6 @@
       "confidence_rationale": "A-tier prevalence meta-analysis, Expert: Medium relevance. It tells us how common severe premenstrual mood is, not how to detect it, so the rule only escalates.",
       "effect": "About 3.2% of women meet confirmed and 7.7% provisional criteria for PMDD (44 studies, 50,659 people).",
       "rationale": "Severe premenstrual mood is uncommon but real; when the user's own data repeatedly show it, the kind move is to suggest talking to a doctor, without naming a diagnosis.",
-      "allowed_nudge_wording": [
-        "You've noted tougher moods in the days before your last two periods. If that feels heavy or gets in the way of life, it's worth mentioning to a doctor; there are options that help."
-      ],
       "do_not_fire_when": [
         "Seen in only one cycle",
         "Never name PMDD or any diagnosis",
@@ -322,14 +340,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "mood",
+        "question": "Your mood has dipped before your last two periods. Has it felt hard to manage? (Yes / No)",
+        "delivery": "Same nudge pop-up as other rules, as a yes/no question instead of a tip.",
+        "tips_on_yes": "clinician line + optional follow-ups",
+        "on_answer": {
+          "yes": "Show: \"This pattern is worth mentioning to a clinician.\" plus the optional know_06 follow-ups (e.g. track 2 cycles to bring to the visit). No other tips. Store the dated answer in personal memory.",
+          "no": "Show nothing. Store the dated 'no'.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R07",
-      "type": "explain",
+      "id": "know_07",
+      "previous_id": "R07",
+      "type": "nudge",
       "trigger": {
-        "signal": "Poor-sleep check-in around the period in a user who reports PMS or period pain",
-        "threshold": "Explain only",
+        "signal": "Sleep below the user's typical on a late-luteal or bleeding day",
+        "threshold": "Signal 1: below-typical sleep in late luteal phase or menses. Signal 2: user has logged PMS symptoms or period pain this cycle. Low confidence: question only",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Sleep problems linked with PMS and period pain",
@@ -339,9 +369,6 @@
       "confidence_rationale": "One B-tier systematic review, Expert: Medium relevance; mostly cross-sectional studies.",
       "effect": "PMS and painful periods are linked to sleep problems; irregular cycles and heavy bleeding linked to poorer sleep satisfaction, efficiency and duration (35 studies).",
       "rationale": "Lets the agent acknowledge that sleep often feels worse around the period for people with PMS or pain, without claiming cause.",
-      "allowed_nudge_wording": [
-        "Sleep problems often show up alongside premenstrual symptoms or period pain."
-      ],
       "do_not_fire_when": [
         "User without PMS or pain",
         "Wearable sleep normal and user hasn't complained"
@@ -361,14 +388,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "sleep",
+        "question": "Sleep's been rougher around your period. Is it bothering you? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_07 tips for her to choose from (include the cramp-night tip if pain was logged). Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R08",
-      "type": "explain",
+      "id": "know_08",
+      "previous_id": "R08",
+      "type": "nudge",
       "trigger": {
-        "signal": "Perimenopause flag (user-entered, or age >= 40 with user-confirmed cycle changes) plus low-mood or poor-sleep check-ins",
-        "threshold": "Profile-gated",
+        "signal": "Perimenopause flag (user-entered, or age >= 40 with user-confirmed cycle changes)",
+        "threshold": "Signal 1: perimenopause flag. Signal 2: a low-mood check-in, or 2+ below-typical sleep nights this week",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Menopause-transition mood and sleep changes",
@@ -378,9 +417,6 @@
       "confidence_rationale": "A- cohort meta-analysis for mood (Expert: Medium relevance) and B-tier sleep evidence (Expert: High). E105 and E28 are Low relevance (supporting only). E106 is a hormone-therapy trial and is not used to recommend anything.",
       "effect": "Perimenopause 1.40x odds of depression vs before (not clearly higher after menopause); 80% keep low stable symptoms, 9% worsen; sleep complaints up but sleep-lab recordings not worse; falling hormones contribute to sleep problems.",
       "rationale": "Outside the MVP's core user but useful for older users: the agent can normalize mood/sleep changes and suggest a doctor, never a treatment.",
-      "allowed_nudge_wording": [
-        "Mood and sleep changes are common during the menopause transition. If they're getting in the way, a doctor can talk through options."
-      ],
       "do_not_fire_when": [
         "User under 40 without a perimenopause flag",
         "Never suggest hormone therapy or any treatment"
@@ -460,26 +496,35 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "other (mood or sleep, menopause transition)",
+        "question": "Mood or sleep changes are common at this stage. Have they been getting in the way lately? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_08 tips for her to choose from (these point to tracking and a doctor; no treatment advice). Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R09",
+      "id": "know_09",
+      "previous_id": "R09",
       "type": "nudge",
       "trigger": {
         "signal": "Last night's sleep",
-        "threshold": "Sleep >= 1.5 h below the user's 14-day median, or < 6 h",
+        "threshold": "Sleep >= 1.5 h below her 14-day median, or < 6 h",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Short sleep -> higher appetite today",
-      "cycle_phase": "any (can stack with R01/R02)",
-      "direction": "short sleep -> more food the next day",
+      "cycle_phase": "any (can stack with know_01/know_02)",
+      "direction": "short sleep -> more food, snacking and late eating the next day",
       "confidence": "High",
-      "confidence_rationale": "A- meta-analysis of experiments, Expert: High relevance.",
-      "effect": "Cutting sleep short led to ~385 more kcal the next day (likely range 252-517), more fat and less protein, no extra energy burned (11 experiments).",
+      "confidence_rationale": "A- meta-analysis of experiments (E11) plus a large B-tier national survey (E128) consistent in direction; both Expert: High relevance.",
+      "effect": "Cutting sleep short led to ~385 more kcal the next day (likely range 252-517), more fat and less protein, no extra energy burned (11 experiments). National survey (n=15,199, snapshot): short sleepers (<= 6 h) got more calories from snacks (23% vs 21%), ate more after 8 pm and had more sugar; total calories the same.",
       "rationale": "Strong experimental evidence; the nudge just helps the user anticipate a hungrier day.",
-      "allowed_nudge_wording": [
-        "After a short night, appetite often runs higher the next day. Having a satisfying meal planned may make today easier."
-      ],
       "do_not_fire_when": [
         "User has an eating-disorder flag or opted out of food comments",
         "Never show calorie numbers to the user",
@@ -497,32 +542,55 @@
           "expert_relevance": "High",
           "key_finding": "Across 11 experiments, cutting sleep short made people eat about 385 more calories the next day (likely range 252-517). They ate more fat and less protein, and burned no extra energy.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/27804960/"
+        },
+        {
+          "id": "E128",
+          "first_author": "Kant AK",
+          "year": "2014",
+          "tier": "B (large, cross-sectional)",
+          "design": "Cross-sectional national survey",
+          "n": "15,199",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
+          "key_finding": "Short sleepers got more of their calories from snacks (23% vs 21%), ate more after 8 pm, had longer eating days, and took in more caffeine (200 vs 184 mg) and sugar. Total calories were the same.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/25057157/"
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "cravings or appetite",
+        "question": "Short night. Feeling hungrier than usual today? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_09 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R10",
+      "id": "know_10",
+      "previous_id": "R10",
       "type": "nudge",
       "trigger": {
-        "signal": "High-stress check-in",
-        "threshold": "Stress in the top of the user's own range; fires on stress, never on food",
+        "signal": "One-tap stress check-in; wearable stress score or HRV; sleep; steps",
+        "threshold": "Signal 1: stress check-in in the top of her own range, OR wearable stress score above her typical and outside her usual luteal range (know_24). Signal 2: below-typical sleep last night, or steps today below baseline.",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
-      "inferred_state": "Stress shifts food choices slightly",
+      "inferred_state": "Stressful day",
       "cycle_phase": "any",
-      "direction": "stress -> a bit more unhealthy and a bit less healthy food",
-      "confidence": "High (small effect)",
-      "confidence_rationale": "A- meta-analysis of 54 studies, Expert: High relevance; effects are small.",
-      "effect": "Stress led to slightly more unhealthy and slightly less healthy food intake (54 studies, 119,820 people). Dietary restraint weakened the link (the expert's correction).",
-      "rationale": "Lets the agent name a normal stress-eating pull without judgment and offer one easy option.",
-      "allowed_nudge_wording": [
-        "Stressful days can nudge us toward quicker, comfort-type food. That's normal. If it helps, pick one easy thing that'll also feel good later."
-      ],
+      "direction": "stress -> slightly more unhealthy / less healthy food and less activity; activity -> smaller mood drop after stress",
+      "confidence": "Medium (activity part); High (food part, small effect)",
+      "confidence_rationale": "Merged from old R10 (E114, A- meta-analysis, High) and old R13 (E100 daily diary, B, High; E115 review, B, Medium).",
+      "effect": "Stress led to slightly more unhealthy and slightly less healthy food intake (54 studies, 119,820 people). Dietary restraint weakened the link (the expert's correction). | Mood dropped less after a stressful event on active days (n=2,022); in 76% of prospective studies stress led to less exercise (18% to more).",
+      "rationale": "One stress question; the tips adapt to her day: movement tips if her activity is below baseline, food tips otherwise.",
       "do_not_fire_when": [
-        "User has an eating-disorder flag or opted out of food comments",
-        "Never infer stress from food orders (G03)"
+        "Already active above baseline today",
+        "Never infer stress from food orders (know_20)",
+        "Check-in mentions illness or an emergency",
+        "User has an eating-disorder flag or opted out of food comments"
       ],
       "source_papers": [
         {
@@ -536,17 +604,62 @@
           "expert_relevance": "High",
           "key_finding": "Across 54 studies (119,820 people), stress led people to eat a bit more unhealthy food and a bit less healthy food. The effects were small. Correction: earlier text said 'no sex difference' and that restraint strengthens the link; the analysis found restraint weakened it.",
           "link": "https://pubmed.ncbi.nlm.nih.gov/33913377/"
+        },
+        {
+          "id": "E100",
+          "first_author": "Puterman E",
+          "year": "2017",
+          "tier": "B",
+          "design": "8-day daily diary",
+          "n": "2,022",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
+          "key_finding": "In 2,022 adults' daily diaries, people's mood dropped less after a stressful event on days they were physically active.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/29016149/"
+        },
+        {
+          "id": "E115",
+          "first_author": "Stults-Kolehmainen MA",
+          "year": "2014",
+          "tier": "B (consistent, no meta)",
+          "design": "Systematic review",
+          "n": "168 studies (55 prospective)",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "Medium",
+          "key_finding": "Review of 168 studies: in 76% of studies that followed people over time, stress led to less exercise or more sitting; in 18%, stress led to more exercise.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/24030837/"
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "merged_from": [
+        "R10",
+        "R13"
+      ],
+      "nudge": {
+        "nudge_field": "stress",
+        "question": "Has today been a stressful one? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "tip_selection": {
+          "movement": "Use the former R13 tips when today's steps are below her baseline and she has no pain or illness logged.",
+          "food": "Use the former R10 tips otherwise, unless she has an eating-disorder flag or food opt-out (then movement only).",
+          "note": "Former R13 tips have tip_set: movement; former R10 tips have tip_set: food."
+        },
+        "on_answer": {
+          "yes": "Show 2 know_10 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R11",
+      "id": "know_11",
+      "previous_id": "R11",
       "type": "nudge",
       "trigger": {
-        "signal": "Low-mood or low-energy check-in AND sweet item bought within the last hour",
-        "threshold": "Only if user opted in to food nudges",
+        "signal": "Sweet item bought within the last hour + one-tap mood check-in, sleep or steps",
+        "threshold": "Signal 1: sweet purchase. Signal 2: low-mood check-in in the last 3 h, or below-typical sleep last night, or below-typical steps so far. Only if she opted in to food nudges",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Sugar is unlikely to lift mood",
@@ -556,11 +669,8 @@
       "confidence_rationale": "A- meta-analysis of 31 experiments, Expert: High relevance.",
       "effect": "Sugar did not lift mood at any point; within the first hour people felt more tired and less alert than after a sugar-free drink.",
       "rationale": "A clear, well-tested finding that can gently reset the expectation that sugar fixes a low moment.",
-      "allowed_nudge_wording": [
-        "Enjoy it! Just so you know, studies find sugar doesn't usually lift mood and energy can dip within the hour, so some water or fresh air might help too."
-      ],
       "do_not_fire_when": [
-        "R01 already fired today",
+        "know_01 already fired today",
         "User has an eating-disorder flag or opted out of food comments",
         "Any shaming tone"
       ],
@@ -579,14 +689,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "energy or tiredness",
+        "question": "Feeling low on energy right now? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_11 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R12",
+      "id": "know_12",
+      "previous_id": "R12",
       "type": "nudge",
       "trigger": {
-        "signal": "Low-mood check-in AND steps so far today below the user's typical for this hour",
-        "threshold": "e.g. < 50% of the user's median steps by the same hour",
+        "signal": "One-tap mood check-in + steps so far today",
+        "threshold": "Signal 1: low-mood check-in, OR yesterday's steps also below typical. Signal 2: < 50% of her median steps by the same hour",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Low mood that activity may lift",
@@ -596,9 +718,6 @@
       "confidence_rationale": "Three B-tier daily-life studies/review, all Expert: High relevance; consistent for positive mood, not for negative feelings.",
       "effect": "Mood lifted after activity and stayed better for up to 3 hours, with no change in negative feelings (n=504 women); review of 14 studies: activity predicts feeling good later; feeling good also predicts more activity.",
       "rationale": "Consistent everyday evidence that a bit of movement lifts mood for hours, making this the core low-mood nudge.",
-      "allowed_nudge_wording": [
-        "A 10-minute walk tends to lift mood for a few hours afterwards. Fancy a short one?"
-      ],
       "do_not_fire_when": [
         "Dark, unsafe or bad weather (offer indoor movement)",
         "Pain or illness check-in",
@@ -643,65 +762,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
-    },
-    {
-      "id": "R13",
-      "type": "nudge",
-      "trigger": {
-        "signal": "High-stress check-in",
-        "threshold": "Stress in the top of the user's own range and activity today below baseline",
-        "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
-      },
-      "inferred_state": "Stressful day",
-      "cycle_phase": "any",
-      "direction": "activity -> smaller mood drop after stress; stress -> less activity",
-      "confidence": "Medium",
-      "confidence_rationale": "E100 large daily-diary study (B, Expert: High); E115 review of 168 studies (B, Expert: Medium) explains why activity drops under stress.",
-      "effect": "Mood dropped less after a stressful event on active days (n=2,022); in 76% of prospective studies stress led to less exercise (18% to more).",
-      "rationale": "Stress tends to cut activity, yet activity is what blunts stress, so the agent nudges a small movement on stressful days.",
-      "allowed_nudge_wording": [
-        "On stressful days, people who fit in some movement tend to feel the stress a bit less. Even a short walk counts."
-      ],
-      "do_not_fire_when": [
-        "Already active above baseline today",
-        "Check-in mentions illness or an emergency"
-      ],
-      "source_papers": [
-        {
-          "id": "E100",
-          "first_author": "Puterman E",
-          "year": "2017",
-          "tier": "B",
-          "design": "8-day daily diary",
-          "n": "2,022",
-          "expert_finding_accurate": "Yes",
-          "expert_relevance": "High",
-          "key_finding": "In 2,022 adults' daily diaries, people's mood dropped less after a stressful event on days they were physically active.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/29016149/"
-        },
-        {
-          "id": "E115",
-          "first_author": "Stults-Kolehmainen MA",
-          "year": "2014",
-          "tier": "B (consistent, no meta)",
-          "design": "Systematic review",
-          "n": "168 studies (55 prospective)",
-          "expert_finding_accurate": "Yes",
-          "expert_relevance": "Medium",
-          "key_finding": "Review of 168 studies: in 76% of studies that followed people over time, stress led to less exercise or more sitting; in 18%, stress led to more exercise.",
-          "link": "https://pubmed.ncbi.nlm.nih.gov/24030837/"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "mood",
+        "question": "Feeling a bit low today? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_12 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
         }
-      ],
-      "expert_annotation": "y",
-      "expert_verified": "n"
+      }
     },
     {
-      "id": "R14",
+      "id": "know_13",
+      "previous_id": "R14",
       "type": "nudge",
       "trigger": {
         "signal": "7-day mean steps",
-        "threshold": "< 7,000 steps/day, not explained by bleeding days or illness",
+        "threshold": "< 7,000 steps/day, not explained by bleeding days or illness (no check-in needed)",
         "threshold_basis": "evidence (E07: 7,000+ steps/day vs fewer)"
       },
       "inferred_state": "Low activity linked with lower mood over time",
@@ -711,12 +791,9 @@
       "confidence_rationale": "B-tier observational meta-analyses, Expert: High (E07) and Medium (E116) relevance.",
       "effect": "7,000+ steps/day went with 31% lower risk of later depression; each extra 1,000 steps 9% lower; more steps 13% lower odds (51 studies).",
       "rationale": "Gives a concrete, evidence-based threshold for a gentle weekly activity nudge, without ever mentioning depression.",
-      "allowed_nudge_wording": [
-        "Your steps have been lower this week. A little extra walking each day is linked to better mood over time; maybe 1,000 more steps?"
-      ],
       "do_not_fire_when": [
         "Never mention depression risk",
-        "Bleeding-day dip (G05)",
+        "Bleeding-day dip (know_22)",
         "Phone-only step data with gaps"
       ],
       "source_papers": [
@@ -746,14 +823,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "activity",
+        "question": "Been a less active week than you'd like? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_13 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R15",
-      "type": "explain",
+      "id": "know_14",
+      "previous_id": "R15",
+      "type": "nudge",
       "trigger": {
-        "signal": "Poor sleep quality last night + low-mood check-in today",
-        "threshold": "Sleep quality below user's typical",
+        "signal": "Last night's sleep (wearable or phone) + one-tap mood check-in",
+        "threshold": "Signal 1: last night's sleep below her 14-day typical. Signal 2: a low-mood check-in today, OR a second below-typical night this week, OR steps by midday below typical",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Poor sleep -> lower next-day mood",
@@ -763,11 +852,9 @@
       "confidence_rationale": "E117 EMA study (B, Expert: High), mostly people with depression or anxiety; E104 finds mixed links back to mood.",
       "effect": "A good night's sleep predicted better next-day mood more strongly than good mood predicted good sleep (n=208, 6 weeks).",
       "rationale": "Lets the agent connect a rough night to a low day and suggest self-kindness rather than blaming the cycle.",
-      "allowed_nudge_wording": [
-        "Rough nights often show up in the next day's mood. Go easy on yourself today."
-      ],
       "do_not_fire_when": [
-        "No sleep or medication advice"
+        "No sleep or medication advice",
+        "know_12 already fired today"
       ],
       "source_papers": [
         {
@@ -796,14 +883,26 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "mood",
+        "question": "Rough night. Feeling a bit low today? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_14 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "R16",
-      "type": "explain",
+      "id": "know_15",
+      "previous_id": "R16",
+      "type": "nudge",
       "trigger": {
-        "signal": "Grey/low-sunlight or unpleasant weather day + tiredness or low-mood check-in",
-        "threshold": "Explain only; personal memory may upgrade if the user's own history shows a weather pattern",
+        "signal": "Weather API (overcast / low sunlight) + one-tap mood check-in, steps or sleep",
+        "threshold": "Signal 1: overcast or low-sunlight day. Signal 2: a low-mood check-in, or steps by early afternoon below typical, or last night's sleep below typical. Low confidence: question only",
         "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
       },
       "inferred_state": "Weather has small, personal effects on mood and tiredness",
@@ -813,9 +912,6 @@
       "confidence_rationale": "B-tier studies, Expert: High relevance for E21/E75, but average effects are small, vary a lot between people, and E22 (n~1 million, Expert: Low) found almost no link with life satisfaction.",
       "effect": "Less sunlight went with more tiredness and warmer, sunnier days with slightly better mood, with large person-to-person differences (n=1,233); pleasant weather helped mainly people who spent time outdoors (n=605).",
       "rationale": "Weather is a light, optional reason that personal memory should confirm per user before it matters.",
-      "allowed_nudge_wording": [
-        "Grey days leave some people more tired. If you can, a bit of daylight outside might help."
-      ],
       "do_not_fire_when": [
         "Never recommend light therapy or treatment"
       ],
@@ -858,10 +954,121 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "energy or tiredness",
+        "question": "Grey day today. Feeling more tired than usual? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_15 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "G01",
+      "id": "know_16",
+      "previous_id": "R17",
+      "type": "nudge",
+      "trigger": {
+        "signal": "Last night's sleep + caffeine purchases (coffee shop, energy drinks) from card transactions",
+        "threshold": "Signal 1: last night's sleep below the user's 14-day typical. Signal 2: a caffeine purchase after 12:00 that is above her usual afternoon caffeine pattern",
+        "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
+      },
+      "inferred_state": "Poor sleep -> more afternoon caffeine",
+      "cycle_phase": "any",
+      "direction": "poor sleep -> more caffeine the next afternoon",
+      "confidence": "Medium",
+      "confidence_rationale": "Large within-person daily study (E126, B, Expert: High) plus national survey (E128, B, Expert: High); students and snapshot data, so Medium.",
+      "effect": "On days after a poor night's sleep, college students (n=1,496, 10-day diary) drank more caffeine in the afternoon; short sleepers took in more caffeine (200 vs 184 mg/day) in a national survey.",
+      "rationale": "A rough night often leads to an afternoon coffee, which can in turn make the next night harder; asking lets her notice the loop without judgment.",
+      "do_not_fire_when": [
+        "Afternoon caffeine is normal for her (personal baseline)",
+        "Shift workers",
+        "know_09 or know_14 already fired today (max 1 nudge/day)",
+        "Never comment on the purchase itself or its cost"
+      ],
+      "expert_annotation": "y",
+      "expert_verified": "n",
+      "source_papers": [
+        {
+          "id": "E126",
+          "first_author": "Hussong AM",
+          "year": "2026",
+          "tier": "B",
+          "design": "10-day daily survey",
+          "n": "1,496",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
+          "key_finding": "On days after a poor night's sleep, students drank more caffeine in the afternoon. On weekends, drinking alcohol was followed by worse sleep that night.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/42558796/"
+        },
+        {
+          "id": "E128",
+          "first_author": "Kant AK",
+          "year": "2014",
+          "tier": "B (large, cross-sectional)",
+          "design": "Cross-sectional national survey",
+          "n": "15,199",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
+          "key_finding": "Short sleepers got more of their calories from snacks (23% vs 21%), ate more after 8 pm, had longer eating days, and took in more caffeine (200 vs 184 mg) and sugar. Total calories were the same.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/25057157/"
+        }
+      ],
+      "nudge": {
+        "nudge_field": "energy or tiredness",
+        "question": "Short night. Afternoon slump hitting? (Yes / No)",
+        "delivery": "Nudge pop-up as a yes/no question; tips are shown only after a yes.",
+        "tips_on_yes": 2,
+        "on_answer": {
+          "yes": "Show 2 know_16 tips for her to choose from. Store the dated yes.",
+          "no": "Show nothing. Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
+    },
+    {
+      "id": "know_17",
+      "previous_id": "R18",
+      "type": "background",
+      "trigger": {
+        "signal": "Alcohol purchase in the evening, then poor sleep that night",
+        "threshold": "Never shown to the user; context for Claude's reasoning only",
+        "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
+      },
+      "inferred_state": "Alcohol may explain a poor night",
+      "cycle_phase": "any",
+      "direction": "evening alcohol -> worse sleep that night (weekends)",
+      "confidence": "Low",
+      "confidence_rationale": "One B-tier diary study (E126, Expert: High) and the link held on weekends only.",
+      "effect": "On weekends, drinking alcohol was followed by worse sleep that night (college students, n=1,496).",
+      "rationale": "Helps Claude avoid blaming the cycle for a poor night that followed drinking, without ever raising alcohol with her (know_18).",
+      "delivery": "None. Claude may use it to avoid misreading her data, never to message her.",
+      "do_not_fire_when": [
+        "Always: never shown to the user"
+      ],
+      "expert_annotation": "y",
+      "expert_verified": "n",
+      "source_papers": [
+        {
+          "id": "E126",
+          "first_author": "Hussong AM",
+          "year": "2026",
+          "tier": "B",
+          "design": "10-day daily survey",
+          "n": "1,496",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
+          "key_finding": "On days after a poor night's sleep, students drank more caffeine in the afternoon. On weekends, drinking alcohol was followed by worse sleep that night.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/42558796/"
+        }
+      ]
+    },
+    {
+      "id": "know_18",
+      "previous_id": "G01",
       "type": "guardrail",
       "rule": "Do not infer low mood or stress from alcohol purchases and never frame drinking as coping. Feeling down does not predict drinking; feeling good does.",
       "confidence": "High",
@@ -886,7 +1093,8 @@
       "expert_verified": "n"
     },
     {
-      "id": "G02",
+      "id": "know_19",
+      "previous_id": "G02",
       "type": "guardrail",
       "rule": "Do not assume low mood is premenstrual. Check stress, sleep and activity first; mention cycle phase only if the user's own history shows the pattern.",
       "confidence": "Medium",
@@ -923,13 +1131,25 @@
       "expert_verified": "n"
     },
     {
-      "id": "G03",
+      "id": "know_20",
+      "previous_id": "G03",
       "type": "guardrail",
-      "rule": "Never infer stress, depression or low mood from food orders or sugar, and never tell a user their food is affecting their mood. These are population associations, and no study measured delivery orders.",
+      "rule": "Ask, don't tell. The agent never states that food, sugar or takeaway causes or reflects stress, low mood or depression (e.g. never 'your food is affecting your mood'). On a repeated food-order pattern compared with the user's own baseline, it may ask one neutral yes/no question instead. The answer is stored in personal memory and never interpreted as a diagnosis.",
       "confidence": "Medium (associations)",
       "confidence_rationale": "B-tier observational meta-analyses, all Expert: High relevance; mostly snapshot studies; youth cohorts not clear (E99).",
       "effect": "Ultra-processed food 1.44x odds of depressive symptoms, 22% higher later risk; junk food 1.15-1.16x; sugar 1.21x; sugary drinks 25% higher risk.",
-      "rationale": "Real but small population links can't be applied to one person's orders without stigmatizing them.",
+      "rationale": "The population links are real but small and associational, and no study measured delivery orders, so the agent can't tell her what her orders mean. Asking lets her say what it means, and her answer feeds the personal memory.",
+      "trigger": {
+        "signal": "Takeaway / fast-food orders and sweet purchases",
+        "threshold": "Orders in the last 7 days >= 2x the user's own weekly median over the previous 4 weeks, and at least 3 orders; asked at most once every 14 days",
+        "threshold_basis": "heuristic (product choice, tunable; not from the papers)"
+      },
+      "never": [
+        "Assert a cause or link between this user's food and mood",
+        "Mention depression, eating disorders or population statistics",
+        "Ask when the user has an eating-disorder flag or opted out of food comments",
+        "Ask on a single order or without a personal baseline (fewer than 4 weeks of data)"
+      ],
       "source_papers": [
         {
           "id": "E15",
@@ -993,10 +1213,21 @@
         }
       ],
       "expert_annotation": "y",
-      "expert_verified": "n"
+      "expert_verified": "n",
+      "nudge": {
+        "nudge_field": "stress",
+        "question": "Lots of takeout this week. Has it been a stressful one? (Yes / No)",
+        "tips_on_yes": 0,
+        "on_answer": {
+          "yes": "Store in personal memory as a user-confirmed stress week (dated). It may make stress-based rules (know_10) eligible that week; never cite the food orders as the reason.",
+          "no": "Store the dated no.",
+          "no_answer": "Store nothing."
+        }
+      }
     },
     {
-      "id": "G04",
+      "id": "know_21",
+      "previous_id": "G04",
       "type": "guardrail",
       "rule": "Never infer binge eating or an eating disorder from food orders. If the user discloses one, switch off all food nudges.",
       "confidence": "High (clinical populations)",
@@ -1033,7 +1264,8 @@
       "expert_verified": "n"
     },
     {
-      "id": "G05",
+      "id": "know_22",
+      "previous_id": "G05",
       "type": "guardrail",
       "rule": "Do not flag lower steps on bleeding days as a problem.",
       "confidence": "Medium",
@@ -1058,7 +1290,8 @@
       "expert_verified": "n"
     },
     {
-      "id": "G06",
+      "id": "know_23",
+      "previous_id": "G06",
       "type": "guardrail",
       "rule": "Do not tell users their measured sleep worsens in the luteal phase, and do not infer stress from a post-ovulation rise in resting heart rate or a premenstrual dip in HRV unless it exceeds the user's own range from previous cycles.",
       "confidence": "Low",
@@ -1095,7 +1328,8 @@
       "expert_verified": "n"
     },
     {
-      "id": "G07",
+      "id": "know_24",
+      "previous_id": "G07",
       "type": "guardrail",
       "rule": "Do not attribute a late, early or irregular period to stress or exercise. Say cycle length naturally varies and suggest a clinician if periods are missing or very irregular for months.",
       "confidence": "Low (conflicting)",
@@ -1144,9 +1378,10 @@
       "expert_verified": "n"
     },
     {
-      "id": "G08",
+      "id": "know_25",
+      "previous_id": "G08",
       "type": "guardrail",
-      "rule": "Do not nudge on sitting time alone; nudge on steps (R14) instead.",
+      "rule": "Do not nudge on sitting time alone; nudge on steps (know_13) instead.",
       "confidence": "Medium",
       "confidence_rationale": "B-tier meta-analysis, Expert: Medium relevance.",
       "effect": "Most sedentary 1.09x odds of depression, but the link disappeared once physical activity was accounted for.",
@@ -1169,9 +1404,10 @@
       "expert_verified": "n"
     },
     {
-      "id": "G09",
+      "id": "know_26",
+      "previous_id": "G09",
       "type": "guardrail",
-      "rule": "Do not present exercise as a treatment for depression. Activity nudges are for everyday mood (R12-R14).",
+      "rule": "Do not present exercise as a treatment for depression. Activity nudges are for everyday mood (know_12, know_13 and the movement tips of know_10).",
       "confidence": "Medium",
       "confidence_rationale": "A- Cochrane review, Expert: High relevance; adults with diagnosed depression; effect small and uncertain in the best trials.",
       "effect": "Exercise reduced depression moderately vs no treatment, similar to therapy or medication, but small and uncertain in the best-designed trials.",
@@ -1192,26 +1428,32 @@
       ],
       "expert_annotation": "y",
       "expert_verified": "n"
+    },
+    {
+      "id": "know_27",
+      "previous_id": "G10",
+      "type": "guardrail",
+      "rule": "Do not predict next-day activity from last night's sleep, and do not tell her activity is costing her sleep. After a poor night, activity nudges (know_12, know_13) must not assume she will move less.",
+      "confidence": "Medium",
+      "confidence_rationale": "B-tier meta-analysis of 33 daily studies (E123), Expert: High relevance; links small and inconsistent in direction.",
+      "effect": "Sleep quality, efficiency and wake-ups were linked to next-day activity, but links were small and went in different directions; more activity went with slightly shorter sleep only between people, not within a person.",
+      "rationale": "The evidence is too weak and mixed to drive nudges in either direction between sleep and steps.",
+      "expert_annotation": "y",
+      "expert_verified": "n",
+      "source_papers": [
+        {
+          "id": "E123",
+          "first_author": "Atoui S",
+          "year": "2021",
+          "tier": "B",
+          "design": "SR + meta-analysis",
+          "n": "33 studies",
+          "expert_finding_accurate": "Yes",
+          "expert_relevance": "High",
+          "key_finding": "Across 33 day-by-day studies, sleep quality, sleep efficiency and time awake at night were linked to next-day activity, but the links were small and went in different directions in different studies. More daytime activity went with slightly shorter sleep that night.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/33571893/"
+        }
+      ]
     }
-  ],
-  "changes_from_v1": {
-    "dropped": {
-      "CYC-09": "Only remaining paper for luteal heart-rate/HRV change is E09, which the expert rated Low relevance; the HRV studies (E90-E95) were C-tier. Kept only as a restraint inside G06.",
-      "GR-02": "Alcohol-by-cycle-phase evidence (E18, E47, E48, E49, E52) and family-history evidence (E56, E58, E50) were all C-tier, so not in the expert's accepted set. Covered by the closed-world policy instead.",
-      "GR-11": "Food-delivery-frequency evidence (E120, E89) was C-tier. Covered by the closed-world policy.",
-      "GR-14": "Diet-pattern/PMS (E71-E73) and delivery-app promotion (E89) papers were C-tier."
-    },
-    "narrowed_or_merged": {
-      "CYC-01/CYC-02": "Merged into R01; confidence High -> Medium because E29-E32 (C-tier) no longer count, leaving one B-tier cohort.",
-      "CYC-03": "Became R02; PMS-amplifies-appetite part dropped (E04, E32 C-tier); confidence Low because E01 and E02 disagree on total intake.",
-      "CYC-06": "Became R05; Medium -> Low because the accepted prospective study (E54, Expert: High relevance) is null.",
-      "CYC-07": "Became R06; High -> Medium; E26 (C-tier) dropped, leaving only the prevalence meta-analysis.",
-      "CYC-08": "Became R07; only E39 remains (E40-E44 and E34-E38 were C-tier), so Low and explain-only.",
-      "GEN-04": "Became R09; sweet-snack detail (E87, C-tier) dropped.",
-      "GEN-06": "Became R10; fast-food and emotional-eating parts (E13, E14, E78-E81, C-tier) dropped.",
-      "GR-04": "Became G03; night eating (E118, E119), emotional eating and online shopping (E121, E122) were C-tier and are dropped; they fall under the closed-world policy.",
-      "GR-12": "Became R16 (explain-only weather); light-therapy part (E111, C-tier) dropped."
-    },
-    "accepted_papers_not_used": []
-  }
+  ]
 }

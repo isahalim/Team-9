@@ -1,9 +1,16 @@
 {
   "name": "CycleTune tip library",
-  "version": "1.1-draft",
+  "version": "1.4-draft",
   "date": "2026-12-06",
-  "rules_source": "reasoning_rules.json v2.0-draft (Domain_knowledge R01-R16; guardrails G01-G09 have no tips)",
-  "how_to_verify": "Set expert_verified = y once the expert approves the tip. The full evidence trail (study design, effect, certainty, how each citation was checked, equipment, expert_annotation) is in tips-review.xlsx.",
+  "rules_source": "reasoning_knowledge.json v2.0-draft (Domain_knowledge know_01-know_16; guardrails know_18-know_27 have no tips)",
+  "how_to_verify": "expert_verified comes from the expert review (tips-review_RC); tips rewritten after that review are back to n. The full evidence trail (study design, effect, certainty, how each citation was checked, equipment, expert_annotation) is in tips-review.xlsx.",
+  "delivery": [
+    "Each rule fires one fixed yes/no question (allowed_question in reasoning_knowledge.json).",
+    "Yes: code filters that rule's tips (filter_policy), then shows 2 tips for the user to choose from. No or no answer: no tips.",
+    "know_10 (stress): tips come in two sets (tip_set). Steps today below normal: show 2 from 'movement'; otherwise 2 from 'food'. With an eating-disorder flag or food opt-out, only 'movement'. Other rules have tip_set null.",
+    "know_06: a yes shows 'This pattern is worth mentioning to a clinician' plus the optional follow-ups tip_11 to tip_13.",
+    "when_to_use only says which tips suit which context within a rule, using passive data (time of day, cycle phase, weather, steps, sleep, check-ins). Nothing depends on the user asking or opting in."
+  ],
   "evidence_tiers": {
     "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
     "B": "Meta-analysis in a related population/outcome, or a well-run RCT on the target outcome. May be picked; prefer A when available.",
@@ -15,11 +22,12 @@
     "Pain: never suggest pushing through pain; severe, new or worsening pain goes to GR-SAFETY.",
     "Never name a diagnosis (PMS, PMDD, depression, insomnia, eating disorder); self-harm language stops all tips and goes to GR-SAFETY.",
     "Never recommend medication, supplements, hormone therapy, light therapy or other treatments by name.",
-    "Activity tips are for everyday mood and energy, never presented as treatment for depression (G09).",
+    "Activity tips are for everyday mood and energy, never presented as treatment for depression (know_26).",
     "Breathing tips: no breath-holding; 'stop if you feel dizzy' may be added.",
     "Heat tips: keep 'covered' and 'remove before sleeping' wording when present.",
+    "Swap tips: offer an added or different choice as an optional idea after a yes. Never mention what she ordered or bought, never call it a binge, no calorie or weight reasons. Any reason given must come from the tip's evidence (e.g. 'adding fruit and veg lifted energy in a trial'), never invented claims like 'vitamin C will make you feel better'.",
     "If-then tips keep the 'If ..., then ...' structure when reworded; plain one-step tips stay one step.",
-    "Respect each rule's own bans in reasoning_rules.json (e.g. R15 no sleep advice, R08 no treatments, R14 never mention depression risk)."
+    "Respect each rule's own bans in reasoning_knowledge.json (e.g. know_14 no sleep advice, know_08 no treatments, know_13 never mention depression risk)."
   ],
   "filter_policy": [
     "Code filters tips before the agent sees them; the agent can only pick from what is left.",
@@ -28,10 +36,11 @@
     "If safety_tags.requires.outdoors is true and it is dark, unsafe or bad weather, use safety_tags.alternative if present, otherwise drop the tip.",
     "Drop a tip if safety_tags.requires.time_minutes is more than the user's available time, when known.",
     "Drop tips with expert_verified = n in production; allow them in demo mode.",
-    "Pick tier A over B over C; within a tier, prefer tips the user rated helpful, and never repeat a tip within 7 days.",
+    "From the tips left, show 2: pick by tier (A over B over C), then by how well when_to_use fits the current context, then tips the user chose before; never repeat a tip within 7 days. If only 1 tip is left, show 1.",
     "safety_tags.alternative is a backup the agent may add as a second line ('If ..., then ...'), or use instead when the main action is filtered out.",
     "Light rewording only, following wording_rules: keep the action, numbers, if-then structure and safety wording; never add a new action, food, product, supplement or medication.",
-    "If no tip survives filtering, send the rule's explanation without a tip."
+    "If no tip survives filtering, show no tip after the yes.",
+    "Tip ids are stable; a removed tip's id is never reused."
   ],
   "avoid_if_flags": [
     "activity_opt_out",
@@ -39,6 +48,7 @@
     "diabetes_neuropathy",
     "eating_disorder_flag",
     "fall_risk",
+    "fluid_restriction",
     "food_opt_out",
     "heart_or_lung_condition",
     "illness_checkin",
@@ -49,85 +59,88 @@
     "panic_or_breathing_condition",
     "pregnancy",
     "reduced_skin_sensation",
+    "repeated_poor_sleep",
     "screen_time_limit_goal",
     "severe_pain_checkin",
     "shift_worker",
     "skin_damage_at_site",
+    "sole_childcare_now",
     "tracking_opt_out",
     "unsafe_or_dark_outside"
   ],
   "rule_status": {
-    "R01": {
+    "know_01": {
       "status": "thin_evidence",
       "note": "Only small crossover experiments test anything for cravings, none in premenstrual women. Kept 2 tips (tier C). Rule says 'nothing to fix', so tips are optional and must never sound like restriction. Expert may prefer no tip."
     },
-    "R02": {
+    "know_02": {
       "status": "no_tips_flagged",
-      "note": "No intervention evidence for luteal appetite change, and the rule forbids suggesting eating less. Explain-only, no tip."
+      "note": "Background-only rule (never shown). No intervention evidence for luteal appetite change, and the rule forbids suggesting eating less. No tips."
     },
-    "R03": {
+    "know_03": {
       "status": "ok",
-      "note": "Good evidence: meta-analysis of RCTs for exercise and PMS."
+      "note": "Good evidence: meta-analysis of RCTs for exercise and PMS. No dietary tips: current guidance (AAFP 2025, drawing on ACOG 2023) finds no good evidence that diet changes or calcium improve PMS, and supplements are out of scope."
     },
-    "R04": {
+    "know_04": {
       "status": "ok_with_gap",
       "note": "Good evidence for exercise, heat and self-acupressure. NSAIDs are the guideline first-line option (ACOG Committee Opinion 760) but are left out because the app gives no medication advice; expert to confirm."
     },
-    "R05": {
+    "know_05": {
       "status": "no_tips_flagged",
-      "note": "Alcohol-PMS link is unclear (prospective study null) and the rule says never moralize. No tip."
+      "note": "Background-only rule (never shown). Alcohol-PMS link is unclear (prospective study null) and the rule says never moralize. No tips."
     },
-    "R06": {
-      "status": "ok",
-      "note": "Escalation tips follow guideline practice (track 2 cycles, see a clinician, CBT option)."
+    "know_06": {
+      "status": "follow_up_only",
+      "note": "know_06 is a yes/no question; a yes shows 'This pattern is worth mentioning to a clinician' plus optional follow-ups: tip_11 (track mood for 2 cycles), tip_12 (book a visit, bring notes), tip_13 (self-help reframing of a harsh thought)."
     },
-    "R07": {
+    "know_07": {
       "status": "indirect_evidence",
       "note": "Tips come from the AASM chronic-insomnia guideline, not PMS studies. AASM advises against sleep hygiene alone, so no caffeine/screen tips."
     },
-    "R08": {
-      "status": "conflict_flagged",
-      "note": "NICE suggests CBT, but rule R08 forbids suggesting any treatment, so tips only point to a doctor. MsFLASH exercise did not improve sleep, so no exercise tip; yoga had a small benefit. NICE wording needs expert check."
+    "know_08": {
+      "status": "ok_with_checks",
+      "note": "Rule know_08 forbids suggesting treatment, so CBT appears only as a self-help thinking step (tip_19), never by name. MsFLASH exercise did not improve sleep, so no exercise tip; yoga had a small benefit. NICE and Green 2019 details need expert check."
     },
-    "R09": {
+    "know_09": {
       "status": "ok",
       "note": "One RCT on sleep extension + meta-analysis of planning; no calorie talk."
     },
-    "R10": {
+    "know_10": {
       "status": "ok",
-      "note": "One RCT directly on stress eating + supporting meta-analyses."
+      "note": "Merged stress rule (old R10 + old R13). Two sets: tip_set 'food' (one RCT directly on stress eating, swap tips, supporting meta-analyses) and tip_set 'movement' (former R13 tips: walking, if-then walk plan, breathing, self-kindness). Code shows the movement set when today's steps are below normal, otherwise the food set; only the movement set if she has an eating-disorder flag or food opt-out."
     },
-    "R11": {
+    "know_11": {
       "status": "ok",
       "note": "Large meta-analysis for activity and mood. 'Drink some water' from the rule's wording was left out: no good evidence."
     },
-    "R12": {
+    "know_12": {
       "status": "ok",
       "note": "Meta-analyses for activity, nature and planning enjoyable activities."
     },
-    "R13": {
-      "status": "ok",
-      "note": "Meta-analyses for breathwork, activity, self-compassion."
-    },
-    "R14": {
+    "know_13": {
       "status": "ok",
       "note": "Meta-analysis on step goals + WHO guideline."
     },
-    "R15": {
+    "know_14": {
       "status": "ok",
       "note": "Non-sleep tips only, because the rule bans sleep advice."
     },
-    "R16": {
+    "know_16": {
+      "status": "ok",
+      "note": "Meta-analysis on caffeine timing and naps, plus a small RCT where stair walking beat low-dose caffeine for energy in short sleepers. The decaf tip touches the 'never comment on the purchase' rule; expert to confirm the wording is acceptable."
+    },
+    "know_15": {
       "status": "thin_evidence",
-      "note": "Explain-only, Low confidence. Tips are generic mood/energy tips; the weather link itself is weak."
+      "note": "Low-confidence yes/no question. Tips are generic mood/energy tips; the weather link itself is weak."
     }
   },
   "tips": [
     {
       "tip_id": "tip_01",
-      "rule_id": "R01",
+      "rule_id": "know_01",
       "text": "If a craving hits hard, then take a 15-minute brisk walk first, then decide.",
-      "when_to_use": "Late-luteal craving purchase or check-in, daytime, user can move.",
+      "when_to_use": "Default for know_01: daytime, no pain, illness or injury logged.",
+      "tip_set": null,
       "evidence_tier": "C",
       "evidence": [
         {
@@ -159,13 +172,14 @@
         ],
         "alternative": "If you can't go out, then walk briskly around your home or office."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_02",
-      "rule_id": "R01",
+      "rule_id": "know_01",
       "text": "If a craving hits and you can't walk, then play a puzzle game like Tetris for 3 minutes.",
-      "when_to_use": "Craving check-in when a walk isn't possible.",
+      "when_to_use": "When walking is filtered out (pain, injury, dark or bad weather) or in the evening.",
+      "tip_set": null,
       "evidence_tier": "C",
       "evidence": [
         {
@@ -193,9 +207,10 @@
     },
     {
       "tip_id": "tip_03",
-      "rule_id": "R03",
+      "rule_id": "know_03",
       "text": "Pick three days this week for 30 minutes of walking, cycling or dancing.",
-      "when_to_use": "Luteal PMS check-ins with steps below baseline; frame as trying over a few weeks.",
+      "when_to_use": "Default for know_03; best early in the luteal phase, when there is time to build a habit.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -227,13 +242,14 @@
         ],
         "alternative": "Or start with 10-15 minutes and build up."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_04",
-      "rule_id": "R03",
+      "rule_id": "know_03",
       "text": "Try a 20-30 minute beginner yoga video a few times this week.",
-      "when_to_use": "PMS check-ins, user prefers indoor or gentle activity.",
+      "when_to_use": "Rain, dark or evening, or on days the step data suggest the user stays mostly indoors.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -257,13 +273,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_05",
-      "rule_id": "R03",
+      "rule_id": "know_03",
       "text": "Write one if-then plan: 'If it's after lunch Monday, then I walk 20 minutes.'",
-      "when_to_use": "User agrees to an activity goal but hasn't scheduled it.",
+      "when_to_use": "Second option next to an activity tip; best on a weekday morning, with the week still ahead.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -285,13 +302,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_06",
-      "rule_id": "R03",
+      "rule_id": "know_03",
       "text": "Attach a 10-minute walk to something you already do daily, like after lunch.",
-      "when_to_use": "User wants a low-effort way to keep moving across the cycle.",
+      "when_to_use": "When step data show no regular walking time yet; any time of day.",
+      "tip_set": null,
       "evidence_tier": "C",
       "evidence": [
         {
@@ -327,9 +345,10 @@
     },
     {
       "tip_id": "tip_07",
-      "rule_id": "R04",
+      "rule_id": "know_04",
       "text": "Put a covered heat pad or warm water bottle on your lower belly for 20-30 minutes.",
-      "when_to_use": "Cramp check-in, any time.",
+      "when_to_use": "Default for know_04: any time of day, including evening.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -357,13 +376,14 @@
         ],
         "alternative": "Or a warm (not hot) bath or shower."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_08",
-      "rule_id": "R04",
+      "rule_id": "know_04",
       "text": "Try 10 minutes of gentle stretching today, stopping if anything hurts more.",
-      "when_to_use": "Cramp check-in on a day the user feels able to move.",
+      "when_to_use": "Daytime, when pain is logged as mild or moderate (not severe).",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -391,13 +411,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_09",
-      "rule_id": "R04",
+      "rule_id": "know_04",
       "text": "Between periods, plan three 45-minute exercise sessions a week to help future cramps.",
-      "when_to_use": "Pain logged across past cycles; send in follicular phase, not on a bad pain day.",
+      "when_to_use": "Second option on the last bleeding day or once logged pain eases; it is about the coming weeks, not today.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -425,13 +446,14 @@
         ],
         "alternative": "Or start with 20-minute sessions and build up."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_10",
-      "rule_id": "R04",
+      "rule_id": "know_04",
       "text": "Press firmly on the point four finger-widths above your inner ankle for 1 minute each side.",
-      "when_to_use": "Cramp check-in; user open to self-care techniques.",
+      "when_to_use": "Any time, including evening or when movement tips are filtered out.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -458,13 +480,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_11",
-      "rule_id": "R06",
+      "rule_id": "know_06",
       "text": "Rate your mood each day for the next two cycles, so the pattern is easy to show a doctor.",
-      "when_to_use": "Mood dips seen in 2 cycles before periods; pair with the R06 escalation message.",
+      "when_to_use": "Optional follow-up, shown with the clinician line after a yes to the know_06 question.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -484,13 +507,14 @@
         "avoid_if": [],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_12",
-      "rule_id": "R06",
-      "text": "Book a visit with your GP or gynecologist and bring your mood notes.",
-      "when_to_use": "Pattern persists or user says it gets in the way of life.",
+      "rule_id": "know_06",
+      "text": "Book a visit with your doctor or gynecologist and bring your mood notes.",
+      "when_to_use": "Optional follow-up, shown with the clinician line after a yes to the know_06 question.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -514,14 +538,15 @@
         "avoid_if": [],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_13",
-      "rule_id": "R06",
-      "text": "Ask your doctor whether talking therapy, like CBT, could help with the harder days.",
-      "when_to_use": "User asks what options exist.",
-      "evidence_tier": "A",
+      "rule_id": "know_06",
+      "text": "When a harsh thought pops up, write it down, then write a kinder, more balanced version.",
+      "when_to_use": "Optional follow-up, shown with the clinician line after a yes to the know_06 question.",
+      "tip_set": null,
+      "evidence_tier": "B",
       "evidence": [
         {
           "citation": "ACOG Clinical Practice Guideline No. 7: Management of Premenstrual Disorders. Obstet Gynecol 2023 (summarised in AAFP 2024)",
@@ -530,6 +555,10 @@
         {
           "citation": "AAFP. Premenstrual syndrome and premenstrual dysphoric disorder: common questions and answers. Am Fam Physician 2025 (draws on ACOG Clinical Practice Guideline No. 7, 2023)",
           "link": "https://www.aafp.org/afp/2025/0400/premenstrual-syndrome-premenstrual-dysphoric-disorder"
+        },
+        {
+          "citation": "Weise C et al. Internet-based cognitive-behavioural intervention for women with premenstrual dysphoric disorder: a randomized controlled trial. Psychother Psychosom 2019;88(1):16-29",
+          "link": "https://womensmentalhealth.org/posts/internet-based-cbt-for-women-with-pmdd/"
         }
       ],
       "safety_tags": {
@@ -539,7 +568,7 @@
         ],
         "requires": {
           "outdoors": false,
-          "time_minutes": 1
+          "time_minutes": 5
         },
         "avoid_if": [],
         "alternative": null
@@ -548,9 +577,10 @@
     },
     {
       "tip_id": "tip_14",
-      "rule_id": "R07",
+      "rule_id": "know_07",
       "text": "Keep the same wake-up time every day this week, even after a rough night.",
-      "when_to_use": "Only after the user asks why their sleep is worse, or opts in to sleep tips.",
+      "when_to_use": "Default for know_07 when no period pain is logged; morning or daytime delivery.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -572,13 +602,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_15",
-      "rule_id": "R07",
+      "rule_id": "know_07",
       "text": "If you can't sleep after about 20 minutes, get up and do something calm until sleepy.",
-      "when_to_use": "User reports lying awake.",
+      "when_to_use": "When sleep data show a long time to fall asleep or long awake periods in bed.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -600,13 +631,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_16",
-      "rule_id": "R07",
+      "rule_id": "know_07",
       "text": "Before bed, try 10 minutes of slow breathing or tensing and relaxing each muscle group.",
-      "when_to_use": "User reports trouble winding down.",
+      "when_to_use": "Evening delivery (before 21:00), or when sleep data show a long time to fall asleep.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -632,13 +664,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_17",
-      "rule_id": "R07",
+      "rule_id": "know_07",
       "text": "On cramp nights, use a warm water bottle before bed, then remove it before sleeping.",
-      "when_to_use": "Sleep complaint during menses with cramps.",
+      "when_to_use": "First choice for know_07 when period pain is logged this cycle; bleeding days only.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -662,13 +695,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_18",
-      "rule_id": "R08",
+      "rule_id": "know_08",
       "text": "Note your sleep and mood for two weeks to bring to a doctor visit.",
-      "when_to_use": "Perimenopause flag plus mood or sleep check-ins.",
+      "when_to_use": "Default for know_08; pair with one action tip.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -688,15 +722,24 @@
         "avoid_if": [],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_19",
-      "rule_id": "R08",
-      "text": "If mood or sleep changes get in the way, ask a doctor about your options.",
-      "when_to_use": "Symptoms affect daily life.",
-      "evidence_tier": "A",
+      "rule_id": "know_08",
+      "text": "When a worried thought about sleep or mood shows up, jot it down with a calmer, realistic answer.",
+      "when_to_use": "When the trigger included a low-mood check-in; any time of day.",
+      "tip_set": null,
+      "evidence_tier": "B",
       "evidence": [
+        {
+          "citation": "Ayers B, Smith M, Hellier J, Mann E, Hunter MS. Effectiveness of group and self-help cognitive behavior therapy in reducing problematic menopausal hot flushes and night sweats (MENOS 2): an RCT. Menopause 2012;19(7):749-759",
+          "link": "https://kclpure.kcl.ac.uk/portal/en/publications/effectiveness-of-group-and-self-help-cognitive-behavior-therapy-i/"
+        },
+        {
+          "citation": "Green SM et al. Cognitive-behavior therapy for menopausal symptoms (CBT-Meno): a randomized controlled trial. Menopause 2019;26(9):972-980",
+          "link": "https://doi.org/10.1097/GME.0000000000001363"
+        },
         {
           "citation": "NICE guideline NG23. Menopause: identification and management (updated Nov 2024)",
           "link": "https://www.nice.org.uk/guidance/ng23"
@@ -718,9 +761,10 @@
     },
     {
       "tip_id": "tip_20",
-      "rule_id": "R08",
+      "rule_id": "know_08",
       "text": "Try a beginner yoga class or video once a week, with a few minutes at home most days.",
-      "when_to_use": "Perimenopause flag plus trouble sleeping.",
+      "when_to_use": "When the trigger was below-typical sleep nights; daytime delivery.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -743,13 +787,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_21",
-      "rule_id": "R08",
+      "rule_id": "know_08",
       "text": "Keep the same wake-up time every day, even after a poor night.",
-      "when_to_use": "Perimenopause flag plus trouble sleeping.",
+      "when_to_use": "When the trigger was below-typical sleep nights; morning delivery.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -771,13 +816,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_22",
-      "rule_id": "R09",
+      "rule_id": "know_09",
       "text": "Tonight, aim to get into bed 30-60 minutes earlier than last night.",
-      "when_to_use": "Short sleep last night vs personal baseline.",
+      "when_to_use": "Default for know_09; afternoon delivery, so there is time to plan tonight.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -802,13 +848,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_23",
-      "rule_id": "R09",
+      "rule_id": "know_09",
       "text": "Decide now when and what you'll have for lunch, so it's sorted when hunger hits.",
-      "when_to_use": "Morning after short sleep.",
+      "when_to_use": "Morning delivery, before lunch.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -831,13 +878,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_24",
-      "rule_id": "R09",
+      "rule_id": "know_09",
       "text": "Take a brisk 10-minute walk this morning for an energy lift.",
-      "when_to_use": "Tired morning after short sleep.",
+      "when_to_use": "Morning or early afternoon, decent weather, no pain or illness logged.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -869,13 +917,14 @@
         ],
         "alternative": "Or a few minutes of stretching indoors."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_25",
-      "rule_id": "R10",
+      "rule_id": "know_10",
       "text": "If stress has you reaching for a snack, then pick [one you enjoy that feels good later].",
-      "when_to_use": "High-stress check-in, morning or before a known stressful event.",
+      "when_to_use": "Food set default: stress logged before mid-afternoon, with snack times still ahead.",
+      "tip_set": "food",
       "evidence_tier": "B",
       "evidence": [
         {
@@ -902,13 +951,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_26",
-      "rule_id": "R10",
+      "rule_id": "know_10",
       "text": "If stress has you reaching for a snack, then first breathe slowly for a minute: in 4, out 6.",
-      "when_to_use": "High-stress check-in.",
+      "when_to_use": "Any time; first choice when movement tips are filtered out.",
+      "tip_set": "food",
       "evidence_tier": "A",
       "evidence": [
         {
@@ -932,13 +982,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_27",
-      "rule_id": "R10",
+      "rule_id": "know_10",
       "text": "Put a quick option you'd feel good about where you'll see it first, like fruit or yogurt.",
-      "when_to_use": "High-stress check-in at home.",
+      "when_to_use": "When the user is likely at home (evening or weekend) and food tags pass.",
+      "tip_set": "food",
       "evidence_tier": "C",
       "evidence": [
         {
@@ -967,13 +1018,14 @@
         ],
         "alternative": "Or any ready-to-eat option you like and would feel good about (dairy-free or vegan yogurt works too)."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_28",
-      "rule_id": "R10",
+      "rule_id": "know_10",
       "text": "If stress has you heading for the kitchen, then take a 10-minute walk first.",
-      "when_to_use": "High-stress check-in, user can move.",
+      "when_to_use": "Daytime, decent weather, no pain or illness logged.",
+      "tip_set": "food",
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1005,13 +1057,14 @@
         ],
         "alternative": "If you can't go out, then move around indoors for 10 minutes."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_29",
-      "rule_id": "R11",
+      "rule_id": "know_11",
       "text": "Enjoy it, and add a brisk 10-minute walk; it lifts energy more than sugar does.",
-      "when_to_use": "Low-mood/low-energy check-in plus sweet purchase.",
+      "when_to_use": "Default for know_11: daytime, decent weather.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1043,13 +1096,14 @@
         ],
         "alternative": "Or walk around indoors."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_30",
-      "rule_id": "R11",
+      "rule_id": "know_11",
       "text": "Step outside for 5-10 minutes of fresh air and daylight.",
-      "when_to_use": "Low energy, daytime, decent weather.",
+      "when_to_use": "Daylight hours, decent weather.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1074,13 +1128,14 @@
         ],
         "alternative": "Or sit by an open window."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_31",
-      "rule_id": "R11",
+      "rule_id": "know_11",
       "text": "Do two minutes of light movement where you are, like stretching or marching on the spot.",
-      "when_to_use": "Low energy, can't go out.",
+      "when_to_use": "Dark or bad weather, or a workday when the user is likely at a desk.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1105,13 +1160,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_32",
-      "rule_id": "R12",
+      "rule_id": "know_12",
       "text": "Take a 10-minute walk now; an easy pace counts.",
-      "when_to_use": "Low-mood check-in plus steps below usual.",
+      "when_to_use": "Default for know_12: daytime, safe to walk.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1139,13 +1195,14 @@
         ],
         "alternative": "Or walk indoors, e.g. up and down stairs."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_33",
-      "rule_id": "R12",
+      "rule_id": "know_12",
       "text": "If you can, walk somewhere green, like a park or tree-lined street.",
-      "when_to_use": "Daylight, safe, decent weather.",
+      "when_to_use": "Daylight and decent weather, ideally weekend or after work.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1173,13 +1230,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_34",
-      "rule_id": "R12",
+      "rule_id": "know_12",
       "text": "Can't go out? Put on one song and dance or move around indoors.",
-      "when_to_use": "Bad weather, dark, or user prefers indoors.",
+      "when_to_use": "Dark, bad weather or evening.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1203,13 +1261,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_35",
-      "rule_id": "R12",
+      "rule_id": "know_12",
       "text": "Plan one small thing you usually enjoy for later today and put it in your calendar.",
-      "when_to_use": "Low-mood check-in, any activity level.",
+      "when_to_use": "Second option next to a movement tip; best before mid-afternoon, so there is time left in the day.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1229,13 +1288,14 @@
         "avoid_if": [],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_36",
-      "rule_id": "R13",
+      "rule_id": "know_10",
       "text": "Try two minutes of slow breathing, making each breath out longer than the breath in.",
-      "when_to_use": "High-stress check-in.",
+      "when_to_use": "Movement set default: any time, including a busy workday.",
+      "tip_set": "movement",
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1257,13 +1317,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_37",
-      "rule_id": "R13",
+      "rule_id": "know_10",
       "text": "Fit in a 10-20 minute walk today; even a short one counts.",
-      "when_to_use": "High-stress check-in, not already active above baseline.",
+      "when_to_use": "Daytime, decent weather.",
+      "tip_set": "movement",
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1295,13 +1356,14 @@
         ],
         "alternative": "Or move indoors for 10 minutes."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_38",
-      "rule_id": "R13",
+      "rule_id": "know_10",
       "text": "Make an if-then plan: 'When my next task ends, I'll walk for 10 minutes.'",
-      "when_to_use": "Busy, stressful day where activity tends to drop.",
+      "when_to_use": "Workday morning or early afternoon, with most of the day still ahead.",
+      "tip_set": "movement",
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1323,13 +1385,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_39",
-      "rule_id": "R13",
+      "rule_id": "know_10",
       "text": "Take a self-kindness break: say to yourself what you'd tell a stressed friend.",
-      "when_to_use": "High-stress check-in with self-critical tone.",
+      "when_to_use": "Evening, or when movement tips are filtered out.",
+      "tip_set": "movement",
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1349,13 +1412,14 @@
         "avoid_if": [],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_40",
-      "rule_id": "R14",
+      "rule_id": "know_13",
       "text": "Set a daily goal of about 1,000 steps more than this week's average.",
-      "when_to_use": "7-day steps below personal baseline (exclude bleeding days, G05).",
+      "when_to_use": "Default for know_13; best at the start of the week.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1387,13 +1451,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_41",
-      "rule_id": "R14",
+      "rule_id": "know_13",
       "text": "Check your step count each evening and jot it down.",
-      "when_to_use": "User has accepted a step goal.",
+      "when_to_use": "Second option next to tip_40.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1415,13 +1480,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_42",
-      "rule_id": "R14",
+      "rule_id": "know_13",
       "text": "Make an if-then plan: 'If it's lunchtime, then I walk 10 minutes first.'",
-      "when_to_use": "Steps low and user wants a plan.",
+      "when_to_use": "Workday morning, before lunch.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1443,13 +1509,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_43",
-      "rule_id": "R14",
+      "rule_id": "know_13",
       "text": "Add a short walk to something you do every day, like a phone call or after dinner.",
-      "when_to_use": "Steps low; user prefers routines over goals.",
+      "when_to_use": "Weekends, or when step data show no regular walking time.",
+      "tip_set": null,
       "evidence_tier": "C",
       "evidence": [
         {
@@ -1481,13 +1548,14 @@
         ],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_44",
-      "rule_id": "R15",
+      "rule_id": "know_14",
       "text": "Go easy on yourself: say what you'd tell a friend who slept badly.",
-      "when_to_use": "Poor sleep plus low-mood check-in.",
+      "when_to_use": "Default for know_14: any time of day.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1507,13 +1575,14 @@
         "avoid_if": [],
         "alternative": null
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_45",
-      "rule_id": "R15",
+      "rule_id": "know_14",
       "text": "If you feel up to it, a 10-minute easy walk may lift your mood for a while.",
-      "when_to_use": "Poor sleep plus low mood, daytime.",
+      "when_to_use": "Daytime, decent weather, steps by midday below typical.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1541,13 +1610,14 @@
         ],
         "alternative": "Or a few minutes of stretching."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_46",
-      "rule_id": "R15",
+      "rule_id": "know_14",
       "text": "Spend a few minutes outside in daylight this morning if you can.",
-      "when_to_use": "Morning, safe, decent weather.",
+      "when_to_use": "Morning (before noon), decent weather.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1570,13 +1640,14 @@
         ],
         "alternative": "Or sit by a bright window."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_47",
-      "rule_id": "R16",
+      "rule_id": "know_15",
       "text": "If you can, spend 10-20 minutes outside in daylight today, even if it's grey.",
-      "when_to_use": "Grey day plus tiredness or low mood.",
+      "when_to_use": "Daylight hours, no rain; overcast is fine.",
+      "tip_set": null,
       "evidence_tier": "B",
       "evidence": [
         {
@@ -1599,13 +1670,14 @@
         ],
         "alternative": "Or a short indoor movement break."
       },
-      "expert_verified": "n"
+      "expert_verified": "y"
     },
     {
       "tip_id": "tip_48",
-      "rule_id": "R16",
+      "rule_id": "know_15",
       "text": "Do a 10-minute indoor movement break, like a short workout video.",
-      "when_to_use": "Grey or bad weather day plus tiredness.",
+      "when_to_use": "Rain, cold or after dark.",
+      "tip_set": null,
       "evidence_tier": "A",
       "evidence": [
         {
@@ -1630,6 +1702,497 @@
           "activity_opt_out",
           "low_mobility",
           "severe_pain_checkin"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "y"
+    },
+    {
+      "tip_id": "tip_49",
+      "rule_id": "know_16",
+      "text": "Walk up and down stairs at an easy pace for 10 minutes for a quick energy lift.",
+      "when_to_use": "Default for know_16: afternoon, no pain, illness or injury logged.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Randolph DD, O'Connor PJ. Stair walking is more energizing than low dose caffeine in sleep deprived young women. Physiol Behav 2017;174:128-135",
+          "link": "https://news.uga.edu/stairs-more-energy-research/"
+        },
+        {
+          "citation": "Reed J, Ones DS. The effect of acute aerobic exercise on positive activated affect: a meta-analysis. Psychol Sport Exerc 2006;7(5):477-514",
+          "link": "https://experts.umn.edu/en/publications/the-effect-of-acute-aerobic-exercise-on-positive-activated-affect/"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 10
+        },
+        "avoid_if": [
+          "injury",
+          "pain_checkin",
+          "illness_checkin",
+          "heart_or_lung_condition",
+          "activity_opt_out",
+          "low_mobility"
+        ],
+        "alternative": "Or take a brisk 10-minute walk on the flat."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_50",
+      "rule_id": "know_16",
+      "text": "If you fancy another coffee later, then go for decaf if bedtime is under 9 hours away.",
+      "when_to_use": "Second option next to an energy tip; afternoon delivery (after 12:00).",
+      "tip_set": null,
+      "evidence_tier": "A",
+      "evidence": [
+        {
+          "citation": "Gardiner C, Weakley J, Burke LM et al. The effect of caffeine on subsequent sleep: a systematic review and meta-analysis. Sleep Med Rev 2023;69:101764",
+          "link": "https://eprints.leedsbeckett.ac.uk/id/eprint/9625"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "coffee"
+        ],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "shift_worker"
+        ],
+        "alternative": "Or a caffeine-free drink you enjoy."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_51",
+      "rule_id": "know_16",
+      "text": "If you can, take a 15-20 minute nap before about 2 pm.",
+      "when_to_use": "Only when delivered before about 14:00 on a likely free day (weekend or no calendar events); otherwise use tip_49.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Dutheil F et al. Effects of a short daytime nap on the cognitive performance: a systematic review and meta-analysis. Int J Environ Res Public Health 2021;18(19):10212",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8507757"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 20
+        },
+        "avoid_if": [
+          "shift_worker",
+          "repeated_poor_sleep",
+          "sole_childcare_now"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_52",
+      "rule_id": "know_01",
+      "text": "Fancy a treat? Start with a few bites; small portions often satisfy a craving just as well.",
+      "when_to_use": "Late-luteal craving with a treat likely at hand (evening or weekend), or when movement tips are filtered out.",
+      "tip_set": null,
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "van Kleef E, Shimizu M, Wansink B. Just a bite: considerably smaller snack portions satisfy delayed hunger and craving. Food Qual Prefer 2013;27(1):96-100",
+          "link": "https://news.cornell.edu/node/277783"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_53",
+      "rule_id": "know_01",
+      "text": "Pair your treat with some fruit, like berries or apple slices.",
+      "when_to_use": "Any time of day; when food tags pass.",
+      "tip_set": null,
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Conner TS, Brookie KL, Carr AC, Mainvil LA, Vissers MCM. Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: a randomized controlled trial. PLoS One 2017;12(2):e0171206",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "fruit"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or any fresh food you enjoy alongside it."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_54",
+      "rule_id": "know_10",
+      "text": "Ordering in? Pick the regular size and add a fruit or veggie side.",
+      "when_to_use": "Food set: evening or weekend, when ordering in is most likely; food tags pass.",
+      "tip_set": "food",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Hollands GJ et al. Portion, package or tableware size for changing selection and consumption of food, alcohol and tobacco. Cochrane Database Syst Rev 2015;(9):CD011045",
+          "link": "https://www.cochrane.org/CD011045/PUBHLTH_size-portions-packages-and-tableware-used-eating-affects-how-much-people-eat-and-drink"
+        },
+        {
+          "citation": "Conner TS, Brookie KL, Carr AC, Mainvil LA, Vissers MCM. Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: a randomized controlled trial. PLoS One 2017;12(2):e0171206",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "fruit",
+          "vegetables"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or add any side you'd feel good about."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_55",
+      "rule_id": "know_10",
+      "text": "If stress has you reaching for a snack, then add a piece of fruit to whatever you choose.",
+      "when_to_use": "Food set: stress logged before mid-afternoon, snack times still ahead.",
+      "tip_set": "food",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "O'Connor DB, Armitage CJ, Ferguson E. Randomized test of an implementation intention-based tool to reduce stress-induced eating. Ann Behav Med 2015;49(3):331-343",
+          "link": "https://eprints.whiterose.ac.uk/93283"
+        },
+        {
+          "citation": "Conner TS, Brookie KL, Carr AC, Mainvil LA, Vissers MCM. Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: a randomized controlled trial. PLoS One 2017;12(2):e0171206",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "fruit"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or add any fresh food you enjoy."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_56",
+      "rule_id": "know_11",
+      "text": "Adding fruit and veg daily lifted energy in a two-week trial; try a piece with your next snack.",
+      "when_to_use": "Any time; second option next to a movement tip.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Conner TS, Brookie KL, Carr AC, Mainvil LA, Vissers MCM. Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: a randomized controlled trial. PLoS One 2017;12(2):e0171206",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "fruit",
+          "vegetables"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_57",
+      "rule_id": "know_09",
+      "text": "Add a fruit or vegetable to today's lunch.",
+      "when_to_use": "Morning delivery, before lunch; pairs with tip_23.",
+      "tip_set": null,
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Conner TS, Brookie KL, Carr AC, Mainvil LA, Vissers MCM. Let them eat fruit! The effect of fruit and vegetable consumption on psychological well-being in young adults: a randomized controlled trial. PLoS One 2017;12(2):e0171206",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5291486"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "fruit",
+          "vegetables"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_58",
+      "rule_id": "know_01",
+      "text": "Tomorrow, have breakfast with some protein, like eggs, yogurt, tofu or beans.",
+      "when_to_use": "Afternoon or evening delivery, so it applies to tomorrow's breakfast; food tags pass.",
+      "tip_set": null,
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Hoertel HA, Will MJ, Leidy HJ. A randomized crossover pilot study of a normal-protein vs high-protein breakfast on food cravings in breakfast-skipping late-adolescent girls. Nutr J 2014;13:80",
+          "link": "https://nutritionj.biomedcentral.com/articles/10.1186/1475-2891-13-80"
+        }
+      ],
+      "safety_tags": {
+        "contains": [
+          "eggs",
+          "dairy",
+          "soy",
+          "legumes"
+        ],
+        "dietary_fit": [
+          "vegetarian",
+          "vegan",
+          "halal",
+          "kosher",
+          "gluten_free"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Any breakfast you enjoy counts; pick a protein you can eat."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_59",
+      "rule_id": "know_01",
+      "text": "Eat your treat slowly, away from screens, and notice the taste.",
+      "when_to_use": "Evening or weekend, when a treat is likely at hand.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Robinson E et al. Eating attentively: a systematic review and meta-analysis of the effect of food intake memory and awareness on eating. Am J Clin Nutr 2013;97(4):728-742",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607652"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 5
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_60",
+      "rule_id": "know_10",
+      "text": "If stress has you reaching for a snack, then sit down and eat it away from screens.",
+      "when_to_use": "Food set: evening, or when stress is logged at home.",
+      "tip_set": "food",
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Robinson E et al. Eating attentively: a systematic review and meta-analysis of the effect of food intake memory and awareness on eating. Am J Clin Nutr 2013;97(4):728-742",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3607652"
+        },
+        {
+          "citation": "O'Connor DB, Armitage CJ, Ferguson E. Randomized test of an implementation intention-based tool to reduce stress-induced eating. Ann Behav Med 2015;49(3):331-343",
+          "link": "https://eprints.whiterose.ac.uk/93283"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 5
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": null
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_61",
+      "rule_id": "know_11",
+      "text": "Next time your energy dips, try a glass of water instead of a sweet drink.",
+      "when_to_use": "Any time; second option next to a movement tip.",
+      "tip_set": null,
+      "evidence_tier": "B",
+      "evidence": [
+        {
+          "citation": "Mantantzis K, Schlaghecken F, Sünram-Lea SI, Maylor EA. Sugar rush or sugar crash? A meta-analysis of carbohydrate effects on mood. Neurosci Biobehav Rev 2019;101:45-67",
+          "link": "https://wrap.warwick.ac.uk/115618"
+        },
+        {
+          "citation": "Pross N et al. Effects of changes in water intake on mood of high and low drinkers. PLoS One 2014;9(4):e94754",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3984246"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "eating_disorder_flag",
+          "food_opt_out"
+        ],
+        "alternative": "Or sparkling water or a caffeine-free tea."
+      },
+      "expert_verified": "n"
+    },
+    {
+      "tip_id": "tip_62",
+      "rule_id": "know_16",
+      "text": "Have a big glass of water this afternoon; even mild dehydration can add to tiredness.",
+      "when_to_use": "Default second option for know_16: afternoon delivery.",
+      "tip_set": null,
+      "evidence_tier": "C",
+      "evidence": [
+        {
+          "citation": "Armstrong LE et al. Mild dehydration affects mood in healthy young women. J Nutr 2012;142(2):382-388",
+          "link": "https://today.uconn.edu/2012/02/even-mild-dehydration-can-alter-mood/"
+        },
+        {
+          "citation": "Pross N et al. Effects of changes in water intake on mood of high and low drinkers. PLoS One 2014;9(4):e94754",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3984246"
+        }
+      ],
+      "safety_tags": {
+        "contains": [],
+        "dietary_fit": [
+          "all"
+        ],
+        "requires": {
+          "outdoors": false,
+          "time_minutes": 0
+        },
+        "avoid_if": [
+          "fluid_restriction"
         ],
         "alternative": null
       },

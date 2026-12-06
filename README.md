@@ -13,7 +13,7 @@ CycleTune helps women become more aware of their own menstrual health and take c
 3. **Nudge.** A simple yes/no pop-up.
    - **Yes** shows 2 tips for her to pick from.
    - **No** shows nothing.
-   - **Escalation (rule R06)** shows a suggestion to see a clinician instead of tips.
+   - **Escalation (rule know_06)** shows a suggestion to see a clinician instead of tips.
 4. **Feedback loop.** Her answers feed a **personal memory**, which overrides the general domain knowledge for her.
 5. **Mood and stress check-in.** A separate 1 to 5 check-in. It runs daily in the late luteal phase and the first 2 period days, and twice a week otherwise. She never gets more than one prompt a day.
 
@@ -23,8 +23,8 @@ CycleTune helps women become more aware of their own menstrual health and take c
 
 | Path | Purpose |
 |---|---|
-| `Evidence_Memory/knowledge_for_reasoning.json` | Domain knowledge: nudge rules, background rules, guardrails, nudge field categories and the phase glossary. |
-| `Evidence_Memory/tips.json` | Tip library. Each tip carries an evidence tier, safety tags and an `expert_verified` flag. |
+| `Literature_Memory/reasoning_knowledge.json` | Domain knowledge: nudge rules, background rules, guardrails, nudge field categories and the phase glossary. Entries are numbered `know_01` to `know_27`; each keeps its old id (R01, G01, ...) in `previous_id`. |
+| `Literature_Memory/tips.json` | Tip library. Each tip carries an evidence tier, safety tags and an `expert_verified` flag. |
 | `cycle_log.py` | Collects and stores period start dates. Each entry has a `source` tag (`onboarding`, `user_tap`, `healthkit` or another wearable name) so HealthKit or wearable imports plug in, with de-duplication across sources. |
 | `cycle_phase.py` | Single source of truth for which cycle phase a day is in, plus whether the prediction is reliable enough to use. |
 | `stress_mood_checkin.py` | Decides whether to show the 1 to 5 mood and stress check-in today. |
