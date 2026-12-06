@@ -13,7 +13,7 @@ CycleTune helps women become more aware of their own menstrual health and take c
 3. **Nudge.** A simple yes/no pop-up.
    - **Yes** shows 2 tips for her to pick from.
    - **No** shows nothing.
-   - **Escalation (rule know_06)** shows a suggestion to see a clinician instead of tips.
+   - **Escalation** shows a suggestion to see a clinician instead of tips.
 4. **Feedback loop.** Her answers feed a **personal memory**, which overrides the general domain knowledge for her.
 5. **Mood and stress check-in.** A separate 1 to 5 check-in. It runs daily in the late luteal phase and the first 2 period days, and twice a week otherwise. She never gets more than one prompt a day.
 
