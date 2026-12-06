@@ -1,4 +1,4 @@
-"""CycleTune guardrail checks: deterministic code for the Guardrail Document (GR).
+"""Flowy guardrail checks: deterministic code for the Guardrail Document (GR).
 
 Reads Guardrail_Memory/guardrails.json. No Claude call. GR outranks personal
 memory (PC), Literature_Memory and tips.json, so the pipeline calls these

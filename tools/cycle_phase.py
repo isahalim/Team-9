@@ -1,4 +1,4 @@
-"""CycleTune cycle phase: the one source of truth for which phase a day is in.
+"""Flowy cycle phase: the one source of truth for which phase a day is in.
 
 Main function: ``get_phase(day, logged_periods)`` -> PhaseResult.
 

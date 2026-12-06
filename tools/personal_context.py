@@ -1,4 +1,4 @@
-"""CycleTune personal context (PC): one per-user memory file, kept by rules.
+"""Flowy personal context (PC): one per-user memory file, kept by rules.
 
 Reads and writes the JSON form of the Personal Context template
 (Personal_Memory/personal_context.template.json; rules in

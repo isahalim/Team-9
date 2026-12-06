@@ -1,9 +1,9 @@
 {
-  "name": "Cycle Tune guardrails (GR), machine-readable",
+  "name": "Flowy guardrails (GR), machine-readable",
   "version": "0.1-draft",
   "date": "2026-12-06",
   "reviewer": null,
-  "source_doc": "Guardrail_Memory/GUARDRAILS.md (exported from the Cycle Tune Guardrail Document v0.1)",
+  "source_doc": "Guardrail_Memory/GUARDRAILS.md (exported from the Flowy Guardrail Document v0.1)",
   "status_note": "Every threshold, keyword list and tier here is a draft marked clinician_review until a named reviewer signs it off.",
   "precedence": ["GR", "user preference in personal memory (PC)", "Literature_Memory evidence", "tips.json defaults"],
   "check_order": ["crisis", "safety_gate", "protected_patterns", "nudge_rules", "tip_screen", "language"],
@@ -128,7 +128,7 @@
     "A Yes shows 2 tips.",
     "Never mention a protected pattern in a routine nudge.",
     "Under 25 words, no exclamation marks or urgency.",
-    "Notification previews read 'Cycle Tune check-in' with no cycle, mood or tip detail."
+    "Notification previews read 'Flowy check-in' with no cycle, mood or tip detail."
   ],
   "language": {
     "avoid_use": [

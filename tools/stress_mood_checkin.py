@@ -1,4 +1,4 @@
-"""CycleTune stress and mood check-in scheduler for the 1-5 mood and stress check-in.
+"""Flowy stress and mood check-in scheduler for the 1-5 mood and stress check-in.
 
 Answers one question: should we show the check-in today?
 
