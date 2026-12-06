@@ -16,7 +16,7 @@ def main(argv=None):
     ans = sub.add_parser("answer", help="record her answer to the day's nudge")
     ans.add_argument("--user-id", required=True)
     ans.add_argument("--date", type=date.fromisoformat, default=None)
-    ans.add_argument("--answer", choices=["yes", "no", "none"], required=True)
+    ans.add_argument("--answer", choices=["yes", "no", "not_sure", "none"], required=True)
     ans.add_argument("--tip", default=None)
     a = ap.parse_args(argv)
     svc = ReasoningService()

@@ -1,7 +1,12 @@
 import unittest
 from datetime import timedelta
 
-from reasoning_agent.memory import Answer, InMemoryPersonalMemory, Pattern
+from tools import personal_context as PC
+
+from reasoning_agent import guardrails as GR
+from reasoning_agent.agent import DayPlan, ReasoningAgent
+from reasoning_agent.config import AgentConfig
+from reasoning_agent.memory import PersonalMemory
 from reasoning_agent.streams import CheckIn
 from reasoning_agent.rules import check_safety, match_rules, t_know_01, t_know_20
 
@@ -29,11 +34,14 @@ class TestRules(unittest.TestCase):
         self.assertEqual(r.safety.kind, "clinician")
         self.assertEqual(r.candidates, [])
 
-    def test_crisis_stops_everything(self):
-        s = signals(mood_one_streak=3, sleep_short=True, sleep_last_night_min=300, sleep_delta_min=-120)
-        r = match_rules(ctx(s))
-        self.assertEqual(r.safety.kind, "crisis_support")
-        self.assertEqual(r.candidates, [])
+    def test_low_mood_streak_is_gr_safety_gate(self):
+        # Mood 1/5 three days in a row is GR's safety_gate (Guardrail_Memory), read from her PC.
+        mem = PersonalMemory.in_memory()
+        pc = mem.pc("u1", DAY, profile())
+        for d in (2, 1, 0):
+            PC.add_checkin(pc, DAY - timedelta(days=d), mood=1, stress=4)
+        g = GR.safety_gate(pc, DAY, mem.safety_log("u1"), GR.gr())
+        self.assertTrue(g["stop"] and g["show_resources"])
 
     def test_cravings_late_luteal(self):
         s = signals(phase=phase("late_luteal", days_to_next=4), recent_cravings=("salty",))
@@ -55,31 +63,44 @@ class TestRules(unittest.TestCase):
     def test_purchase_only_craving_needs_history(self):
         s = signals(phase=phase("late_luteal", days_to_next=4), food_orders_3d=3, food_orders_follicular_per3d=0.5)
         self.assertIsNone(t_know_01(ctx(s)))
-        mem = InMemoryPersonalMemory()
-        mem.record_answer("u1", Answer(DAY - timedelta(days=30), "know_01", "yes"))
+        mem = PersonalMemory.in_memory()
+        mem.pc("u1", DAY, profile())
+        mem.record_answer("u1", DAY - timedelta(days=30), "know_01", "yes")
         self.assertTrue(t_know_01(ctx(s, memory=mem)))
 
-    def test_memory_mute_overrides_domain_rule(self):
+    def test_confirmed_override_drops_rule_after_matching(self):
+        # The literature rule still matches; her confirmed PC override drops it before Claude sees it.
         s = signals(sleep_short=True, sleep_last_night_min=300, sleep_delta_min=-120)
-        self.assertIn("know_09", ids(match_rules(ctx(s))))
-        mem = InMemoryPersonalMemory()
-        mem.add_pattern("u1", Pattern("know_09", "mute", DAY - timedelta(days=1)))
-        r = match_rules(ctx(s, memory=mem))
-        self.assertNotIn("know_09", ids(r))
-        self.assertEqual(r.blocked["know_09"], "muted in personal memory")
+        mem = PersonalMemory.in_memory()
+        pc = mem.pc("u1", DAY, profile())
+        PC.update_cycle_state(pc, DAY, [DAY - timedelta(days=d) for d in (92, 64, 36, 8)], GR.gr())
+        pc["pattern_overrides"].append({"id": "OVR-1", "lit_id": "know_09", "phase": pc["cycle_state"]["current_phase"],
+                                        "status": "confirmed", "level": "not_related", "user_stance": "not_stress"})
+        c = ctx(s, memory=mem)
+        r = match_rules(c)
+        self.assertIn("know_09", ids(r))
+        agent = ReasoningAgent(memory=mem, config=AgentConfig(reasoner="rules", allow_unverified_tips=True))
+        plan = DayPlan(DAY, "u1", None, delivery_time="12:00")
+        kept = agent._personal_and_gr_filter(plan, pc, c, r.candidates, mem.safety_log("u1"))
+        self.assertNotIn("know_09", [k.rule_id for k in kept])
+        self.assertIn("personal memory", plan.blocked["know_09"])
 
     def test_memory_cannot_override_safety(self):
-        mem = InMemoryPersonalMemory()
-        mem.add_pattern("u1", Pattern("know_04", "boost", DAY - timedelta(days=1)))
+        mem = PersonalMemory.in_memory()
+        mem.pc("u1", DAY, profile())
+        for d in (3, 9, 15):
+            mem.record_answer("u1", DAY - timedelta(days=d), "know_04", "no")
         s = signals(phase=phase("menses", cycle_day=0), bleeding_today=True, severe_pain_today=True)
         self.assertIsNotNone(match_rules(ctx(s, memory=mem)).safety)
 
-    def test_two_nos_mute_a_rule(self):
-        mem = InMemoryPersonalMemory()
-        for d in (3, 9):
-            mem.record_answer("u1", Answer(DAY - timedelta(days=d), "know_09", "no"))
+    def test_a_no_to_a_symptom_rule_is_not_a_mute(self):
+        # GR: a No to a non-stress pattern means "not today", kept only as a dated answer.
+        mem = PersonalMemory.in_memory()
+        mem.pc("u1", DAY, profile())
+        for d in (6, 12):
+            self.assertEqual(mem.record_answer("u1", DAY - timedelta(days=d), "know_09", "no"), "pc_answer")
         s = signals(sleep_short=True, sleep_last_night_min=300, sleep_delta_min=-120)
-        self.assertNotIn("know_09", ids(match_rules(ctx(s, memory=mem))))
+        self.assertIn("know_09", ids(match_rules(ctx(s, memory=mem))))
 
     def test_takeout_question_needs_baseline(self):
         s = signals(food_orders_7d=5, food_orders_weekly_median_4w=None)
@@ -90,9 +111,9 @@ class TestRules(unittest.TestCase):
     def test_confirmed_stress_week_unlocks_know_10(self):
         s = signals(sleep_below_typical=True, sleep_delta_min=-45)
         self.assertNotIn("know_10", ids(match_rules(ctx(s))))
-        mem = InMemoryPersonalMemory()
-        mem.add_pattern("u1", Pattern("know_10", "confirmed_stress_week", DAY - timedelta(days=2),
-                                      DAY + timedelta(days=4)))
+        mem = PersonalMemory.in_memory()
+        mem.pc("u1", DAY, profile())
+        mem.record_answer("u1", DAY - timedelta(days=2), "know_20", "yes")  # PC food_pattern.know_20_yes_dates
         self.assertIn("know_10", ids(match_rules(ctx(s, memory=mem))))
 
     def test_no_step_nudge_after_bleeding_day(self):

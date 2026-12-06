@@ -28,14 +28,14 @@ class TestObservations(unittest.TestCase):
 
     def test_render_fills_rounded_numbers(self):
         s = signals(sleep_last_night_min=355, sleep_delta_min=-62)
-        text, i = render(K.rules["know_09"], slots(s))
+        text, i = render(K.rules["know_09"], slots(s, K.policy["observation_phrases"]))
         self.assertEqual(text, "You slept about 1 hour less than usual last night. Feeling hungrier than usual today? "
                                "(Yes / No)")
         self.assertEqual(i, 0)
 
     def test_repeat_is_worded_differently(self):
         s = signals(sleep_last_night_min=355, sleep_delta_min=-62, below_typical_nights_7d=3)
-        sv = slots(s)
+        sv = slots(s, K.policy["observation_phrases"])
         seen, texts = [], set()
         for _ in range(3):
             text, i = render(K.rules["know_14"], sv, seen)
@@ -46,7 +46,7 @@ class TestObservations(unittest.TestCase):
 
     def test_variant_skipped_when_slot_missing(self):
         s = signals(sleep_last_night_min=400, sleep_delta_min=-40)  # only 1 short night: no {short_nights}
-        _, i = render(K.rules["know_14"], slots(s), [0, 1])
+        _, i = render(K.rules["know_14"], slots(s, K.policy["observation_phrases"]), [0, 1])
         self.assertIn(i, (0, 1))
 
     def test_falls_back_to_plain_question(self):
@@ -55,12 +55,12 @@ class TestObservations(unittest.TestCase):
         self.assertIsNone(i)
 
     def test_period_wording_only_when_reliable(self):
-        self.assertIn("period_in", slots(signals(phase=phase("late_luteal", days_to_next=3))))
-        self.assertNotIn("period_in", slots(signals(phase=phase("late_luteal", reliable=False, days_to_next=3))))
+        self.assertIn("period_in", slots(signals(phase=phase("late_luteal", days_to_next=3)), K.policy["observation_phrases"]))
+        self.assertNotIn("period_in", slots(signals(phase=phase("late_luteal", reliable=False, days_to_next=3)), K.policy["observation_phrases"]))
 
     def test_low_mood_slot(self):
         s = signals(recent_low_mood=True, checkins_by_day={c.day: c for c in [checkin(1, mood=2)]})
-        self.assertEqual(slots(s)["low_mood"], "2")
+        self.assertEqual(slots(s, K.policy["observation_phrases"])["low_mood"], "2")
 
 
 if __name__ == "__main__":

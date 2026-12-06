@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from tools.cycle_phase import PhaseResult
 
 from reasoning_agent.config import AgentConfig
-from reasoning_agent.memory import InMemoryPersonalMemory
+from reasoning_agent.memory import PersonalMemory
 from reasoning_agent.knowledge import default_knowledge
 from reasoning_agent.rules import RuleContext
 from reasoning_agent.signals import DaySignals
@@ -41,5 +41,5 @@ def profile(**kw):
 
 
 def ctx(s, prof=None, memory=None, periods=None):
-    return RuleContext(s, prof or profile(), memory or InMemoryPersonalMemory(), "u1", default_knowledge(),
+    return RuleContext(s, prof or profile(), memory or PersonalMemory.in_memory(), "u1", default_knowledge(),
                        AgentConfig(reasoner="rules", allow_unverified_tips=True), periods=periods or [])

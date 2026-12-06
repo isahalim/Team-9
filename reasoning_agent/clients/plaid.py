@@ -1,5 +1,13 @@
 """Card transactions from Plaid (POST /transactions/sync): merchant, amount, date. No item lists.
 
+Plaid gives the merchant (restaurant) name, never what she ordered. The name is
+used only to sort a purchase into a category; it never appears in anything she
+sees (GR content rule: never name what she bought or ordered).
+
+authorized_datetime is UTC and often null. When present it is converted to her
+time zone; when null the purchase has no time, so the time-of-day rules
+(know_16, afternoon caffeine) cannot use it.
+
 One Plaid access token per linked account; the token store gives it to us.
 https://plaid.com/docs/api/products/transactions/#transactionssync
 """
@@ -7,6 +15,7 @@ https://plaid.com/docs/api/products/transactions/#transactionssync
 from __future__ import annotations
 
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 from ..http_client import HttpClient
 from ..streams import Purchase, StreamAdapter
@@ -20,7 +29,8 @@ class PlaidPurchases(StreamAdapter):
     ALCOHOL = ("LIQUOR", "WINE", "SPIRITS", "BREWERY", "TAPROOM", "SPEC'S", "TOTAL WINE", "BINNY")
     SWEET = ("INSOMNIA", "BOBA", "DONUT", "CANDY", "BAKERY", "ICE CREAM", "CRUMBL", "GELATO", "SWEETS")
 
-    def __init__(self, client_id, secret, access_token, env="sandbox", http=None):
+    def __init__(self, client_id, secret, access_token, env="sandbox", http=None, timezone="UTC"):
+        self.tz = ZoneInfo(timezone)
         self.url = PLAID_HOSTS[env] + "/transactions/sync"
         self.auth = {"client_id": client_id, "secret": secret, "access_token": access_token}
         self.http = http or HttpClient()
@@ -66,6 +76,7 @@ class PlaidPurchases(StreamAdapter):
             if not start <= bought <= end:
                 continue
             t = p.get("authorized_datetime")
+            local = datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone(self.tz) if t else None
             out.append(Purchase(bought, p.get("merchant_name") or p.get("name"), float(p["amount"]),
-                                self.classify(p), datetime.fromisoformat(t.replace("Z", "+00:00")) if t else None))
+                                self.classify(p), local.replace(tzinfo=None) if local else None))
         return sorted(out, key=lambda x: x.day)

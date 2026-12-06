@@ -23,7 +23,6 @@ from typing import Optional
 from tools.cycle_log import UserCycle, import_period_dates, save_onboarding
 from tools.cycle_phase import PhaseResult, get_phase
 
-from .takeout import takeout_slots
 
 SLEEP_BASELINE_NIGHTS = 14
 STEPS_BASELINE_DAYS = 28
@@ -86,12 +85,13 @@ class DaySignals:
     food_orders_3d: int = 0
     food_orders_follicular_per3d: Optional[float] = None
     alcohol_this_cycle: bool = False
-    # Timed receipts from today (Gmail receipts): event-driven rules know_11 / know_16.
+    # Timed purchases from today (Plaid, when it has the time): event-driven rules know_11 / know_16.
     sweet_buy_time: Optional[object] = None  # datetime of today's first sweet item, 08:00-21:00
-    pm_caffeine_buy_time: Optional[object] = None  # today's caffeine receipt after 12:00
+    pm_caffeine_buy_time: Optional[object] = None  # today's caffeine purchase after 12:00 (Plaid time)
     pm_caffeine_usual_rate: Optional[float] = None  # share of her prior 14 days with one
-    takeout: dict = field(default_factory=dict)  # her own restaurant + items, for know_28 food tips
 
+    nights_under_4h_7d: int = 0  # GR protected pattern P4
+    calendar_busy: list = field(default_factory=list)  # (start, end) datetimes of busy events today
     weather: Optional[object] = None
     context_flags: list = field(default_factory=list)
 
@@ -204,6 +204,7 @@ def compute_signals(streams, day: date, history_start: date, onboarding_start: O
     nights = {n.day: n for n in streams.sleep.fetch(lookback, day)}
     if day in nights:
         s.sleep_last_night_min, s.sleep_source = nights[day].asleep_min, nights[day].source
+    s.nights_under_4h_7d = sum(1 for d, n in nights.items() if 0 <= (day - d).days < 7 and n.asleep_min < 240)
     prior = [nights[d].asleep_min for d in sorted(nights) if day - timedelta(days=SLEEP_BASELINE_NIGHTS) <= d < day]
     if len(prior) >= 7:
         s.sleep_median_min = statistics.median(prior)
@@ -289,20 +290,22 @@ def compute_signals(streams, day: date, history_start: date, onboarding_start: O
             s.food_orders_follicular_per3d = n / len(foll_days) * 3
     s.alcohol_this_cycle = any(b.category == "alcohol" and b.day >= cycle_start for b in buys)
 
-    s.takeout = takeout_slots([b for b in streams.fetch_purchases(day - timedelta(days=31), y)
-                               if b.category == "takeout"], day)
-
-    # Timed receipts (Gmail): today's events, plus her usual afternoon caffeine pattern.
+    # Timed purchases (Plaid authorized_datetime, in her time zone, when Plaid has it):
+    # today's events, plus her usual afternoon caffeine pattern.
     timed = [b for b in streams.fetch_purchases(day - timedelta(days=14), day) if b.time is not None]
     today = [b for b in timed if b.day == day and 8 <= b.time.hour < 21]
     sweet = [b for b in today if b.category == "sweet"]
     s.sweet_buy_time = min((b.time for b in sweet), default=None)
     pm = [b for b in today if b.category == "caffeine" and b.time.hour >= 12]
     s.pm_caffeine_buy_time = min((b.time for b in pm), default=None)
-    receipt_days = {b.day for b in timed if b.day < day}
-    if receipt_days and (day - min(receipt_days)).days >= 7:
+    timed_days = {b.day for b in timed if b.day < day}
+    if timed_days and (day - min(timed_days)).days >= 7:
         pm_days = {b.day for b in timed if b.day < day and b.category == "caffeine" and b.time.hour >= 12}
         s.pm_caffeine_usual_rate = len(pm_days) / 14
+
+    # Calendar: today's busy events, to move the nudge out of meetings.
+    if streams.calendar is not None:
+        s.calendar_busy = [(e.start, e.end) for e in streams.calendar.fetch(day, day)]
 
     # Weather today.
     w = streams.weather.fetch(day, day)

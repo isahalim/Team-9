@@ -15,7 +15,7 @@ Order of checks for every rule:
   4. The rule's own two-signal trigger.
 Then candidates are ranked: escalation first, then confidence (High, Medium,
 Low), then personal memory (boost, then her yes-rate for the rule), then
-product tie-breaks: a fresh receipt event first, then cycle-specific rules
+product tie-breaks: a fresh timed purchase first, then cycle-specific rules
 before "any phase" rules.
 """
 
@@ -51,16 +51,15 @@ class RuleMatch:
     rule_id: str
     confidence: str
     evidence: list
-    boosted: bool = False
     yes_rate: Optional[float] = None
     escalate: bool = False
-    deliver_at: Optional[str] = None  # event-driven rules (know_11, know_16): right after the receipt
+    deliver_at: Optional[str] = None  # event-driven rules (know_11, know_16): right after the purchase
     cycle_specific: bool = False  # tied to a cycle phase (product choice: wins ties)
     personal_first: bool = False  # learning phase 2: her own history ranks before literature confidence
 
     def rank_key(self):
         conf = CONFIDENCE_RANK.get(self.confidence, 9)
-        mine = (0 if self.boosted else 1, -(self.yes_rate if self.yes_rate is not None else 0.5))
+        mine = (-(self.yes_rate if self.yes_rate is not None else 0.5),)
         order = (*mine, conf) if self.personal_first else (conf, *mine)
         return (0 if self.escalate else 1, *order, 0 if self.deliver_at else 1,
                 0 if self.cycle_specific else 1, self.rule_id)
@@ -102,8 +101,7 @@ class RuleContext:
 def check_safety(ctx: RuleContext) -> Optional[SafetyAction]:
     s, p = ctx.s, ctx.profile
     recent = {n["rule_id"] for n in ctx.memory.nudge_log(ctx.user_id) if (ctx.day - n["day"]).days < 7}
-    if s.mood_one_streak >= 3:
-        return SafetyAction("crisis_support", f"mood 1/5 on {s.mood_one_streak} check-ins in a row", SUPPORT_MESSAGE)
+    # Mood 1/5 three days in a row is GR's safety_gate (agent.py, via guardrails.py).
     if s.severe_pain_today and not seen_pain_safety(ctx):
         # Shown once per pattern. After that, severe period pain gets know_04 tips
         # (the tip filter still drops tips tagged severe_pain_checkin).
@@ -237,8 +235,7 @@ def t_know_07(ctx):
 
 def t_know_08(ctx):
     s, p = ctx.s, ctx.profile
-    if not (p.perimenopause or ((p.age or 0) >= 40 and any(x.kind == "perimenopause" for x in
-                                                           ctx.memory.confirmed_patterns(ctx.user_id, ctx.day)))):
+    if not p.perimenopause:
         return None
     second = []
     if s.recent_low_mood:
@@ -264,7 +261,7 @@ def t_know_10(ctx):
     signal1 = None
     if s.high_stress_recent:
         signal1 = f"stress check-in {s.last_checkin.stress}/5, top of her own range"
-    elif any(x.kind == "confirmed_stress_week" for x in ctx.memory.confirmed_patterns(ctx.user_id, ctx.day)):
+    elif ctx.memory.stress_week(ctx.user_id, ctx.day):
         signal1 = "she confirmed a stressful week (know_20 answer)"
     if not signal1:
         return None
@@ -281,7 +278,7 @@ def t_know_10(ctx):
 
 
 def t_know_11(ctx):
-    """Event-driven: a timed sweet receipt today (Gmail receipts) + a second signal."""
+    """Event-driven: a timed sweet purchase today (Plaid, when it has the time) + a second signal."""
     s = ctx.s
     if not s.sweet_buy_time:
         return None
@@ -294,7 +291,7 @@ def t_know_11(ctx):
         second.append("steps below her typical yesterday")
     if not second:
         return None
-    return [f"sweet item on a receipt at {s.sweet_buy_time:%H:%M}"] + second
+    return [f"sweet purchase at {s.sweet_buy_time:%H:%M}"] + second
 
 
 def t_know_12(ctx):
@@ -365,21 +362,20 @@ def t_know_15(ctx):
 
 
 def t_know_16(ctx):
-    """Event-driven: short night + an afternoon caffeine receipt that is unusual for her."""
+    """Event-driven: short night + an afternoon caffeine purchase that is unusual for her."""
     s = ctx.s
     if not (s.sleep_below_typical and s.pm_caffeine_buy_time):
         return None
     if s.pm_caffeine_usual_rate is None or s.pm_caffeine_usual_rate >= 0.5:
-        return None  # afternoon caffeine is normal for her, or no receipt history yet
+        return None  # afternoon caffeine is normal for her, or no timed purchase history yet
     return [f"slept {abs(s.sleep_delta_min):.0f} min under her typical",
-            f"caffeine receipt at {s.pm_caffeine_buy_time:%H:%M}; she buys afternoon caffeine on "
+            f"caffeine purchase at {s.pm_caffeine_buy_time:%H:%M}; she buys afternoon caffeine on "
             f"{s.pm_caffeine_usual_rate:.0%} of days"]
 
 
 # Stage 2 of the food / spending guardrail (global_policy.personal_override). Tunable.
 UNLOCK_MIN_STARTS = 2  # two period starts logged while using the app = one complete cycle of data
 UNLOCK_NO_LOG_DAYS = 35  # if she does not log periods: about one cycle plus a week
-UNLOCK_MIN_YES = 2  # yes answers to the know_20 question, at least a week apart
 
 
 def learning_phase(ctx) -> int:
@@ -393,12 +389,9 @@ def learning_phase(ctx) -> int:
 
 
 def food_stress_unlocked(ctx) -> bool:
-    """Stage 2: learning phase 2 (one full cycle of data), and she confirmed the pattern herself twice."""
-    if learning_phase(ctx) < 2:
-        return False
-    yes_days = sorted(a.day for a in ctx.memory.answers(ctx.user_id, "know_20") if a.answer == "yes")
-    separate = [d for i, d in enumerate(yes_days) if i == 0 or (d - yes_days[i - 1]).days >= 7]
-    return len(separate) >= UNLOCK_MIN_YES
+    """Stage 2, as personal memory (PC food_pattern) records it: one full cycle of data and
+    two yes answers to know_20 a week apart (tools/personal_context.py)."""
+    return ctx.memory.food_stage(ctx.user_id) >= 2
 
 
 def t_know_28(ctx):
@@ -462,16 +455,11 @@ def gate(ctx: RuleContext, rule_id: str) -> Optional[str]:
 
 
 def memory_block(ctx: RuleContext, rule_id: str) -> Optional[str]:
-    """Personal memory override: mute, repeated no, or cooldown."""
-    pats = ctx.memory.confirmed_patterns(ctx.user_id, ctx.day)
-    if any(p.rule_id == rule_id and p.kind == "mute" for p in pats):
-        return "muted in personal memory"
-    window = ctx.config.mute_after_nos_days
-    nos = [a for a in ctx.memory.answers(ctx.user_id, rule_id) if a.answer == "no" and (ctx.day - a.day).days < window]
-    if len(nos) >= 2:
-        return f"she said no twice in {window} days"
+    """Don't ask the same rule again within the cooldown. Everything else personal
+    (her overrides, "only sometimes", the food stage) is personal_context.filter_rules,
+    which the agent runs on these matches."""
     cool = ctx.config.rule_cooldown_days if rule_id != "know_06" else 25
-    if any(n["rule_id"] == rule_id and (ctx.day - n["day"]).days < cool for n in ctx.memory.nudge_log(ctx.user_id)):
+    if ctx.memory.recent(ctx.user_id, rule_id, ctx.day, cool):
         return f"asked within the last {cool} days"
     return None
 
@@ -502,7 +490,6 @@ def match_rules(ctx: RuleContext) -> MatchResult:
         return out
     if ctx.s.data_days < ctx.config.min_baseline_days:
         out.blocked["*"] = f"learning her baseline ({ctx.s.data_days}/{ctx.config.min_baseline_days} days)"
-    pats = ctx.memory.confirmed_patterns(ctx.user_id, ctx.day)
     for rule_id, fn in TRIGGERS.items():
         if rule_id in NOT_EVALUABLE:
             out.blocked[rule_id] = NOT_EVALUABLE[rule_id]
@@ -517,11 +504,9 @@ def match_rules(ctx: RuleContext) -> MatchResult:
         if not ev:
             continue
         rule = ctx.knowledge.rules[rule_id]
-        answers = ctx.memory.answers(ctx.user_id, rule_id)
-        yes_rate = (sum(a.answer == "yes" for a in answers) / len(answers)) if answers else None
+        yes_rate = ctx.memory.yes_rate(ctx.user_id, rule_id)
         out.candidates.append(RuleMatch(
             rule_id, confidence_level(rule), ev,
-            boosted=any(p.rule_id == rule_id and p.kind == "boost" for p in pats),
             yes_rate=yes_rate, escalate=rule["type"] == "escalate",
             cycle_specific=not str(rule.get("cycle_phase") or "any").startswith("any"),
             deliver_at=_deliver_at(ctx.s, rule_id), personal_first=out.learning_phase == 2))

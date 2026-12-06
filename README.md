@@ -24,11 +24,12 @@ CycleTune helps women become more aware of their own menstrual health and take c
 ```
 Team-9/
 ├── README.md
-├── reasoning_agent/          # the reasoning agent: adapters, rule matching, daily Claude call, guardrails
+├── reasoning_agent/          # the reasoning agent: API clients, rule matching, daily Claude call, output check
 ├── Literature_Memory/        # domain knowledge memory: what the literature says
 │   ├── reasoning_knowledge.json   # nudge rules, background rules, guardrails, safety (know_01 to know_27)
 │   └── tips.json                  # tip library with evidence tiers and safety tags
-├── (personal memory)         # TODO: a teammate's module; her own patterns and answers, which override domain knowledge
+├── Guardrail_Memory/         # the guardrails (GR): safety, protected patterns, nudge rules, tip screen
+├── Personal_Memory/          # personal context (PC) template and examples; real users' files go in users/ (git-ignored)
 ├── tools/                    # deterministic code the pipeline calls (no Claude call)
 │   ├── cycle_phase.py             # which cycle phase a day is in, and whether it's reliable
 │   ├── cycle_log.py               # period start dates from onboarding, taps and HealthKit
@@ -49,7 +50,7 @@ The split follows a standard agent layout. **Memory** holds what the agent knows
 | `tools/cycle_log.py` | Collects and stores period start dates. Each entry has a `source` tag (`onboarding`, `user_tap`, `healthkit` or another wearable name) so HealthKit or wearable imports plug in, with de-duplication across sources. |
 | `tools/cycle_phase.py` | Single source of truth for which cycle phase a day is in, plus whether the prediction is reliable enough to use. |
 | `tools/stress_mood_checkin.py` | Decides whether to show the 1 to 5 mood and stress check-in today. |
-| `reasoning_agent/` | The reasoning agent: stream adapters, signals, rule matching, the daily Claude call (with an offline mock), guardrail checks, a personal-memory stub and a demo runner. See `reasoning_agent/README.md`. |
+| `reasoning_agent/` | The reasoning agent: API clients (HealthKit via the backend, Plaid, WeatherKit, Google Calendar), signals, rule matching, the daily Claude call and the check on its output. It reads Guardrail_Memory, Personal_Memory and Literature_Memory and keeps no rules of its own. See `reasoning_agent/README.md`. |
 | `Persona-data-to-ingest/` | Simulated users. Two synthetic personas (`cyt-p01-maya`, `cyt-p02-denise`), each with a persona profile and 60 days of simulated user data, plus the iOS data collection tables (PDF). All data is fictional. |
 
 ## Getting started
@@ -60,14 +61,13 @@ The Python helpers in `tools/` are plain, deterministic code (no Claude call) an
 python3 -m tools.stress_mood_checkin   # prints a sample check-in schedule for one cycle
 ```
 
-Run the reasoning agent on a simulated persona (offline, no API key needed):
+Run the reasoning agent's tests (offline, no API key needed):
 
 ```bash
-python3 -m reasoning_agent.demo --persona maya
 python3 -m unittest discover -s reasoning_agent/tests -t .
 ```
 
-Add `--live` to call Claude Opus 5.5 (needs `pip install anthropic` and credentials). See `reasoning_agent/README.md`.
+To run it for a user, see `reasoning_agent/README.md` (needs the API credentials in `reasoning_agent/.env`).
 
 TODO: setup and run instructions for the app.
 

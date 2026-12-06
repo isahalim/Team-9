@@ -1,15 +1,14 @@
 """A fake HTTP transport that answers like the real APIs, from tests/fixtures/user_maya.json.
 
 The fixture is one synthetic user's data in each API's own format (CycleTune
-backend, Plaid /transactions/sync, WeatherKit, Gmail + receipt parser output).
+backend, Plaid /transactions/sync, WeatherKit, Google Calendar events.list).
 """
 
-import base64
 import json
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 
-from reasoning_agent.clients import (CheckinsClient, GmailReceiptsClient, HealthApiClient, HealthKitActivity,
+from reasoning_agent.clients import (CheckinsClient, GoogleCalendarBusy, HealthApiClient, HealthKitActivity,
                                      HealthKitPeriods, HealthKitSleep, HealthKitSymptoms, PlaidPurchases,
                                      WeatherKitClient, fetch_profile)
 from reasoning_agent.streams import UserStreams
@@ -48,20 +47,11 @@ class FakeHttp:
                 return [c for c in self.fx["checkins"] if lo <= _d(c["date"]) <= hi]
         if url.startswith("https://weatherkit.apple.com"):
             return self.fx["weatherkit"]
-        if url.endswith("/messages"):  # Gmail list: one message per fixture receipt in the window
-            after = datetime.strptime(p["q"].split("after:")[1].split()[0], "%Y/%m/%d").date()
-            before = datetime.strptime(p["q"].split("before:")[1].split()[0], "%Y/%m/%d").date()
-            ids = [f"m{i}" for i, r in enumerate(self.fx["parsed_receipts"]) if after <= _d(r["received_at"]) < before]
-            return {"messages": [{"id": i} for i in ids]}
-        if "/messages/" in url:
-            i = int(url.rsplit("/m", 1)[1])
-            r = self.fx["parsed_receipts"][i]
-            t = int(datetime.fromisoformat(r["received_at"]).timestamp() * 1000)
-            body = base64.urlsafe_b64encode(f"receipt #{i}".encode()).decode()
-            return {"id": f"m{i}", "internalDate": str(t),
-                    "payload": {"mimeType": "text/plain", "headers": [{"name": "From", "value": r["from"]},
-                                                                      {"name": "Subject", "value": "Your order"}],
-                                "body": {"data": body}}}
+        if url.startswith("https://www.googleapis.com/calendar/v3/"):
+            lo, hi = p["timeMin"][:10], p["timeMax"][:10]
+            items = [e for e in self.fx["google_calendar"]["items"]
+                     if lo <= (e["start"].get("dateTime") or e["start"]["date"])[:10] < hi]
+            return {"kind": "calendar#events", "items": items}
         raise AssertionError(f"unexpected GET {url}")
 
     def post_json(self, url, body, headers=None):
@@ -71,19 +61,7 @@ class FakeHttp:
         raise AssertionError(f"unexpected POST {url}")
 
 
-class FakeParser:
-    """Stands in for the Claude receipt parser: returns the fixture's parsed receipt for that email."""
-
-    def __init__(self, fixture=FIXTURE):
-        self.fx, self.calls = fixture, 0
-
-    def parse(self, sender, subject, body, received_at):
-        self.calls += 1
-        r = dict(self.fx["parsed_receipts"][int(body.split("#")[1])])
-        return r
-
-
-def fixture_streams(http=None, parser=None):
+def fixture_streams(http=None):
     http = http or FakeHttp()
     api = HealthApiClient(API, "token", http)
     profile, _ = fetch_profile(api, USER)
@@ -91,8 +69,8 @@ def fixture_streams(http=None, parser=None):
         profile=profile,
         sleep=HealthKitSleep(api, USER), activity=HealthKitActivity(api, USER),
         symptoms=HealthKitSymptoms(api, USER), period_flow=HealthKitPeriods(api, USER),
-        purchases=[PlaidPurchases("id", "secret", "access-token", "sandbox", http),
-                   GmailReceiptsClient("gmail-token", parser or FakeParser(), profile.timezone, http)],
+        purchases=[PlaidPurchases("id", "secret", "access-token", "sandbox", http, profile.timezone)],
         weather=WeatherKitClient(30.27, -97.74, profile.timezone, lambda: "jwt", http),
         checkins=CheckinsClient(api, USER),
+        calendar=GoogleCalendarBusy("calendar-token", profile.timezone, http),
     )

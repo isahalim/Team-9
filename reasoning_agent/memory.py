@@ -1,175 +1,197 @@
-"""Personal memory: a minimal, swappable stub.
+"""Personal memory: reads and writes the Personal_Memory folder, nothing of its own.
 
-A teammate owns the real personal memory. The agent only talks to it through
-the PersonalMemory interface below, so the real store can replace
-InMemoryPersonalMemory / JsonFilePersonalMemory without touching the agent.
+Each user's Personal Context (PC) is one JSON file in the Personal_Memory folder,
+shaped like Personal_Memory/personal_context.template.json. Every read and write
+goes through tools/personal_context.py, which asks tools/guardrail_check.py
+first (GR always outranks PC). This module only:
 
-What the agent reads:
-  confirmed_patterns()  her own patterns, e.g. "craves salty before period"
-                        (boost), "don't ask me about activity" (mute), or a
-                        user-confirmed stress week from know_20
-  answers()             dated yes/no answers per rule
-  tip_history()         tips shown, for the 7-day no-repeat filter
-  chosen_tips()         tips she picked before (ranked first by tip_filter)
-  nudge_log()           which rule was asked on which day
+  * finds, loads and saves the per-user PC file
+  * keeps two logs that are not PC (GR says so):
+      safety log   protected patterns, escalations, know_06 answers, crisis
+                   events (append-only; GR section 3 and 5)
+      deliveries   which prompt went out on which day, for the once-a-day and
+                   weekly caps and for rotating the nudge wording
+  * gives rules.py and agent.py a few read helpers over PC
 
-What the agent writes: every answer, every tip shown and chosen, and each
-day's outcome.
-
-Precedence: personal memory overrides domain knowledge (it can mute a rule,
-boost it, or unlock know_10 via a confirmed stress week), but it can never
-override guardrails (know_18 to know_27), do_not_fire_when conditions, or
-GR-SAFETY. That is enforced in rules.py and guardrails.py, not here.
+Where the files live (change with CYCLETUNE_PERSONAL_MEMORY_DIR):
+  {folder}/{user_id}.json              her PC
+  {folder}/{user_id}.safety_log.json   safety log
+  {folder}/{user_id}.deliveries.json   delivery log
+The default folder is Personal_Memory/users/ (git-ignored: real users' files
+must never be committed).
 """
 
 from __future__ import annotations
 
 import json
-from dataclasses import asdict, dataclass, field
+import os
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Optional
+
+from tools import guardrail_check as G
+from tools import personal_context as PC
+
+from .config import KNOWLEDGE_PATH, REPO_ROOT, TIPS_PATH
+
+DEFAULT_FOLDER = REPO_ROOT / "Personal_Memory" / "users"
 
 
 @dataclass
 class Answer:
     day: date
     rule_id: str
-    answer: str  # "yes" | "no" | "none" (no answer: stored only in the nudge log)
-    question: str = ""
+    answer: str  # "yes" | "no"
 
 
-@dataclass
-class Pattern:
-    """A user-confirmed pattern. kind: boost | mute | confirmed_stress_week | note."""
+def _d(x):
+    return date.fromisoformat(x) if isinstance(x, str) else x
 
-    rule_id: str
-    kind: str
-    since: date
-    until: Optional[date] = None
-    note: str = ""
 
-    def active(self, day: date) -> bool:
-        return self.since <= day and (self.until is None or day <= self.until)
+def _version(path):
+    try:
+        return json.loads(Path(path).read_text()).get("version")
+    except OSError:
+        return None
+
+
+def pc_profile(profile) -> dict:
+    """Onboarding answers (streams.UserProfile) in PC's profile fields."""
+    return {
+        "timezone": profile.timezone,
+        "known_conditions": list(profile.self_reported_diagnoses),
+        "contraception_or_hormonal_treatment": "hormonal" if profile.hormonal_contraception else None,
+        "flags": list(profile.avoid_if_flags()),
+        "allergies": list(profile.allergies),
+        "avoided_foods": list(profile.avoided_foods),
+        "diet": profile.diet,
+    }
+
+
+def pc_preferences(profile) -> dict:
+    out = {"preferred_nudge_times": list(profile.preferred_windows or [])}
+    if profile.quiet_hours and "-" in profile.quiet_hours:
+        start, end = profile.quiet_hours.split("-", 1)
+        out["quiet_hours"] = {"start": start.strip(), "end": end.strip()}
+    return out
 
 
 class PersonalMemory:
-    """Interface. Implement these methods to plug in the real store."""
+    def __init__(self, folder=None, gr=None, persist=True):
+        self.folder = Path(folder or os.environ.get("CYCLETUNE_PERSONAL_MEMORY_DIR") or DEFAULT_FOLDER)
+        self.gr = gr or G.load_guardrails()
+        self.persist = persist
+        self._pc, self._safety, self._deliveries = {}, {}, {}
 
-    def confirmed_patterns(self, user_id: str, day: date) -> list:
-        raise NotImplementedError
+    @classmethod
+    def in_memory(cls, gr=None):
+        """Same behavior, nothing written to disk (tests)."""
+        return cls(folder=Path("/nonexistent-personal-memory"), gr=gr, persist=False)
 
-    def add_pattern(self, user_id: str, pattern: Pattern) -> None:
-        raise NotImplementedError
+    # ------------------------------------------------------------ files
 
-    def answers(self, user_id: str, rule_id: Optional[str] = None) -> list:
-        raise NotImplementedError
+    def _path(self, user_id, suffix=""):
+        return self.folder / f"{user_id}{suffix}.json"
 
-    def record_answer(self, user_id: str, answer: Answer) -> None:
-        raise NotImplementedError
+    def _read(self, path, default):
+        return json.loads(path.read_text()) if self.persist and path.exists() else default
 
-    def tip_history(self, user_id: str) -> list:
-        """[{'tip_id': ..., 'shown_on': date}] in the shape tip_filter expects."""
-        raise NotImplementedError
+    def pc(self, user_id, today=None, profile=None) -> dict:
+        """Her PC: loaded from the folder, or created from onboarding the first time."""
+        if user_id not in self._pc:
+            pc = self._read(self._path(user_id), None)
+            if pc is None:
+                pc = PC.new_pc(user_id, today or date.today(), self.gr, _version(KNOWLEDGE_PATH), _version(TIPS_PATH),
+                               profile=pc_profile(profile) if profile else None,
+                               preferences=pc_preferences(profile) if profile else None)
+            self._pc[user_id] = pc
+        return self._pc[user_id]
 
-    def chosen_tips(self, user_id: str) -> list:
-        raise NotImplementedError
+    def safety_log(self, user_id) -> list:
+        if user_id not in self._safety:
+            self._safety[user_id] = self._read(self._path(user_id, ".safety_log"), [])
+        return self._safety[user_id]
 
-    def record_tips(self, user_id: str, day: date, rule_id: str, shown: list, chosen: Optional[str]) -> None:
-        raise NotImplementedError
+    def deliveries(self, user_id) -> list:
+        if user_id not in self._deliveries:
+            self._deliveries[user_id] = self._read(self._path(user_id, ".deliveries"), [])
+        return self._deliveries[user_id]
 
-    def nudge_log(self, user_id: str) -> list:
-        """[{'day': date, 'rule_id': ..., 'answer': ..., 'variant': int or None}]"""
-        raise NotImplementedError
+    def save(self, user_id):
+        if not self.persist:
+            return
+        self.folder.mkdir(parents=True, exist_ok=True)
+        if user_id in self._pc:
+            PC.save_pc(self._pc[user_id], self._path(user_id))
+        for suffix, store in ((".safety_log", self._safety), (".deliveries", self._deliveries)):
+            if user_id in store:
+                self._path(user_id, suffix).write_text(json.dumps(store[user_id], indent=2, default=str))
 
-    def record_nudge(self, user_id: str, day: date, rule_id: str, answer: str, variant: Optional[int] = None) -> None:
-        """variant: which observation_variants wording she saw (for rotation)."""
-        raise NotImplementedError
+    # ------------------------------------------------------------ reads (rules.py, agent.py)
 
+    def answers(self, user_id, rule_id=None) -> list:
+        """Dated yes/no answers kept in PC (pattern_answers), plus know_06 answers from the safety log."""
+        pc = self.pc(user_id)
+        out = [Answer(_d(a["date"]), rid, a["answer"]) for rid, hist in pc["pattern_answers"].items()
+               for a in hist if rule_id in (None, rid)]
+        if rule_id in (None, "know_06"):
+            out += [Answer(_d(e["date"]), "know_06", e["answer"]) for e in self.safety_log(user_id)
+                    if e.get("type") == "know_06" and e.get("answer") in ("yes", "no")]
+        return sorted(out, key=lambda a: a.day)
 
-@dataclass
-class _UserState:
-    answers: list = field(default_factory=list)
-    patterns: list = field(default_factory=list)
-    tips: list = field(default_factory=list)  # {"day","rule_id","shown","chosen"}
-    nudges: list = field(default_factory=list)
+    def yes_rate(self, user_id, rule_id) -> Optional[float]:
+        a = self.answers(user_id, rule_id)
+        return sum(x.answer == "yes" for x in a) / len(a) if a else None
 
+    def food_stage(self, user_id) -> int:
+        return self.pc(user_id)["food_pattern"]["food_stage"]
 
-class InMemoryPersonalMemory(PersonalMemory):
-    def __init__(self):
-        self._users = {}
+    def stress_week(self, user_id, day) -> bool:
+        """She said yes to the know_20 stress question in the last 7 days."""
+        dates = self.pc(user_id)["food_pattern"]["know_20_yes_dates"]
+        return any(0 <= (day - _d(x)).days < 7 for x in dates)
 
-    def _u(self, user_id) -> _UserState:
-        return self._users.setdefault(user_id, _UserState())
+    def phase_pattern_known(self, user_id) -> bool:
+        """She confirmed the premenstrual mood pattern (a yes to know_06)."""
+        return any(a.answer == "yes" for a in self.answers(user_id, "know_06"))
 
-    def confirmed_patterns(self, user_id, day):
-        return [p for p in self._u(user_id).patterns if p.active(day)]
+    def nudge_log(self, user_id) -> list:
+        """Deliveries as [{"day", "rule_id", "answer", "variant"}]."""
+        return [dict(d, day=_d(d["date"])) for d in self.deliveries(user_id)]
 
-    def add_pattern(self, user_id, pattern):
-        self._u(user_id).patterns.append(pattern)
-        self._save()
+    def nudge_history(self, user_id) -> list:
+        """The shape guardrail_check.nudge_allowed expects: nudges only."""
+        return [{"date": d["date"], "rule_id": d["rule_id"], "answer": d.get("answer")}
+                for d in self.deliveries(user_id) if d["rule_id"].startswith("know_")]
 
-    def answers(self, user_id, rule_id=None):
-        return [a for a in self._u(user_id).answers if rule_id is None or a.rule_id == rule_id]
+    def tip_history(self, user_id) -> list:
+        """The shape tip_filter expects for its 7-day no-repeat check."""
+        out = []
+        for e in self.pc(user_id)["tip_history"]:
+            dates = [p["date"] for p in e["picks"]] or [e.get("created")]
+            out += [{"tip_id": e["tip_id"], "shown_on": x} for x in dates if x]
+        return out
 
-    def record_answer(self, user_id, answer):
-        if answer.answer in ("yes", "no"):  # "no answer: store nothing" (reasoning_knowledge on_answer)
-            self._u(user_id).answers.append(answer)
-            self._save()
+    # ------------------------------------------------------------ writes
 
-    def tip_history(self, user_id):
-        return [{"tip_id": t, "shown_on": e["day"]} for e in self._u(user_id).tips for t in e["shown"]]
+    def record_delivery(self, user_id, day, rule_id, answer="shown", variant=None):
+        log = self.deliveries(user_id)
+        for d in log:
+            if d["date"] == day.isoformat() and d["rule_id"] == rule_id:
+                d["answer"] = answer
+                return
+        log.append({"date": day.isoformat(), "rule_id": rule_id, "answer": answer, "variant": variant})
 
-    def chosen_tips(self, user_id):
-        return [e["chosen"] for e in self._u(user_id).tips if e["chosen"]]
+    def record_answer(self, user_id, day, rule_id, answer) -> str:
+        """answer: yes / no / not_sure / None. Returns GR's route (where it was written)."""
+        return PC.record_answer(self.pc(user_id), day, rule_id, answer, self.gr, self.safety_log(user_id))
 
-    def record_tips(self, user_id, day, rule_id, shown, chosen):
-        self._u(user_id).tips.append({"day": day, "rule_id": rule_id, "shown": list(shown), "chosen": chosen})
-        self._save()
+    def record_tips(self, user_id, day, rule_id, shown_tips, chosen_tip_id):
+        for t in shown_tips:
+            PC.record_tip_event(self.pc(user_id), day, t, t["tip_id"] == chosen_tip_id, self.gr, rule_id)
 
-    def nudge_log(self, user_id):
-        return list(self._u(user_id).nudges)
+    def recent(self, user_id, rule_id, day, days) -> bool:
+        return any(d["rule_id"] == rule_id and 0 <= (day - _d(d["date"])).days < days
+                   for d in self.deliveries(user_id))
 
-    def record_nudge(self, user_id, day, rule_id, answer, variant=None):
-        self._u(user_id).nudges.append({"day": day, "rule_id": rule_id, "answer": answer, "variant": variant})
-        self._save()
-
-    def _save(self):
-        pass
-
-
-def _enc(o):
-    if isinstance(o, date):
-        return o.isoformat()
-    raise TypeError(type(o))
-
-
-class JsonFilePersonalMemory(InMemoryPersonalMemory):
-    """Same stub, persisted to one JSON file (swap for the real personal-memory store)."""
-
-    def __init__(self, path):
-        super().__init__()
-        self.path = Path(path)
-        if self.path.exists():
-            self._load(json.loads(self.path.read_text()))
-
-    def _save(self):
-        data = {}
-        for uid, s in self._users.items():
-            data[uid] = {
-                "answers": [asdict(a) for a in s.answers],
-                "patterns": [asdict(p) for p in s.patterns],
-                "tips": s.tips,
-                "nudges": s.nudges,
-            }
-        self.path.write_text(json.dumps(data, indent=2, default=_enc))
-
-    def _load(self, data):
-        d = date.fromisoformat
-        for uid, s in data.items():
-            st = self._u(uid)
-            st.answers = [Answer(d(a["day"]), a["rule_id"], a["answer"], a.get("question", "")) for a in s["answers"]]
-            st.patterns = [Pattern(p["rule_id"], p["kind"], d(p["since"]), d(p["until"]) if p.get("until") else None,
-                                   p.get("note", "")) for p in s["patterns"]]
-            st.tips = [dict(t, day=d(t["day"])) for t in s["tips"]]
-            st.nudges = [dict(n, day=d(n["day"])) for n in s["nudges"]]

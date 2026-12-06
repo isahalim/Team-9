@@ -1,7 +1,7 @@
 """Record types, the adapter interface, and UserStreams: everything the agent reads for one user.
 
 Each API client in clients/ turns its source's format into these plain records,
-so the rest of the agent never sees HealthKit, Plaid, Gmail or WeatherKit shapes.
+so the rest of the agent never sees HealthKit, Plaid, Google Calendar or WeatherKit shapes.
 
     class StreamAdapter:
         name: str
@@ -12,7 +12,6 @@ The agent only ever asks for data up to the day it runs.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from typing import Optional
@@ -41,9 +40,16 @@ class Purchase:
     merchant: str
     amount: float
     category: str  # food_delivery | grocery | caffeine | alcohol | sweet | subscription | other
-    time: Optional[datetime] = None  # often unknown (Plaid authorized_datetime is null)
+    time: Optional[datetime] = None  # her local time; often unknown (Plaid authorized_datetime is null)
     source: str = "plaid"
-    items: tuple = ()  # item names, when the source has them (Gmail receipts)
+
+
+@dataclass(frozen=True)
+class BusyEvent:
+    """A calendar event she is busy for (Google Calendar). Only the times are kept, never the title."""
+
+    start: datetime  # her local time
+    end: datetime
 
 
 @dataclass(frozen=True)
@@ -136,50 +142,6 @@ class StreamAdapter:
         raise NotImplementedError
 
 
-class GmailReceipts(StreamAdapter):
-    """Structured order receipts (from clients/gmail.py + receipt_parser.py) as Purchases.
-
-    Unlike Plaid, a receipt has the time and the items, which is what know_11
-    (sweet purchase) and know_16 (afternoon caffeine) need. One receipt becomes
-    one Purchase per category found in its items; a takeout receipt becomes one
-    "takeout" Purchase with its items (for the know_28 food tips).
-    """
-
-    name = "gmail_receipts"
-    SWEET = ("cookie", "brownie", "donut", "doughnut", "pastry", "chocolate", "candy", "ice cream", "boba",
-             "cake", "cupcake", "muffin", "cinnamon roll", "macaron", "gelato")
-    CAFFEINE = ("latte", "coffee", "cold brew", "espresso", "americano", "cappuccino", "energy drink",
-                "matcha", "mocha")
-    ALCOHOL = ("wine", "beer", "seltzer", "vodka", "tequila", "whiskey", "gin", "rum", "cocktail", "margarita",
-               "sake", "soju", "sangria", "mimosa", "prosecco", "champagne", "lager", "ipa", "cider")
-
-    def __init__(self, receipts=None):
-        self.receipts = list(receipts or [])
-
-    def classify(self, items):
-        text = " ".join(items).lower()
-        # Whole words (plurals allowed), so "ginger" is not gin and "drumstick" is not rum.
-        cats = [c for c, words in (("sweet", self.SWEET), ("caffeine", self.CAFFEINE), ("alcohol", self.ALCOHOL))
-                if any(re.search(rf"\b{re.escape(w)}(e?s)?\b", text) for w in words)]
-        return cats or ["other"]
-
-    def fetch(self, start, end):
-        out = []
-        for r in self.receipts:
-            t = datetime.fromisoformat(r["received_at"])
-            if not start <= t.date() <= end:
-                continue
-            if r.get("kind") == "takeout":
-                # Takeout receipts give restaurant + items for the know_28 tips. Not counted as an
-                # order here: Plaid already counts food_delivery.
-                out.append(Purchase(t.date(), r["merchant"], float(r.get("total_usd", 0)), "takeout", t, "gmail",
-                                    tuple(r["items"])))
-                continue
-            for cat in self.classify(r["items"]):
-                out.append(Purchase(t.date(), r["merchant"], float(r.get("total_usd", 0)), cat, t, "gmail"))
-        return sorted(out, key=lambda p: p.time)
-
-
 @dataclass
 class UserStreams:
     """Everything the agent can read for one user. Swap any adapter for a live one."""
@@ -189,9 +151,10 @@ class UserStreams:
     activity: StreamAdapter
     symptoms: StreamAdapter
     period_flow: StreamAdapter
-    purchases: list  # several purchase streams are merged (Plaid, Gmail receipts, ...)
+    purchases: list  # purchase streams, merged (Plaid; one per linked account)
     weather: StreamAdapter
     checkins: StreamAdapter
+    calendar: Optional[StreamAdapter] = None  # Google Calendar busy times, if she connected it
 
     def fetch_purchases(self, start, end):
         out = []

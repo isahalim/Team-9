@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# Real users' personal memory (health data): never commit
+Personal_Memory/users/
