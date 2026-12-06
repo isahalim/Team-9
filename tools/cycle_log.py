@@ -1,4 +1,4 @@
-"""CycleTune cycle log: collects and stores her period start dates.
+"""Flowy cycle log: collects and stores her period start dates.
 
 cycle_log.py collects the data; cycle_phase.py interprets it. cycle_phase only
 ever sees a list of periods and never knows where a date came from.

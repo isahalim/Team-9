@@ -22,7 +22,7 @@ cp reasoning_agent/.env.example reasoning_agent/.env   # then fill in the keys
 ```
 
 `.env.example` lists every setting. The Anthropic key goes in `ANTHROPIC_API_KEY`
-(placeholder: `your-anthropic-api-key-here`). The others are the CycleTune backend URL
+(placeholder: `your-anthropic-api-key-here`). The others are the Flowy backend URL
 and token, the Plaid client ID and secret, and the WeatherKit key. Per-user tokens (her
 Plaid access token and Google Calendar OAuth token) are read from
 `{CYCLETUNE_DATA_DIR}/tokens/{user_id}.json` until the real secret store exists.
@@ -66,7 +66,7 @@ From the persona source catalog in `Persona-data-to-ingest/`:
 | Source | Client | Used for |
 |---|---|---|
 | HealthKit (on-device, synced by the iOS app) | `clients/health_api.py` | Sleep, steps, symptoms, period flow |
-| CycleTune check-ins and onboarding | `clients/health_api.py` | Mood and stress scores, profile |
+| Flowy check-ins and onboarding | `clients/health_api.py` | Mood and stress scores, profile |
 | Plaid transactions | `clients/plaid.py` | Merchant name, amount, date, sometimes the time. No item lists. |
 | WeatherKit | `clients/weatherkit.py` | Bad weather and overcast days |
 | Google Calendar (`calendar.readonly`) | `clients/google_calendar.py` | Busy times only, to move the nudge out of a meeting |

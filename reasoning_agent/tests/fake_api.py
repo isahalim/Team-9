@@ -1,6 +1,6 @@
 """A fake HTTP transport that answers like the real APIs, from tests/fixtures/user_maya.json.
 
-The fixture is one synthetic user's data in each API's own format (CycleTune
+The fixture is one synthetic user's data in each API's own format (Flowy
 backend, Plaid /transactions/sync, WeatherKit, Google Calendar events.list).
 """
 

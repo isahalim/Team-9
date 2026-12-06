@@ -1,4 +1,4 @@
-# Cycle Tune: Personal Context Template
+# Flowy: Personal Context Template
 
 > **Snapshot of the PC Claude Doc** (https://claude.ai/artifact/GF5xsAH6zHSHXVPftj7A8D), exported 2026-12-06. The doc is the source for the wording; `Personal_Memory/personal_context.template.json` is what code reads and `tools/personal_context.py` enforces it. If they disagree, fix the JSON and the doc together.
 
@@ -8,7 +8,7 @@
 
 ## Purpose
 
-The Personal Context (PC) is one per-user document that tells the Cycle Tune agent who this person is, what they want, and what the system has learned about their stress. The agent reads it before every detection, nudge, tip, and reflection, and writes to it only through the rules below.
+The Personal Context (PC) is one per-user document that tells the Flowy agent who this person is, what they want, and what the system has learned about their stress. The agent reads it before every detection, nudge, tip, and reflection, and writes to it only through the rules below.
 
 PC works alongside three other sources. It never replaces them.
 

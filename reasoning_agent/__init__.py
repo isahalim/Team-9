@@ -1,4 +1,4 @@
-"""CycleTune reasoning agent.
+"""Flowy reasoning agent.
 
 One pass per user per day:
   API clients (clients/) -> signals and deviations from her baseline -> rule matching

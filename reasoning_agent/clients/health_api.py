@@ -1,4 +1,4 @@
-"""The CycleTune backend API: what the iOS app syncs from HealthKit, the in-app
+"""The Flowy backend API: what the iOS app syncs from HealthKit, the in-app
 check-ins, and the onboarding profile.
 
 HealthKit has no server API: the app reads it on the phone (with her permission)

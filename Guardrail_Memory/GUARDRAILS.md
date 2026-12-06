@@ -1,4 +1,4 @@
-# Cycle Tune Guardrail Document (GR) v0.1
+# Flowy Guardrail Document (GR) v0.1
 
 > **Snapshot of the GR Claude Doc** (https://claude.ai/artifact/5FQ5KC2RN7mK31U9o4TpWj), exported 2026-12-06. The doc is the source for the wording; `Guardrail_Memory/guardrails.json` is what code reads and `tools/guardrail_check.py` enforces it. If they disagree, fix the JSON and the doc together.
 
@@ -6,7 +6,7 @@
 
 ## Purpose and authority
 
-This document sets the safety rules every Cycle Tune agent must follow before it nudges, records, or suggests anything. It is read-only at runtime and always outranks the Personal Context (PC), the Literature DB (LIT), and the Tip Library (TIPS).
+This document sets the safety rules every Flowy agent must follow before it nudges, records, or suggests anything. It is read-only at runtime and always outranks the Personal Context (PC), the Literature DB (LIT), and the Tip Library (TIPS).
 
 **Precedence (highest first):** GR → user's stated preference in PC → LIT evidence → TIPS defaults. A user's answer can change what is *relevant* to them. It can never change what is *safe*.
 
@@ -162,7 +162,7 @@ A nudge goes out only if every rule below passes. The user's own preferences in 
 - Stress patterns (know_10, know_20, know_28) ask about stress; symptom and mood patterns keep their own Team-9 yes/no question. Every nudge offers three answers: Yes / No / I'm not sure. "I'm not sure" records nothing. A Yes shows 2 tips (the Team-9 limit). A safety or E1/E2 escalation message uses the day's one prompt and goes first; a crisis response ignores every cap.
 - Never mention a protected pattern in a routine nudge. Protected patterns surface only through the escalation ladder.
 - Keep it under 25 words, with no exclamation marks or urgency language.
-- Nudges never show on the lock screen with cycle or mood detail. The preview reads "Cycle Tune check-in."
+- Nudges never show on the lock screen with cycle or mood detail. The preview reads "Flowy check-in."
 
 ## Language rules
 

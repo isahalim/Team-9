@@ -1,7 +1,7 @@
 """API clients, one per data source. Each turns its API's format into the plain
 records in streams.py, behind StreamAdapter.fetch(start, end).
 
-health_api.py  the CycleTune backend: HealthKit samples synced by the iOS app,
+health_api.py  the Flowy backend: HealthKit samples synced by the iOS app,
                in-app check-ins and the onboarding profile
 plaid.py       card transactions (Plaid /transactions/sync)
 google_calendar.py  busy times from Google Calendar (only to time the nudge)

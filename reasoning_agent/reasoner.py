@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 
-SYSTEM_PROMPT = """You are the reasoning step of CycleTune, an app that helps women notice how their menstrual cycle lines up with their own data and offers one small, evidence-based suggestion at the right moment. CycleTune does not diagnose or treat anything.
+SYSTEM_PROMPT = """You are the reasoning step of Flowy, an app that helps women notice how their menstrual cycle lines up with their own data and offers one small, evidence-based suggestion at the right moment. Flowy does not diagnose or treat anything.
 
 Plain code has already done the deterministic work before you see the day:
 - computed her signals and how they deviate from HER OWN baseline,
