@@ -104,14 +104,17 @@
     },
     "tip_history": {
       "id": "TH-001",
-      "tip_id": "tip_00",
+      "tip_id": "tip_00 (or own:UR-### for her own tip)",
       "tip_label": "",
       "shown_count": 0,
+      "shown_dates": [],
       "picked_count": 0,
+      "tried_count": 0,
       "skip_count_since_last_pick": 0,
       "thumbs_down_in_a_row": 0,
       "picks": [],
       "ratings": [],
+      "last_rating": null,
       "weight": 0.5,
       "retired_until_cycle": null,
       "retirement_count": 0,
@@ -140,7 +143,9 @@
       "cycle_number": 0,
       "date": null,
       "completed": false,
+      "cycle_rating": null,
       "tip_ratings_given": [],
+      "tips_tried": [],
       "pattern_levels_given": [],
       "new_user_items": [],
       "summary_shown": "",
@@ -154,6 +159,7 @@
       "change": "",
       "trigger": "onboarding | daily | check_in | reflection | user_edit | expiry | gr_update",
       "gr_version": null
-    }
+    },
+    "tip_rating_values": "helpful | neutral | not_helpful (cycle_rating: 1-5)"
   }
 }

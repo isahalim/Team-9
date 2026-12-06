@@ -103,7 +103,7 @@ Daily flow, all in code before the one Claude call:
 3. Rules that fired go through `personal_context.filter_rules` (drops patterns she has settled, phase-only rules when the phase isn't reliable, and applies the food stage), then `guardrail_check.nudge_allowed`.
 4. Her answer goes to `personal_context.record_answer`, which asks `guardrail_check.record_route` where it may be written: a No to a stress pattern makes a pending override, know_06 (Tier 2) answers go to the safety log, "I'm not sure" writes nothing.
 5. After a Yes: `tip_filter.filter_tips` (with `personal_context.filter_profile`, which passes her retired tips) → `guardrail_check.screen_tips` → `personal_context.rank_tips` (2 tips: a past winner and one she hasn't tried) → `record_tip_event`.
-6. At the end of each cycle: `build_reflection` (at most 5 items) and `apply_reflection` (levels, tip ratings, her own tips after GR screening).
+6. At the end of each cycle: `build_reflection` (at most 5 items, plus the tips she was shown but didn't pick) and `apply_reflection`, which merges the feedback into PC: an overall cycle rating (1-5), helpful / neutral / not helpful ratings for tips she picked or tried anyway, pattern levels, and her own tips after GR screening. Next cycle, tips rated helpful are ranked first; not helpful counts toward retiring a tip; her own tips (`own_tip_candidates`) are screened by GR again and ranked like any other tip.
 
 ## Team
 

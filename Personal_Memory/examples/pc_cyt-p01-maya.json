@@ -1,5 +1,5 @@
 {
-  "_note": "Example only. Built by `python3 -m tools.personal_context --save` from the SYNTHETIC Maya persona (60 days, fictional). Her old-style nudge answers are replayed as the closest Team-9 rule. Not real user data.",
+  "_note": "Example only. Built by `python3 -m tools.personal_context --save` from the SYNTHETIC Maya persona (60 days, fictional). Her old-style nudge answers are replayed as the closest Team-9 rule; her reflection answers are made up for the demo. Not real user data.",
   "schema_version": "0.1",
   "user_id": "cyt-p01-maya",
   "created": "2026-10-06",
@@ -363,7 +363,12 @@
       "tip_id": "tip_26",
       "tip_label": "If stress has you reaching for a snack, then first breathe s",
       "shown_count": 2,
+      "shown_dates": [
+        "2026-10-07",
+        "2026-11-16"
+      ],
       "picked_count": 2,
+      "tried_count": 0,
       "skip_count_since_last_pick": 0,
       "thumbs_down_in_a_row": 0,
       "picks": [
@@ -381,13 +386,14 @@
       "ratings": [
         {
           "cycle_number": 4,
-          "rating": "up"
+          "rating": "helpful"
         },
         {
           "cycle_number": 5,
-          "rating": "up"
+          "rating": "helpful"
         }
       ],
+      "last_rating": "helpful",
       "weight": 1.2,
       "retired_until_cycle": null,
       "retirement_count": 0,
@@ -395,7 +401,7 @@
       "source": "user",
       "status": "confirmed",
       "created": "2026-10-07",
-      "last_confirmed": "2026-11-16",
+      "last_confirmed": "2026-11-25",
       "review_by": null
     },
     {
@@ -403,16 +409,26 @@
       "tip_id": "tip_25",
       "tip_label": "If stress has you reaching for a snack, then pick [one you e",
       "shown_count": 1,
+      "shown_dates": [
+        "2026-10-07"
+      ],
       "picked_count": 0,
-      "skip_count_since_last_pick": 1,
+      "tried_count": 1,
+      "skip_count_since_last_pick": 0,
       "thumbs_down_in_a_row": 0,
       "picks": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "cycle_number": 4,
+          "rating": "neutral"
+        }
+      ],
+      "last_rating": "neutral",
       "weight": 0.45,
       "retired_until_cycle": null,
       "retirement_count": 0,
       "phase": "any",
-      "source": "literature",
+      "source": "user",
       "status": "pending",
       "created": "2026-10-07",
       "last_confirmed": null,
@@ -420,30 +436,72 @@
     },
     {
       "id": "TH-003",
+      "tip_id": "own:UR-001",
+      "tip_label": "a warm bath and a podcast",
+      "shown_count": 0,
+      "shown_dates": [],
+      "picked_count": 0,
+      "tried_count": 0,
+      "skip_count_since_last_pick": 0,
+      "thumbs_down_in_a_row": 0,
+      "picks": [],
+      "ratings": [
+        {
+          "cycle_number": 4,
+          "rating": "helpful"
+        }
+      ],
+      "last_rating": "helpful",
+      "weight": 0.7,
+      "retired_until_cycle": null,
+      "retirement_count": 0,
+      "phase": "any",
+      "source": "user",
+      "status": "confirmed",
+      "created": "2026-10-28",
+      "last_confirmed": "2026-10-28",
+      "review_by": null
+    },
+    {
+      "id": "TH-004",
       "tip_id": "tip_28",
       "tip_label": "If stress has you heading for the kitchen, then take a 10-mi",
       "shown_count": 1,
+      "shown_dates": [
+        "2026-11-16"
+      ],
       "picked_count": 0,
-      "skip_count_since_last_pick": 1,
+      "tried_count": 1,
+      "skip_count_since_last_pick": 0,
       "thumbs_down_in_a_row": 0,
       "picks": [],
-      "ratings": [],
+      "ratings": [
+        {
+          "cycle_number": 5,
+          "rating": "neutral"
+        }
+      ],
+      "last_rating": "neutral",
       "weight": 0.45,
       "retired_until_cycle": null,
       "retirement_count": 0,
       "phase": "any",
-      "source": "literature",
+      "source": "user",
       "status": "pending",
       "created": "2026-11-16",
       "last_confirmed": null,
       "review_by": null
     },
     {
-      "id": "TH-004",
+      "id": "TH-005",
       "tip_id": "tip_08",
       "tip_label": "Try 10 minutes of gentle stretching today, stopping if anyth",
       "shown_count": 1,
+      "shown_dates": [
+        "2026-11-25"
+      ],
       "picked_count": 1,
+      "tried_count": 0,
       "skip_count_since_last_pick": 0,
       "thumbs_down_in_a_row": 0,
       "picks": [
@@ -454,6 +512,7 @@
         }
       ],
       "ratings": [],
+      "last_rating": null,
       "weight": 0.7,
       "retired_until_cycle": null,
       "retirement_count": 0,
@@ -465,15 +524,20 @@
       "review_by": null
     },
     {
-      "id": "TH-005",
+      "id": "TH-006",
       "tip_id": "tip_09",
       "tip_label": "Between periods, plan three 45-minute exercise sessions a we",
       "shown_count": 1,
+      "shown_dates": [
+        "2026-11-25"
+      ],
       "picked_count": 0,
+      "tried_count": 0,
       "skip_count_since_last_pick": 1,
       "thumbs_down_in_a_row": 0,
       "picks": [],
       "ratings": [],
+      "last_rating": null,
       "weight": 0.55,
       "retired_until_cycle": null,
       "retirement_count": 0,
@@ -491,13 +555,13 @@
       "type": "own_tip",
       "description": "a warm bath and a podcast",
       "linked_lit_id": null,
-      "times_mentioned": 2,
+      "times_mentioned": 1,
       "needs": [],
       "phase": "any",
       "source": "user",
       "status": "confirmed",
       "created": "2026-10-28",
-      "last_confirmed": "2026-11-25",
+      "last_confirmed": "2026-10-28",
       "review_by": "2027-04-14"
     }
   ],
@@ -506,11 +570,19 @@
       "cycle_number": 4,
       "date": "2026-10-28",
       "completed": true,
+      "cycle_rating": 4,
       "tip_ratings_given": [
         {
           "tip_id": "tip_26",
-          "rating": "up"
+          "rating": "helpful"
+        },
+        {
+          "tip_id": "tip_25",
+          "rating": "neutral"
         }
+      ],
+      "tips_tried": [
+        "tip_25"
       ],
       "pattern_levels_given": [],
       "new_user_items": [
@@ -524,16 +596,22 @@
       "cycle_number": 5,
       "date": "2026-11-25",
       "completed": true,
+      "cycle_rating": 4,
       "tip_ratings_given": [
         {
           "tip_id": "tip_26",
-          "rating": "up"
+          "rating": "helpful"
+        },
+        {
+          "tip_id": "tip_28",
+          "rating": "neutral"
         }
       ],
-      "pattern_levels_given": [],
-      "new_user_items": [
-        "UR-001"
+      "tips_tried": [
+        "tip_28"
       ],
+      "pattern_levels_given": [],
+      "new_user_items": [],
       "summary_shown": "Here's what I learned. Still true?",
       "user_edits": [],
       "stress_overall": null
@@ -566,14 +644,6 @@
     },
     {
       "date": "2026-10-28",
-      "section": "tip_history",
-      "entry_id": "TH-001",
-      "change": "rated up",
-      "trigger": "reflection",
-      "gr_version": "0.1-draft"
-    },
-    {
-      "date": "2026-10-28",
       "section": "user_reported",
       "entry_id": "UR-001",
       "change": "new own_tip",
@@ -582,9 +652,41 @@
     },
     {
       "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-002",
+      "change": "tried tip_25 without picking it",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-001",
+      "change": "rated helpful",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-002",
+      "change": "rated neutral",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
       "section": "reflection_log",
       "entry_id": null,
       "change": "reflection for cycle 4",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-10-28",
+      "section": "tip_history",
+      "entry_id": "TH-003",
+      "change": "rated helpful",
       "trigger": "reflection",
       "gr_version": "0.1-draft"
     },
@@ -599,7 +701,7 @@
     {
       "date": "2026-11-16",
       "section": "tip_history",
-      "entry_id": "TH-003",
+      "entry_id": "TH-004",
       "change": "skipped tip_28",
       "trigger": "check_in",
       "gr_version": "0.1-draft"
@@ -607,8 +709,24 @@
     {
       "date": "2026-11-25",
       "section": "tip_history",
+      "entry_id": "TH-004",
+      "change": "tried tip_28 without picking it",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-25",
+      "section": "tip_history",
       "entry_id": "TH-001",
-      "change": "rated up",
+      "change": "rated helpful",
+      "trigger": "reflection",
+      "gr_version": "0.1-draft"
+    },
+    {
+      "date": "2026-11-25",
+      "section": "tip_history",
+      "entry_id": "TH-004",
+      "change": "rated neutral",
       "trigger": "reflection",
       "gr_version": "0.1-draft"
     },
@@ -623,7 +741,7 @@
     {
       "date": "2026-11-25",
       "section": "tip_history",
-      "entry_id": "TH-004",
+      "entry_id": "TH-005",
       "change": "picked tip_08",
       "trigger": "check_in",
       "gr_version": "0.1-draft"
@@ -631,7 +749,7 @@
     {
       "date": "2026-11-25",
       "section": "tip_history",
-      "entry_id": "TH-005",
+      "entry_id": "TH-006",
       "change": "skipped tip_09",
       "trigger": "check_in",
       "gr_version": "0.1-draft"

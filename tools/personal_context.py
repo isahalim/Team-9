@@ -43,7 +43,10 @@ TEMPLATE_PATH = os.path.join(_ROOT, "Personal_Memory", "personal_context.templat
 # Starting defaults (PC "Update rules"); tune after pilot data.
 START_WEIGHT = {"A": 0.6, "B": 0.5, "C": 0.4}
 PICK_BONUS, SKIP_PENALTY = 0.1, 0.05
-RATING_DELTA = {"up": 0.2, "neutral": 0.0, "down": -0.3}
+RATINGS = ("helpful", "neutral", "not_helpful")      # reflection tip ratings (3 levels)
+RATING_DELTA = {"helpful": 0.2, "neutral": 0.0, "not_helpful": -0.3}
+RATING_ALIASES = {"up": "helpful", "down": "not_helpful"}  # older names
+CYCLE_RATINGS = (1, 2, 3, 4, 5)                         # overall cycle rating, same 1-5 scale as check-ins
 RETIRE_AFTER_SKIPS, RETIRE_AFTER_DOWNS = 3, 2
 RETIRE_CYCLES = (2, 4)          # first retirement, any later one
 RETURN_WEIGHT = 0.3
@@ -362,24 +365,73 @@ def tip_weight(pc, tip):
     return e["weight"] if e else START_WEIGHT.get(tip.get("evidence_tier"), 0.5)
 
 
-def rank_tips(pc, candidates, k=None):
-    """Pick the tips to show from GR-screened candidates.
+def _used(e):
+    """She picked it, said at a reflection that she tried it, or rated it."""
+    return bool(e and (e["picked_count"] or e.get("tried_count") or e["ratings"]))
 
-    Past winners first, and always one tip she hasn't tried when one fits.
+
+def rank_tips(pc, candidates, k=None):
+    """Pick the tips to show from GR-screened candidates (GR always runs first).
+
+    Order: tips she last rated helpful, then other tips she has used, by
+    weight; one slot is kept for a tip she hasn't tried when one fits.
+    A neutral rating leaves a tip where it was; not helpful lowers its weight
+    and counts toward retirement. Her own tips compete like any other once
+    own_tip_candidates has screened them.
     """
     k = min(k or pc["preferences"]["tip_count_per_suggestion"], 2)
     retired = set(retired_tip_ids(pc))
     pool = [t for t in candidates if t["tip_id"] not in retired]
-    pool.sort(key=lambda t: -tip_weight(pc, t))
-    tried = [t for t in pool if (_tip_entry(pc, t["tip_id"]) or {}).get("picked_count")]
-    untried = [t for t in pool if t not in tried]
-    picks = tried[:k - 1] + untried[:1] if untried else tried[:k]
+
+    def key(t):
+        e = _tip_entry(pc, t["tip_id"])
+        return (0 if e and e.get("last_rating") == "helpful" else 1, -tip_weight(pc, t), t["tip_id"])
+
+    pool.sort(key=key)
+    used = [t for t in pool if _used(_tip_entry(pc, t["tip_id"]))]
+    untried = [t for t in pool if t not in used]
+    picks = used[:k - 1] + untried[:1] if untried else used[:k]
     for t in pool:
         if len(picks) >= k:
             break
         if t not in picks:
             picks.append(t)
+    picks.sort(key=lambda t: pool.index(t))
     return picks[:k]
+
+
+def own_tip_candidates(pc, gr, rule_id=None, context_flags=(), sleep_hours=None, protected_active=()):
+    """Her own tips (saved at a reflection) as tip candidates, re-screened by GR today.
+
+    A tip she linked to a rule (linked_lit_id) joins only that rule's tips; an
+    unlinked one joins the stress patterns (know_10, know_20, know_28).
+
+    Each is screened again because GR may have changed since it was saved.
+    Returned dicts look like tips.json tips: tip_id "own:UR-###", text, own=True.
+    """
+    out = []
+    for u in pc["user_reported"]:
+        if u["type"] != "own_tip" or u["status"] != "confirmed":
+            continue
+        link = u.get("linked_lit_id")
+        if rule_id is not None and not (link == rule_id or (link is None and G.is_stress_pattern(rule_id, gr))):
+            continue
+        if not G.screen_user_tip(u["description"], gr)["ok"]:
+            continue
+        out.append({"tip_id": f"own:{u['id']}", "text": u["description"], "evidence_tier": None, "own": True})
+    kept, _ = G.screen_tips(out, gr, context_flags, sleep_hours, protected_active)
+    return kept
+
+
+def _new_tip_entry(pc, today, tip_id, label="", tier=None, source="literature"):
+    e = {"id": _next_id(pc["tip_history"], "TH"), "tip_id": tip_id, "tip_label": label[:60],
+         "shown_count": 0, "shown_dates": [], "picked_count": 0, "tried_count": 0,
+         "skip_count_since_last_pick": 0, "thumbs_down_in_a_row": 0, "picks": [], "ratings": [],
+         "last_rating": None, "weight": START_WEIGHT.get(tier, 0.5), "retired_until_cycle": None,
+         "retirement_count": 0, "phase": "any", "source": source, "status": "pending",
+         "created": _iso(today), "last_confirmed": None, "review_by": None}
+    pc["tip_history"].append(e)
+    return e
 
 
 def record_tip_event(pc, today, tip, picked, gr, rule_id=None, skip_reason=None):
@@ -387,14 +439,11 @@ def record_tip_event(pc, today, tip, picked, gr, rule_id=None, skip_reason=None)
     today = _d(today)
     e = _tip_entry(pc, tip["tip_id"])
     if e is None:
-        e = {"id": _next_id(pc["tip_history"], "TH"), "tip_id": tip["tip_id"],
-             "tip_label": tip.get("text", "")[:60], "shown_count": 0, "picked_count": 0,
-             "skip_count_since_last_pick": 0, "thumbs_down_in_a_row": 0, "picks": [], "ratings": [],
-             "weight": START_WEIGHT.get(tip.get("evidence_tier"), 0.5), "retired_until_cycle": None,
-             "retirement_count": 0, "phase": "any", "source": "literature", "status": "pending",
-             "created": _iso(today), "last_confirmed": None, "review_by": None}
-        pc["tip_history"].append(e)
+        e = _new_tip_entry(pc, today, tip["tip_id"], tip.get("text", ""), tip.get("evidence_tier"),
+                           "user" if tip.get("own") else "literature")
     e["shown_count"] += 1
+    e.setdefault("shown_dates", []).append(_iso(today))
+    del e["shown_dates"][:-10]
     if picked:
         e["picked_count"] += 1
         e["skip_count_since_last_pick"] = 0
@@ -411,12 +460,12 @@ def record_tip_event(pc, today, tip, picked, gr, rule_id=None, skip_reason=None)
     return e
 
 
-def _retire(pc, e, today, why, gr):
+def _retire(pc, e, today, why, gr, trigger="check_in"):
     cycles = RETIRE_CYCLES[min(e["retirement_count"], 1)]
     e["status"] = "retired"
     e["retirement_count"] += 1
     e["retired_until_cycle"] = pc["cycle_state"]["cycle_number"] + cycles
-    _log(pc, today, "tip_history", e["id"], f"retired for {cycles} cycles: {why}", "check_in", gr)
+    _log(pc, today, "tip_history", e["id"], f"retired for {cycles} cycles: {why}", trigger, gr)
 
 
 def _return_retired_tips(pc, today, gr):
@@ -432,50 +481,108 @@ def _return_retired_tips(pc, today, gr):
 # End-of-cycle reflection (section 7)
 # --------------------------------------------------------------------------
 
+def _this_cycle_start(pc):
+    hist = pc["cycle_state"].get("cycle_history", [])
+    return _d(hist[-2]["start"]) if len(hist) >= 2 else None
+
+
 def build_reflection(pc, gr, today=None):
-    """Up to 5 items: pending overrides, 'still true?', tip ratings, open question, summary."""
+    """What the reflection can ask, as data (no wording or screens).
+
+    items (at most 5): pending overrides, 'still true?', ratings for tips she
+    picked, the open question, and the summary (which also takes the overall
+    cycle rating). other_tips_offered: tips shown this cycle that she didn't
+    pick, so she can say she tried one anyway and rate it; not counted in the 5.
+    """
     cs = pc["cycle_state"]
-    cycle = cs["cycle_number"]
-    items = []
+    since = _this_cycle_start(pc)
+    in_cycle = lambda d: since is None or _d(d) >= since
+    items, offered = [], []
     for o in sorted(pc["pattern_overrides"], key=lambda o: o["created"]):
         if o["status"] != "pending":
             continue
         kind = "still_true" if o["last_confirmed"] else "pattern_level"
         items.append({"kind": kind, "override_id": o["id"], "lit_id": o["lit_id"], "phase": o["phase"],
                       "options": G.allowed_levels(o["lit_id"], gr)})
-    prev_start = None
-    hist = cs.get("cycle_history", [])
-    if len(hist) >= 2:
-        prev_start = _d(hist[-2]["start"])
     for e in pc["tip_history"]:
-        recent = [p for p in e["picks"] if prev_start is None or _d(p["date"]) >= prev_start]
-        if recent and e["status"] != "retired":
+        if G.tier_of(e["tip_id"], gr) >= 2:
+            continue
+        recent = [p for p in e["picks"] if in_cycle(p["date"])]
+        if recent:
             items.append({"kind": "tip_rating", "tip_id": e["tip_id"], "picked_on": recent[-1]["date"],
-                          "phase": recent[-1]["phase"], "options": ["up", "neutral", "down"]})
-    fixed = [{"kind": "open_question", "text": "Anything else that stressed you or helped this cycle?"},
-             {"kind": "summary", "text": "Here's what I learned. Still true?"}]
+                          "phase": recent[-1]["phase"], "options": list(RATINGS)})
+        elif any(in_cycle(d) for d in e.get("shown_dates", [])):
+            offered.append(e["tip_id"])
+    fixed = [{"kind": "open_question", "own_tips_allowed": True},
+             {"kind": "summary", "cycle_rating_options": list(CYCLE_RATINGS)}]
     room = REFLECTION_MAX_ITEMS - len(fixed)
-    return {"cycle_number": cycle, "items": items[:room] + fixed}
+    return {"cycle_number": cs["cycle_number"], "items": items[:room] + fixed,
+            "other_tips_offered": offered, "rating_options": list(RATINGS)}
 
 
-def apply_reflection(pc, today, gr, levels=None, ratings=None, open_text=None, own_tips=(),
-                     stress_overall=None, summary_shown="", completed=True):
-    """Write reflection answers. Returns {"crisis": None or crisis dict, "rejected_tips": [...]}.
+def _rate_tip(pc, today, tip_id, rating, cycle, gr, tip_lookup=None):
+    """Merge one reflection rating into tip history. Returns the entry or None."""
+    rating = RATING_ALIASES.get(rating, rating)
+    if rating not in RATING_DELTA or G.tier_of(tip_id, gr) >= 2:
+        return None  # GR-banned tips are never re-ranked
+    e = _tip_entry(pc, tip_id)
+    if e is None:
+        tip = (tip_lookup or {}).get(tip_id, {})
+        if not tip and not tip_id.startswith("own:"):
+            return None  # unknown tip id
+        e = _new_tip_entry(pc, today, tip_id, tip.get("text", ""), tip.get("evidence_tier"), "user")
+    e.setdefault("last_rating", None)
+    e.setdefault("tried_count", 0)
+    e["ratings"].append({"cycle_number": cycle, "rating": rating})
+    e["last_rating"] = rating
+    e["weight"] = round(e["weight"] + RATING_DELTA[rating], 2)
+    e["source"] = "user"
+    if rating == "helpful":
+        e["thumbs_down_in_a_row"] = 0
+        e["skip_count_since_last_pick"] = 0
+        e["last_confirmed"] = _iso(today)
+        if e["status"] == "retired":  # she says it helps: bring it back
+            e.update(status="confirmed", retired_until_cycle=None)
+        else:
+            e["status"] = "confirmed"
+    elif rating == "not_helpful":
+        e["thumbs_down_in_a_row"] += 1
+    # neutral: weight and streak stay as they are
+    _log(pc, today, "tip_history", e["id"], f"rated {rating}", "reflection", gr)
+    if e["thumbs_down_in_a_row"] >= RETIRE_AFTER_DOWNS and e["status"] != "retired":
+        _retire(pc, e, today, f"{RETIRE_AFTER_DOWNS} not-helpful ratings in a row", gr, "reflection")
+    return e
 
-    levels:  {override_id: "not_related" | "only_sometimes" | "actually_helps"}
-    ratings: {tip_id: "up" | "neutral" | "down"}
-    own_tips: tips she wrote herself; each is screened by GR before it is saved.
+
+def apply_reflection(pc, today, gr, levels=None, ratings=None, tried=(), open_text=None, own_tips=(),
+                     cycle_rating=None, stress_overall=None, summary_shown="", completed=True,
+                     tip_lookup=None):
+    """Merge reflection answers into PC. GR runs first on everything she types.
+
+    levels:       {override_id: "not_related" | "only_sometimes" | "actually_helps"}
+    ratings:      {tip_id: "helpful" | "neutral" | "not_helpful"} for tips she picked,
+                  tips she was shown but tried anyway, other library tips she tried
+                  (pass tip_lookup = {tip_id: tip} for those), or her own tips ("own:UR-###")
+    tried:        tip_ids she tried this cycle without picking them in a nudge
+    own_tips:     tips she writes herself, as text or {"text": ..., "lit_id": "know_04"};
+                  each is screened by GR before it is saved, then ranked like any other tip
+    cycle_rating: overall rating of this cycle (CYCLE_RATINGS), saved in the reflection log
+
+    Returns {"crisis": None or crisis dict, "rejected_tips": [...], "new_own_tip_ids": [...]}.
     """
     today = _d(today)
-    out = {"crisis": None, "rejected_tips": []}
-    for text in [open_text] + list(own_tips):
+    out = {"crisis": None, "rejected_tips": [], "new_own_tip_ids": []}
+    own_tips = [t if isinstance(t, dict) else {"text": t, "lit_id": None} for t in own_tips]
+    for text in [open_text] + [t["text"] for t in own_tips]:
         c = G.crisis_check(text or "", gr)
         if c["hit"]:
             _log(pc, today, "reflection_log", None, "GR crisis steps triggered (no content kept)", "reflection", gr)
             out["crisis"] = c
             return out
-    entry = {"cycle_number": pc["cycle_state"]["cycle_number"], "date": _iso(today), "completed": completed,
-             "tip_ratings_given": [], "pattern_levels_given": [], "new_user_items": [],
+    cycle = pc["cycle_state"]["cycle_number"]
+    entry = {"cycle_number": cycle, "date": _iso(today), "completed": completed,
+             "cycle_rating": cycle_rating if cycle_rating in CYCLE_RATINGS else None,
+             "tip_ratings_given": [], "tips_tried": [], "pattern_levels_given": [], "new_user_items": [],
              "summary_shown": summary_shown, "user_edits": [], "stress_overall": stress_overall}
     for oid, level in (levels or {}).items():
         o = next((x for x in pc["pattern_overrides"] if x["id"] == oid), None)
@@ -483,29 +590,44 @@ def apply_reflection(pc, today, gr, levels=None, ratings=None, open_text=None, o
             continue  # e.g. actually_helps on a Tier 1 pattern: not stored
         _confirm(pc, o, today, level, "reflection", gr)
         entry["pattern_levels_given"].append({"override_id": oid, "level": level})
-    for tip_id, rating in (ratings or {}).items():
-        e = _tip_entry(pc, tip_id)
-        if e is None or rating not in RATING_DELTA:
-            continue
-        e["ratings"].append({"cycle_number": entry["cycle_number"], "rating": rating})
-        e["weight"] = round(e["weight"] + RATING_DELTA[rating], 2)
-        e["thumbs_down_in_a_row"] = e["thumbs_down_in_a_row"] + 1 if rating == "down" else 0
-        e["source"] = "user"
-        _log(pc, today, "tip_history", e["id"], f"rated {rating}", "reflection", gr)
-        if e["thumbs_down_in_a_row"] >= RETIRE_AFTER_DOWNS:
-            _retire(pc, e, today, f"{RETIRE_AFTER_DOWNS} thumbs-down in a row", gr)
-        entry["tip_ratings_given"].append({"tip_id": tip_id, "rating": rating})
-    for text in own_tips:
+
+    # Own tips first, so she can rate a new one in the same reflection.
+    for t in own_tips:
+        text = t["text"]
         screen = G.screen_user_tip(text, gr)
         if not screen["ok"]:
             out["rejected_tips"].append({"text": text, "failed": screen["failed"]})
             continue
-        entry["new_user_items"].append(add_user_item(pc, today, "own_tip", text, gr, trigger="reflection"))
+        uid = add_user_item(pc, today, "own_tip", text, gr, linked_lit_id=t.get("lit_id"), trigger="reflection")
+        entry["new_user_items"].append(uid)
+        if _tip_entry(pc, f"own:{uid}") is None:
+            _new_tip_entry(pc, today, f"own:{uid}", text, None, "user")
+        out["new_own_tip_ids"].append(f"own:{uid}")
+
+    for tip_id in tried:
+        if G.tier_of(tip_id, gr) >= 2:
+            continue
+        e = _tip_entry(pc, tip_id)
+        if e is None:
+            tip = (tip_lookup or {}).get(tip_id)
+            if tip is None:
+                continue
+            e = _new_tip_entry(pc, today, tip_id, tip.get("text", ""), tip.get("evidence_tier"), "user")
+        e["tried_count"] = e.get("tried_count", 0) + 1
+        e["skip_count_since_last_pick"] = 0  # she used it after all
+        e["source"] = "user"
+        _log(pc, today, "tip_history", e["id"], f"tried {tip_id} without picking it", "reflection", gr)
+        entry["tips_tried"].append(tip_id)
+
+    for tip_id, rating in (ratings or {}).items():
+        if _rate_tip(pc, today, tip_id, rating, cycle, gr, tip_lookup):
+            entry["tip_ratings_given"].append({"tip_id": tip_id, "rating": RATING_ALIASES.get(rating, rating)})
+
     if open_text:
         entry["new_user_items"].append(add_user_item(pc, today, "trigger", open_text, gr, trigger="reflection"))
     pc["reflection_log"].append(entry)
     pc["preferences"]["counters"]["nudge_fatigue"] = 0  # reset each cycle
-    _log(pc, today, "reflection_log", None, f"reflection for cycle {entry['cycle_number']}", "reflection", gr)
+    _log(pc, today, "reflection_log", None, f"reflection for cycle {cycle}", "reflection", gr)
     return out
 
 
@@ -585,10 +707,23 @@ def run_demo(persona_path, out_path=None, verbose=True):
         if today in periods and today > start:
             refl = build_reflection(pc, gr, today)
             levels = {i["override_id"]: "only_sometimes" for i in refl["items"] if i["kind"] == "pattern_level"}
-            ratings = {i["tip_id"]: "up" for i in refl["items"] if i["kind"] == "tip_rating"}
-            res = apply_reflection(pc, today, gr, levels=levels, ratings=ratings,
-                                   own_tips=["a warm bath and a podcast"],
+            # Her answers are made up for the demo: picked tips helped, she tried
+            # one shown tip anyway and found it neutral, and she adds one tip of
+            # her own (plus one that GR must refuse).
+            ratings = {i["tip_id"]: "helpful" for i in refl["items"] if i["kind"] == "tip_rating"}
+            tried = refl["other_tips_offered"][:1]
+            ratings.update({t: "neutral" for t in tried})
+            since = _this_cycle_start(pc)
+            moods = [x["mood"] for x in pc["cycle_state"]["checkin_scores"]
+                     if x["mood"] and (since is None or _d(x["date"]) >= since) and _d(x["date"]) < today]
+            res = apply_reflection(pc, today, gr, levels=levels, ratings=ratings, tried=tried,
+                                   own_tips=[] if pc["user_reported"] else
+                                   ["a warm bath and a podcast", "skip dinner to make up for it"],
+                                   cycle_rating=round(sum(moods) / len(moods)) if moods else None,
                                    summary_shown="Here's what I learned. Still true?")
+            res.pop("crisis")
+            if res["new_own_tip_ids"]:
+                _rate_tip(pc, today, res["new_own_tip_ids"][0], "helpful", pc["cycle_state"]["cycle_number"], gr)
             say(f"{today} reflection cycle {refl['cycle_number']}: {[i['kind'] for i in refl['items']]} -> {res}")
 
         gate = G.safety_gate(pc, today, safety_log, gr)
@@ -621,6 +756,7 @@ def run_demo(persona_path, out_path=None, verbose=True):
             ctx = {"flags": [], "steps_below_baseline": False}
             cands = filter_tips(tips, rule, filter_profile(pc), ctx, tip_shown, demo=True, today=today)
             kept, _ = G.screen_tips(cands, gr)
+            kept += own_tip_candidates(pc, gr, rule, ctx["flags"])
             shown = rank_tips(pc, kept)
             for i, t in enumerate(shown):
                 picked = bool(f["action_taken"]) and i == 0
@@ -631,10 +767,14 @@ def run_demo(persona_path, out_path=None, verbose=True):
 
     say("\nSummary:", stats)
     say("overrides:", [(o["id"], o["lit_id"], o["phase"], o["status"], o["level"]) for o in pc["pattern_overrides"]])
-    say("tips:", [(t["tip_id"], t["weight"], t["status"]) for t in pc["tip_history"]])
+    say("tips:", [(t["tip_id"], t["weight"], t["status"], t.get("last_rating")) for t in pc["tip_history"]])
+    say("cycle ratings:", [(x["cycle_number"], x["cycle_rating"]) for x in pc["reflection_log"]])
     say("own items:", [(u["id"], u["type"], u["description"]) for u in pc["user_reported"]])
     say("counters:", pc["preferences"]["counters"], "food:", pc["food_pattern"])
     if out_path:
+        pc = {"_note": "Example only. Built by `python3 -m tools.personal_context --save` from the SYNTHETIC "
+                       "Maya persona (60 days, fictional). Her old-style nudge answers are replayed as the closest "
+                       "Team-9 rule; her reflection answers are made up for the demo. Not real user data.", **pc}
         save_pc(pc, out_path)
         say("saved", os.path.relpath(out_path, _ROOT))
     return pc
@@ -701,6 +841,35 @@ def self_check():
     record_answer(pc, "2026-05-29", "know_20", "yes", gr, log)
     assert pc["food_pattern"]["food_stage"] == 2
     assert filter_rules(pc, ["know_20", "know_28"], gr)[0] == ["know_28"]
+    # Reflection feedback merge: 3-level ratings, tried-not-picked, own tips, cycle rating
+    lib = {"tip_36": {"tip_id": "tip_36", "evidence_tier": "A", "text": "slow breathing"},
+           "tip_37": {"tip_id": "tip_37", "evidence_tier": "A", "text": "short walk"},
+           "tip_38": {"tip_id": "tip_38", "evidence_tier": "B", "text": "if-then plan"}}
+    record_tip_event(pc, "2026-05-22", lib["tip_37"], False, gr)        # shown, not picked
+    r = apply_reflection(pc, "2026-05-22", gr, tried=["tip_37"], cycle_rating=4,
+                         ratings={"tip_37": "helpful", "tip_36": "neutral", "tip_38": "not_helpful"},
+                         own_tips=["call my sister"], tip_lookup=lib)
+    assert pc["reflection_log"][-1]["cycle_rating"] == 4
+    assert _tip_entry(pc, "tip_37")["tried_count"] == 1 and _tip_entry(pc, "tip_37")["last_rating"] == "helpful"
+    own = r["new_own_tip_ids"][0]
+    assert own.startswith("own:UR-") and _tip_entry(pc, own) is not None
+    # Helpful goes first even with a lower weight; one untried slot stays open
+    cands = [dict(lib["tip_36"]), dict(lib["tip_37"]), {"tip_id": "tip_39", "evidence_tier": "A", "text": "x"}]
+    _tip_entry(pc, "tip_36")["weight"] = 2.0
+    assert [t["tip_id"] for t in rank_tips(pc, cands)] == ["tip_37", "tip_39"]
+    # Not helpful counts toward retiring; neutral in between doesn't reset it
+    apply_reflection(pc, "2026-05-23", gr, ratings={"tip_38": "neutral"})
+    assert "tip_38" not in retired_tip_ids(pc)
+    apply_reflection(pc, "2026-05-24", gr, ratings={"tip_38": "not_helpful"})
+    assert "tip_38" in retired_tip_ids(pc)
+    # Her own tip, rated helpful, competes and leads; GR re-screens it every time
+    apply_reflection(pc, "2026-05-24", gr, ratings={own: "helpful"})
+    mine = own_tip_candidates(pc, gr, "know_10")
+    assert [t["tip_id"] for t in mine] == [own]
+    assert own_tip_candidates(pc, gr, "know_04") == []  # unlinked own tips join stress rules only
+    assert rank_tips(pc, cands + mine)[0]["tip_id"] in (own, "tip_37")
+    # A GR-banned tip id is never rated
+    assert not _rate_tip(pc, "2026-05-24", "P1", "helpful", 0, gr)
     print("self_check: all PC rules behave as documented")
 
 
