@@ -1,5 +1,5 @@
 {
-  "name": "CycleTune agent reasoning rules",
+  "name": "domain knowledge for reasoning agent",
   "version": "2.0-draft",
   "date": "2026-12-05",
   "how_to_verify": "expert_annotation = y means the expert rated every source paper (accuracy and relevance are shown in source_papers). After reviewing a rule, set expert_verified to y; leave n if it still needs review or a change.",
