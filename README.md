@@ -1,6 +1,6 @@
-# CycleTune
+# Flowy
 
-CycleTune helps women become more aware of their own menstrual health and take care of themselves through the cycle. It reads data she already produces, notices patterns that line up with her cycle, and offers a small, evidence-based suggestion at the right moment.
+Flowy helps women become more aware of their own menstrual health and take care of themselves through the cycle. It reads data she already produces, notices patterns that line up with her cycle, and offers a small, evidence-based suggestion at the right moment.
 
 > CycleTune does not diagnose or treat any condition. When a pattern looks like something a clinician should see, it suggests talking to one.
 
