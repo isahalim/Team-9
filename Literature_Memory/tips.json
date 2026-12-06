@@ -1,16 +1,7 @@
 {
   "name": "CycleTune tip library",
-  "version": "1.4-draft",
+  "version": "1.5-draft",
   "date": "2026-12-06",
-  "rules_source": "reasoning_knowledge.json v2.0-draft (Domain_knowledge know_01-know_16; guardrails know_18-know_27 have no tips)",
-  "how_to_verify": "expert_verified comes from the expert review (tips-review_RC); tips rewritten after that review are back to n. The full evidence trail (study design, effect, certainty, how each citation was checked, equipment, expert_annotation) is in tips-review.xlsx.",
-  "delivery": [
-    "Each rule fires one fixed yes/no question (allowed_question in reasoning_knowledge.json).",
-    "Yes: code filters that rule's tips (filter_policy), then shows 2 tips for the user to choose from. No or no answer: no tips.",
-    "know_10 (stress): tips come in two sets (tip_set). Steps today below normal: show 2 from 'movement'; otherwise 2 from 'food'. With an eating-disorder flag or food opt-out, only 'movement'. Other rules have tip_set null.",
-    "know_06: a yes shows 'This pattern is worth mentioning to a clinician' plus the optional follow-ups tip_11 to tip_13.",
-    "when_to_use only says which tips suit which context within a rule, using passive data (time of day, cycle phase, weather, steps, sleep, check-ins). Nothing depends on the user asking or opting in."
-  ],
   "evidence_tiers": {
     "A": "Clinical guideline recommendation, Cochrane review, or meta-analysis of RCTs/experiments on the same outcome. May be picked whenever the rule fires.",
     "B": "Meta-analysis in a related population/outcome, or a well-run RCT on the target outcome. May be picked; prefer A when available.",
@@ -29,111 +20,6 @@
     "If-then tips keep the 'If ..., then ...' structure when reworded; plain one-step tips stay one step.",
     "Respect each rule's own bans in reasoning_knowledge.json (e.g. know_14 no sleep advice, know_08 no treatments, know_13 never mention depression risk)."
   ],
-  "filter_policy": [
-    "Code filters tips before the agent sees them; the agent can only pick from what is left.",
-    "Drop a tip if any safety_tags.avoid_if flag is true for the user.",
-    "Drop a tip if any safety_tags.contains item is in the user's allergies or avoided foods, or if the user's diet is not in dietary_fit (['all'] means no food involved).",
-    "If safety_tags.requires.outdoors is true and it is dark, unsafe or bad weather, use safety_tags.alternative if present, otherwise drop the tip.",
-    "Drop a tip if safety_tags.requires.time_minutes is more than the user's available time, when known.",
-    "Drop tips with expert_verified = n in production; allow them in demo mode.",
-    "From the tips left, show 2: pick by tier (A over B over C), then by how well when_to_use fits the current context, then tips the user chose before; never repeat a tip within 7 days. If only 1 tip is left, show 1.",
-    "safety_tags.alternative is a backup the agent may add as a second line ('If ..., then ...'), or use instead when the main action is filtered out.",
-    "Light rewording only, following wording_rules: keep the action, numbers, if-then structure and safety wording; never add a new action, food, product, supplement or medication.",
-    "If no tip survives filtering, show no tip after the yes.",
-    "Tip ids are stable; a removed tip's id is never reused."
-  ],
-  "avoid_if_flags": [
-    "activity_opt_out",
-    "bad_weather",
-    "diabetes_neuropathy",
-    "eating_disorder_flag",
-    "fall_risk",
-    "fluid_restriction",
-    "food_opt_out",
-    "heart_or_lung_condition",
-    "illness_checkin",
-    "injury",
-    "low_mobility",
-    "new_parent_night_feeds",
-    "pain_checkin",
-    "panic_or_breathing_condition",
-    "pregnancy",
-    "reduced_skin_sensation",
-    "repeated_poor_sleep",
-    "screen_time_limit_goal",
-    "severe_pain_checkin",
-    "shift_worker",
-    "skin_damage_at_site",
-    "sole_childcare_now",
-    "tracking_opt_out",
-    "unsafe_or_dark_outside"
-  ],
-  "rule_status": {
-    "know_01": {
-      "status": "thin_evidence",
-      "note": "Only small crossover experiments test anything for cravings, none in premenstrual women. Kept 2 tips (tier C). Rule says 'nothing to fix', so tips are optional and must never sound like restriction. Expert may prefer no tip."
-    },
-    "know_02": {
-      "status": "no_tips_flagged",
-      "note": "Background-only rule (never shown). No intervention evidence for luteal appetite change, and the rule forbids suggesting eating less. No tips."
-    },
-    "know_03": {
-      "status": "ok",
-      "note": "Good evidence: meta-analysis of RCTs for exercise and PMS. No dietary tips: current guidance (AAFP 2025, drawing on ACOG 2023) finds no good evidence that diet changes or calcium improve PMS, and supplements are out of scope."
-    },
-    "know_04": {
-      "status": "ok_with_gap",
-      "note": "Good evidence for exercise, heat and self-acupressure. NSAIDs are the guideline first-line option (ACOG Committee Opinion 760) but are left out because the app gives no medication advice; expert to confirm."
-    },
-    "know_05": {
-      "status": "no_tips_flagged",
-      "note": "Background-only rule (never shown). Alcohol-PMS link is unclear (prospective study null) and the rule says never moralize. No tips."
-    },
-    "know_06": {
-      "status": "follow_up_only",
-      "note": "know_06 is a yes/no question; a yes shows 'This pattern is worth mentioning to a clinician' plus optional follow-ups: tip_11 (track mood for 2 cycles), tip_12 (book a visit, bring notes), tip_13 (self-help reframing of a harsh thought)."
-    },
-    "know_07": {
-      "status": "indirect_evidence",
-      "note": "Tips come from the AASM chronic-insomnia guideline, not PMS studies. AASM advises against sleep hygiene alone, so no caffeine/screen tips."
-    },
-    "know_08": {
-      "status": "ok_with_checks",
-      "note": "Rule know_08 forbids suggesting treatment, so CBT appears only as a self-help thinking step (tip_19), never by name. MsFLASH exercise did not improve sleep, so no exercise tip; yoga had a small benefit. NICE and Green 2019 details need expert check."
-    },
-    "know_09": {
-      "status": "ok",
-      "note": "One RCT on sleep extension + meta-analysis of planning; no calorie talk."
-    },
-    "know_10": {
-      "status": "ok",
-      "note": "Merged stress rule (old R10 + old R13). Two sets: tip_set 'food' (one RCT directly on stress eating, swap tips, supporting meta-analyses) and tip_set 'movement' (former R13 tips: walking, if-then walk plan, breathing, self-kindness). Code shows the movement set when today's steps are below normal, otherwise the food set; only the movement set if she has an eating-disorder flag or food opt-out."
-    },
-    "know_11": {
-      "status": "ok",
-      "note": "Large meta-analysis for activity and mood. 'Drink some water' from the rule's wording was left out: no good evidence."
-    },
-    "know_12": {
-      "status": "ok",
-      "note": "Meta-analyses for activity, nature and planning enjoyable activities."
-    },
-    "know_13": {
-      "status": "ok",
-      "note": "Meta-analysis on step goals + WHO guideline."
-    },
-    "know_14": {
-      "status": "ok",
-      "note": "Non-sleep tips only, because the rule bans sleep advice."
-    },
-    "know_16": {
-      "status": "ok",
-      "note": "Meta-analysis on caffeine timing and naps, plus a small RCT where stair walking beat low-dose caffeine for energy in short sleepers. The decaf tip touches the 'never comment on the purchase' rule; expert to confirm the wording is acceptable."
-    },
-    "know_15": {
-      "status": "thin_evidence",
-      "note": "Low-confidence yes/no question. Tips are generic mood/energy tips; the weather link itself is weak."
-    }
-  },
   "tips": [
     {
       "tip_id": "tip_01",

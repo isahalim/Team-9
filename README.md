@@ -24,7 +24,8 @@ CycleTune helps women become more aware of their own menstrual health and take c
 | Path | Purpose |
 |---|---|
 | `Literature_Memory/reasoning_knowledge.json` | Domain knowledge: nudge rules, background rules, guardrails, nudge field categories and the phase glossary. Entries are numbered `know_01` to `know_27`; each keeps its old id (R01, G01, ...) in `previous_id`. |
-| `Literature_Memory/tips.json` | Tip library. Each tip carries an evidence tier, safety tags and an `expert_verified` flag. |
+| `Literature_Memory/tips.json` | Tip library for the agent: evidence tiers, wording rules and the tips. Each tip carries an evidence tier, safety tags and an `expert_verified` flag. |
+| `tip_filter.py` | Filters a rule's tips in code before the agent sees them: avoid_if flags, allergens and diet, outdoor tips in bad weather or dark, time available, expert verification (demo mode allowed), no repeats within 7 days, tier A over B over C, and the movement or food set for know_10. Holds the list of valid avoid_if flags. |
 | `cycle_log.py` | Collects and stores period start dates. Each entry has a `source` tag (`onboarding`, `user_tap`, `healthkit` or another wearable name) so HealthKit or wearable imports plug in, with de-duplication across sources. |
 | `cycle_phase.py` | Single source of truth for which cycle phase a day is in, plus whether the prediction is reliable enough to use. |
 | `stress_mood_checkin.py` | Decides whether to show the 1 to 5 mood and stress check-in today. |
